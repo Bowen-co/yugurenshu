@@ -1,0 +1,20 @@
+# Only these source files belong in the repository.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/SHA256SUMS
+!/assemble.py
+!/calendar.js
+!/days.js
+!/demo.html
+!/estimate.js
+!/example.css
+!/example.js
+!/lens.js
+!/reader.css
+!/reader.js
+!/sample.js
+!/test.cjs
+!/tests.py

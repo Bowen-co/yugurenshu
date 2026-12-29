@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- 与古人书 · 博闻 | SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="博闻">
+  <title>与古人书 · 排字样张</title>
+  <link rel="stylesheet" href="example.css">
+</head>
+<body>
+  <header>
+    <div class="mast"><a href="#samples">与古人书</a><span>离线阅读组件</span></div>
+    <nav aria-label="示例">
+      <a href="#samples">日签校字</a>
+      <a href="#years">双年轴</a>
+      <a href="#minutes">估工时</a>
+      <a href="#bind">装订</a>
+    </nav>
+  </header>
+  <noscript>请在本地浏览器开启 JavaScript 后重新打开本页。</noscript>
+  <main>
+    <section id="samples" class="scene" aria-label="日签校字">
+      <div class="heading">
+        <div>
+          <p class="eyebrow" id="edition">排字样张</p>
+          <h1 id="title" tabindex="-1">透光</h1>
+        </div>
+        <div class="picker">
+          <div class="controls">
+            <button id="before" class="arrow" aria-label="前一日">←</button>
+            <output id="date" aria-live="polite"></output>
+            <button id="after" class="arrow" aria-label="后一日">→</button>
+          </div>
+          <small id="slot"></small>
+        </div>
+      </div>
+      <div id="dates" aria-label="选择合成日期"></div>
+      <div class="spread">
+        <article>
+          <div class="section-label">读文<span>点字对照原行</span></div>
+          <div id="excerpt"></div>
+          <form id="lookup">
+            <label for="word">在这张纸上找字</label>
+            <div class="query">
+              <input type="search" id="word" maxlength="48" placeholder="输入两个字以上" autocomplete="off" spellcheck="false">
+              <button type="submit" class="primary">查字</button>
+            </div>
+            <div id="try"></div>
+          </form>
+          <p id="result" role="status"></p>
+        </article>
+        <div class="proof">
+          <div class="section-label">原行<span class="switch" aria-label="原行方向">
+            <button data-facing="vertical" aria-pressed="true">竖排</button>
+            <button data-facing="horizontal" aria-pressed="false">横排向左</button>
+          </span></div>
+          <div class="paper-zone">
+            <div id="proof" role="group" aria-label="选择字位，可用方向键移动"></div>
+          </div>
+          <div class="readback">
+            <button class="arrow" id="less" aria-label="上一字">←</button>
+            <output id="at" aria-live="polite"></output>
+            <button class="arrow" id="more" aria-label="下一字">→</button>
+          </div>
+        </div>
+      </div>
+      <details class="explainer">
+        <summary>日签、命中和断口怎么读</summary>
+        <p>十四个日期分为甲、乙、丙三个虚构时段。按左右键逐日走，按 Home 或 End 到两端。每个日期指向一张样纸，有些日期共用同一张。</p>
+        <p>原行从右向左排。选横排时每一行从最右字读起。可直接点字，也可用方向键在原行里逐字走。空隙隔开两个摘段，查词可以跨相邻行，不能穿过省略号。</p>
+        <p>试词依次展示原字、近句、跨行和跨断口。近句是此张样纸预设的提示，命中仍落在实际出现的字上。这里没有接入识别服务。</p>
+      </details>
+    </section>
+
+    <section id="years" class="scene" hidden aria-label="双年轴">
+      <div class="heading">
+        <div><p class="eyebrow">年序换算</p><h1 id="current" tabindex="-1">双年轴</h1></div>
+        <div class="switch" aria-label="上轴范围">
+          <button data-span="20">前后十年</button>
+          <button data-span="80">前后四十年</button>
+          <button data-span="2632">全段</button>
+        </div>
+      </div>
+      <div id="rail">
+        <div id="slide" class="rule" role="slider" tabindex="0" aria-label="近看年份">
+          <div id="paperBand"><div id="ticks"></div><div id="specks"></div><div id="words"></div></div>
+          <div id="cursor"></div>
+        </div>
+        <div id="overview" class="rule" role="slider" tabindex="0" aria-label="跨年移动">
+          <div id="band"></div><div id="needle"></div><small>前 722</small><small>1911</small>
+        </div>
+      </div>
+      <div class="readback year-btns">
+        <button id="prev">上一年</button><output id="span"></output><button id="next">下一年</button>
+      </div>
+      <div class="guide">
+        <h2>公元前一年之后呢？</h2>
+        <p>点上轴看一年，拖下轴换一段。左右键逐年移动，Page Up 和 Page Down 翻过一段，Home 和 End 到两端。公元前 1 年的下一年是公元 1 年。</p>
+        <button id="resetYear">回到公元前 1 年</button>
+      </div>
+    </section>
+
+    <section id="minutes" class="scene" hidden aria-label="估工时">
+      <div class="heading">
+        <div><p class="eyebrow">校样工时</p><h1 tabindex="-1">这批要读多久？</h1></div>
+        <div class="picker"><output id="total" aria-live="polite"></output><small>按所选项目估算</small></div>
+      </div>
+      <div id="picks"></div>
+      <div class="estimate">
+        <div class="matrix">
+          <div class="column"><span>工作</span><span>数量</span><span>每项最少分钟</span><span>最多分钟</span></div>
+          <div id="rates"></div>
+        </div>
+        <aside>
+          <h2 id="selection">两张共一面</h2>
+          <p id="cost"></p>
+          <p>「纸角」与「透光」在同一面，「穿线」与「末页」在另一面。选中同一面的两张，回读仍只算一次。共用的索引不另计回读。</p>
+          <button id="resetHours">恢复示例值</button>
+        </aside>
+      </div>
+      <p id="check" role="alert"></p>
+    </section>
+
+    <section id="bind" class="scene" hidden aria-label="离线装订">
+      <div class="heading"><div><p class="eyebrow">装订器</p><h1 tabindex="-1">试装一页</h1></div></div>
+      <div class="bind">
+        <div>
+          <h2>在解压后的目录中运行</h2>
+          <p>用 Python 3.9 或更新版本。第一步生成纯文字试件。第二步核对清单，第三步才写出一份新网页。</p>
+          <pre tabindex="0"><code>python3 -B tests.py --demo
+python3 -B assemble.py 排印测试
+python3 -B assemble.py 排印测试 --output 排印测试.html</code></pre>
+          <p>双击「排印测试」目录里的「排印测试.html」，页面会显示“排印测试”。再次运行遇到同名目录或输出会停下。要重做，请在新的解压副本里运行。</p>
+        </div>
+        <aside>
+          <h2>程序究竟检查了什么？</h2>
+          <details open><summary>照单取件</summary><p>按装订表读入指定文件，核每项的字节数、摘要与嵌套位置。</p></details>
+          <details><summary>按序装入</summary><p>按模板给定的次序插入部件。更新内联脚本策略后，整页须与样例预先保存的长度和摘要一致。</p></details>
+          <details><summary>写后回读</summary><p>有输出参数才新建文件，随后再次核对。程序不会判断材料真伪，输入须可信且有权使用。</p></details>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><span>软件演示 · 短文与日签均为虚构</span><span>博闻　/　GPL-3.0-only</span></footer>
+  <script src="calendar.js"></script>
+  <script src="reader.js"></script>
+  <script src="estimate.js"></script>
+  <script src="days.js"></script>
+  <script src="lens.js"></script>
+  <script src="sample.js"></script>
+  <script src="example.js"></script>
+</body>
+</html>

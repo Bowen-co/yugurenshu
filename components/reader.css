@@ -1,0 +1,69 @@
+/* 与古人书 · 博闻 | SPDX-License-Identifier: GPL-3.0-only */
+.kxNote,.kxSheet,.kxShelves{
+ --kx-green:#164c46;--kx-coal:#203631;--kx-sepia:#71593d;--kx-scarlet:#9b3d21;
+ --kx-rule:rgba(138,97,46,.27);--kx-song:var(--song,"Songti SC",serif);
+ --kx-sans:var(--sans,"PingFang SC",sans-serif);
+ text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0
+}
+.kxNote{margin:1em 0 1.25em;padding-top:.14em;color:var(--kx-coal)}
+.kxNote .kxTitle{
+ font:700 1.06em/1.6 var(--kx-song);letter-spacing:.055em;
+ border-top:1px solid var(--kx-rule);padding-top:.82em;margin:0 0 .45em;color:var(--kx-green)
+}
+.kxNote .kxParallel{display:flex;gap:.3em 1.05em;flex-wrap:wrap;
+ padding:.7em .9em;border-left:2px solid #af6338;
+ background:linear-gradient(90deg,#c99b5829,transparent);
+ font:650 clamp(16px,1.25vw,20px)/1.75 var(--kx-song);color:var(--kx-scarlet)}
+.kxParallel span{display:block}
+.kxNote p.kxGloss,.kxNote p.kxCaution,.kxNote p.kxDate,
+.kxNote .kxSource p{max-width:none;text-indent:0;margin:.62em 0;text-align:left;
+ font:450 16px/1.88 var(--kx-song);letter-spacing:.018em;color:var(--kx-coal)}
+.kxNote p.kxText{letter-spacing:.034em;text-indent:0;
+ font:550 clamp(17px,1.35vw,21px)/1.95 var(--kx-song);margin:.6em 0}
+.kxNote p.kxCaution,.kxNote p.kxDate,.kxNote .kxSource p{
+ color:#685739;font:450 14px/1.8 var(--kx-sans);letter-spacing:.015em}
+.kxNote .kxSource p.kxWork{color:var(--kx-green);font-weight:650;margin-bottom:0}
+.kxNote .kxSource,.kxNote .kxFile{
+ border:0;border-top:1px solid var(--kx-rule);padding:0;border-radius:0;background:transparent;
+ margin:.7em 0 0;font:500 14px/1.8 var(--kx-sans)}
+.kxNote .kxSource summary{cursor:pointer;display:list-item;margin:0;color:var(--kx-green);
+ font:650 14px/1.8 var(--kx-sans);padding:.61em .12em;letter-spacing:.07em;text-align:left}
+.kxNote .kxSource summary span{font-weight:500;letter-spacing:.02em;margin-left:.8em;color:var(--kx-sepia);font-size:13px}
+.kxNote .kxSource summary:hover,.kxNote .kxSource summary:focus-visible{color:var(--kx-scarlet)}
+.kxNote .kxSource summary::marker{color:var(--kx-scarlet);font-size:.85em}
+.kxLine{display:grid;gap:1.18em;grid-template-columns:7.35em minmax(0,1fr);padding:.67em .15em;
+ align-items:baseline;border-top:1px dotted var(--kx-rule)}
+.kxLine:last-child{border-bottom:1px dotted var(--kx-rule)}
+.kxLine span,.kxLine i{display:block;font:500 13px/1.64 var(--kx-sans);color:var(--kx-sepia);letter-spacing:.02em}
+.kxLine b{font:550 17px/1.82 var(--kx-song);letter-spacing:.05em;color:var(--kx-coal);white-space:normal;min-width:0}
+.kxNote .kxFile code{display:block;font:13px/1.58 ui-monospace,monospace;overflow-wrap:anywhere;white-space:normal;margin-bottom:.8em}
+.kxNote .kxFile small{display:block;font-size:13px;letter-spacing:.04em}
+.kxNote a{color:var(--kx-green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.kxNote mark{color:#7b2e18;background:#c67e3530;border-radius:2px}
+.kxSheet .kxOrigin{font:600 14px/1.6 var(--kx-sans);color:var(--kx-sepia);letter-spacing:.07em}
+.kxSheet .kxBack{border:0;background:none;color:var(--kx-green);font:650 15px/1.6 var(--kx-sans);padding:12px 4px;cursor:pointer}
+.kxShelves{padding:0 0 .72em;color:var(--kx-green)}
+.kxShelves .kxHit{
+ display:grid;grid-template-columns:1fr auto;gap:.25em .5em;align-items:center;width:100%;
+ min-height:48px;padding:.77em .3em;background:none;text-align:left;cursor:pointer;
+ border:0;border-bottom:1px solid var(--kx-rule);font:650 18px/1.58 var(--kx-song);color:var(--kx-green)}
+.kxShelves .kxHit span{grid-column:1/-1;color:var(--kx-sepia);
+ font:550 13px/1.7 var(--kx-sans);letter-spacing:.05em}
+.kxShelves .kxHit i{font:600 13px/1.7 var(--kx-sans);letter-spacing:.03em;color:var(--kx-scarlet)}
+.kxShelves .kxHit:hover,.kxShelves .kxHit:focus-visible,.kxSheet .kxBack:hover{color:var(--kx-scarlet);background:#c99b5814}
+.kxShelves details>summary{font:600 14px/2 var(--kx-sans);cursor:pointer;padding:.52em 0}
+@media(max-width:520px){
+ .kxNote .kxParallel{font-size:16px;line-height:1.76;padding-inline:.72em;column-gap:.66em}
+ .kxNote p.kxGloss{font-size:16px;line-height:1.82}
+ .kxNote p.kxCaution,.kxNote .kxSource p,.kxNote p.kxDate{font-size:14px;line-height:1.74}
+ .kxLine{gap:.44em;grid-template-columns:6.1em minmax(0,1fr)}.kxLine b{font-size:16px}
+ .kxLine span,.kxLine i{font-size:12px}
+ .kxNote .kxSource summary{padding-block:.85em}
+ .kxShelves .kxHit{font-size:17px}
+}
+
+.kxNote p.kxNotice{
+ font:600 15px/1.84 var(--kx-sans);color:#813215;margin:.75em 0;
+ background:#af632e12;padding:.7em .9em;text-indent:0;border-left:2px solid #b47140
+}
+.kxNote .kxDate a{color:var(--kx-green);text-underline-offset:.24em;margin-right:.18em}
