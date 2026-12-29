@@ -1,0 +1,214 @@
+
+/* The line stays proportional across changing editorial periods. */
+footer{position:relative;z-index:4;display:grid;grid-template-columns:min-content 1fr;align-items:center;gap:clamp(34px,3.6vw,82px);padding-inline:var(--pad);border-top:1px solid #b8a37f85;
+ background:linear-gradient(180deg,#f7f2e6,#fcf9f1 50%,#f9f5eb);user-select:none;-webkit-user-select:none}
+#counter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px}
+#date{display:flex;align-items:center;gap:.36em;white-space:nowrap;justify-content:flex-start}
+#date b{font:500 clamp(38px,3.21vw,57px)/.99 var(--fig);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.012em;padding-top:.06em}
+#date small{font:500 clamp(13px,1.06vw,18px)/1 var(--sans);letter-spacing:.045em}
+#period{color:#716241;font:500 clamp(12px,.95vw,16px)/1.5 var(--sans);display:flex;align-items:center;white-space:nowrap;gap:.6em;letter-spacing:.02em}
+#period i{width:3px;height:3px;background:currentColor;border-radius:50%}
+#adjacent{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:4px}
+#adjacent button{color:#164c48;display:grid;place-content:center;width:34px;height:42px;border-radius:42%;font-size:18px}
+#adjacent button:disabled{opacity:.24}
+#adjacent button:hover:enabled{background:#e1d5b04a;color:var(--cinnabar)}
+#prev .icon{transform:rotate(180deg)}
+#ruler{position:relative;height:100%;min-width:0;touch-action:none}
+#rail{position:absolute;inset:0;--line:41%;cursor:ew-resize;touch-action:none;-webkit-tap-highlight-color:transparent}
+#ticks,#specks,#words,#slide,#dynasties,#cursor{position:absolute;inset-inline:0}
+#ticks,#specks{top:var(--line);pointer-events:none}
+#ticks{border-top:1px solid #8363329b;font:500 clamp(13px,1.05vw,18px) var(--fig);color:#584b32;font-variant-numeric:lining-nums tabular-nums}
+#ticks i{position:absolute;top:0;height:4px;width:1px;background:#98734186}
+#ticks i.fifth{height:6px}
+#ticks i.tenth{height:9px}
+#ticks i.major{height:10px;background:#8d6436c2}
+#ticks i b{position:absolute;top:13px;transform:translateX(-50%);font-weight:500}
+#ticks i:first-child b{transform:translateX(-22%)}
+#ticks i:last-child b{transform:translateX(-72%)}
+#specks i{position:absolute;width:7px;height:7px;border-radius:50%;top:0;transform:translate(-50%,-50%);background:#34625a;box-shadow:0 0 0 1px #faf3e6;transition:opacity .17s,background .18s}
+#specks i.with{background:#a14b29;box-shadow:0 0 0 1px #fff5dd,0 0 0 2px #ba652e67}
+#specks i.answer{background:#fffaee;box-shadow:0 0 0 2px #b54d2a}
+#specks i.now{opacity:0}
+#words{font-size:clamp(17px,1.43vw,24px);top:0;height:var(--line);pointer-events:none}
+#words button{
+ position:absolute;top:0;height:100%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.4em;white-space:nowrap;touch-action:none;
+ font:800 clamp(17px,1.43vw,24px) var(--song);color:#294d44;letter-spacing:.049em;pointer-events:auto
+}
+#words button small{font:500 .75em var(--sans);color:#786141;display:inline-flex;align-items:center;gap:.35em}
+#words button small:after{content:'';height:3px;width:3px;background:#ac8e62;border-radius:50%}
+#words button:hover,#words button:hover small,#words button.now,#words button.now small{color:var(--cinnabar)}
+#cursor{left:-.5px;right:auto;will-change:transform;top:var(--line);height:13px;pointer-events:none;z-index:2;width:1px;background:#ac411d}
+#cursor:before{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);content:'';background:#af381b;width:11px;height:11px;box-shadow:0 0 0 1.6px var(--paper),0 0 0 2.6px #a64322;border-radius:1.5px}
+#slide{top:var(--line);bottom:0}
+#slide:focus-visible{outline-offset:5px;border-radius:3px}
+#dynasties{top:74%;bottom:5%;display:flex;pointer-events:none;align-items:center;font:600 clamp(13px,.99vw,18px) var(--song);color:#8b785a}
+#dynasties span{display:flex;align-items:center;gap:1em;position:absolute}
+#dynasties b{letter-spacing:.52em;padding-left:.52em;white-space:nowrap}
+#dynasties span.active{color:#214e47}
+#dynasties span+span:before{position:absolute;content:'';width:1px;height:.65em;left:0;background:#9e7f48}
+#dynasties i{height:1px;background:currentColor;opacity:.36;flex:1}
+#rail.lit :is(#specks i,#words button):not(.related,.now){opacity:.54}
+#rail #words .related,#rail #words .related small{color:#992e17}
+#specks .related{background:#b33317;width:10px;height:10px}
+.scrub #cursor:before{width:14px;height:14px}
+
+@media(max-width:1030px){
+ #counter{column-gap:11px}
+ #date b{font-size:32px}
+ #date small{font-size:12px}
+ #adjacent button{width:29px;font-size:17px}
+ #words,#words button{font-size:16px}
+ #ticks{font-size:13px}
+}
+@media(max-height:712px){
+ #rail{--line:39%}
+ #words,#words button{font-size:16px}
+ #ticks{font-size:13px}
+ #ticks i b{top:10px}
+ #ticks i.major{height:8px}
+ #dynasties{top:74%;bottom:4%;font-size:12px}
+ #date b{font-size:33px}
+}
+@media(max-width:479px),(max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){
+ footer{grid-template-rows:35% 65%;grid-template-columns:1fr;gap:0;padding-inline:var(--pad)}
+ #counter{grid-template-columns:auto 1fr auto;gap:6px;align-self:stretch}
+ #date b{font-size:clamp(24px,5vw,32px);padding-block-start:.09em}
+ #date{gap:.23em}
+ #date small,#period{font-size:clamp(11px,2.88vw,14px)}
+ #period{gap:.36em;grid-row:1;grid-column:2;align-self:center;justify-self:center}
+ #adjacent{grid-column:3;grid-row:1;align-self:stretch;margin-right:0}
+ #adjacent button{height:100%;width:34px}
+ #rail{--line:39%}
+ #words,#words button{font-size:clamp(15px,3.95vw,19px);padding-bottom:4px}
+ #ticks{font-size:12px}
+ #ticks i b{top:8px}
+ #ticks i.major,#ticks i.tenth{height:7px}
+ #specks i{width:5px;height:5px}
+ #dynasties{top:73%;bottom:1.5%;font-size:11px}
+ #dynasties span{gap:.65em}
+ #cursor:before{height:9px;width:9px}
+ #cursor{height:9px}
+ #cursor:before,#rail #specks .related{width:8px;height:8px}
+}
+@media(max-width:354px){
+ #words,#words button{font-size:14px}
+ #adjacent button{width:30px}
+ #counter{gap:2px}
+ #period{letter-spacing:-.02em}
+}
+@media(min-width:560px) and (max-height:555px),(min-width:480px) and (max-height:470px) and (max-height:555px), (min-width:560px) and (max-width:790px) and (orientation:landscape), (min-width:480px) and (max-height:470px) and (max-width:790px) and (orientation:landscape){
+ footer{gap:25px}
+ #date b{font-size:23px}
+ #date small{font-size:11px}
+ #period{font-size:10.5px;gap:.32em}
+ #counter{column-gap:7px;row-gap:2px}
+ #adjacent{gap:0}
+ #adjacent button{width:24px;font-size:15px}
+ #words,#words button{font-size:14px}
+ #ticks i b{top:7px;font-size:11px}
+ #ticks i.major,#ticks i.tenth{height:6px}
+ #cursor:before{width:7px;height:7px}
+ #specks i{width:5px;height:5px}
+ #dynasties{bottom:2%;font-size:11px}
+}
+@media(max-height:413px){
+ #dynasties{font-size:10px;bottom:0}
+ #words button{padding-bottom:4px;font-size:14px}
+ #ticks i b{top:5px}
+ #ticks i{height:3px!important}
+}
+
+@media(min-width:560px) and (max-height:349px),(min-width:480px) and (max-height:470px) and (max-height:349px){
+ nav button{height:34px}
+}
+
+#rail:before{content:'';position:absolute;inset:0 -11px}
+#ruler{isolation:isolate}
+
+.scrub #slide:focus-visible{outline:none}
+#rail:not(.keyed) #slide:focus{outline:none}
+
+/* Do not move the rule beneath a stationary finger when a period changes
+   from a range of years to a single year. */
+#date b{width:1.62em;text-align:center;contain:layout style}
+#period{font-variant-numeric:tabular-nums;contain:layout style}
+@media(min-width:921px),(min-width:560px) and (orientation:landscape),(min-width:480px) and (max-height:470px) and (orientation:landscape){
+ #period{min-width:12.32em;gap:.43em;letter-spacing:.007em}
+}
+
+#dynasties .only-rule{gap:0}
+#dynasties .only-rule b{display:none}
+#dynasties .only-rule.active i{height:2px;opacity:.85}
+
+
+
+/* Two readings on one scale. The coloured year and country on the map
+   retain their roles even when the words can be read side by side. */
+
+#rail.readingPair:has(.inked):not(.lit) #words button:not(.inked,:hover){color:#67664f;font-weight:600}
+#words .inked{font-weight:900;color:#095952;letter-spacing:.04em}
+#words .inked:not(.now):hover span,#desk:has(#aside:hover) #words .inked:not(.now) span{box-shadow:inset 0 -.25em #aaae6580}
+#desk:has(#aside:hover) #specks .destination{background:#b14a25}
+#rail .inked span{transition:box-shadow .16s}
+
+
+
+@media(max-width:479px),(max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){
+ #period[data-travel]{position:relative;transform:translateY(-.62em)}
+ #period[data-travel]:after{content:attr(data-travel);position:absolute;top:1.42em;left:50%;transform:translateX(-50%);color:#9c3822;line-height:1.28;white-space:nowrap}
+}
+
+
+
+
+
+
+/* The mark, the calendar and the word row are independent. Nothing follows
+   a transition while the reader's hand is down. */
+#rail,#rail button,#slide{touch-action:none}
+#desk:not(.located):not(.reading) #words button.now:not(:hover),
+#desk:not(.located):not(.reading) #words button.now:not(:hover) small{color:#294d44}
+#desk.scrub #date,#desk.scrub #period{pointer-events:none}
+#rail,#rail *{-webkit-user-drag:none}
+#slide{cursor:ew-resize}
+#words button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+#desk.scrub #rail *{transition:none}
+#desk.scrub #rail #words button,#desk.scrub #rail #words button small{cursor:ew-resize;color:#294d44}
+#desk.scrub #rail #words button span{text-decoration:none}
+#desk.scrub #rail #specks i{opacity:1}
+#flyingYear{display:none;position:absolute;left:50%;top:14px;transform:translateX(-50%);
+ font:600 clamp(15px,1.14vw,21px)/1.1 var(--fig);font-variant-numeric:lining-nums tabular-nums;
+ color:#932c18;width:2.2em;text-align:center;padding:.08em 0 .17em;contain:layout}
+.scrub #flyingYear{display:block}
+@media (max-width:920px),(max-height:712px){
+ #flyingYear{top:10px;font-size:14px}
+}
+@media (max-width:479px), (max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){#flyingYear{top:8px;font-size:14px}}
+@media (max-height:445px){#flyingYear{top:6px;font-size:12px}}
+@media(pointer:coarse){#words button:hover span{text-decoration:none}}
+
+#rail.onDot,#rail.onDot #slide{cursor:pointer}
+#specks i.hot:not(.now){background:#a33921;box-shadow:0 0 0 2px #fff5df,0 0 0 3px #ac492b}
+#rail.onDot #cursor:before{background:#932d18}
+
+
+/* One fixed physical ruler from 722 BCE to AD 220. */
+#prefix{width:3.18em;text-align:right}
+#ticks b{white-space:nowrap}
+#ticks .ce{color:#834927;background:#a46442}
+#ticks .ce b,#ticks i:first-child b{font-family:var(--fig),var(--song);font-weight:600}
+#ticks .ce b{font-size:.91em}
+#flyingYear{left:calc(50% + var(--shift,0px));width:4.8em;white-space:nowrap;pointer-events:none;font-family:var(--fig),var(--song)}
+#desk.scrub #ticks i b{transition:none}
+#desk.scrub #words button small{color:#786141}
+#date b{font-feature-settings:'tnum'}
+#dynasties b{line-height:1.2}
+
+
+/* Sliding the year changes the date in small steps. The main scale
+   always retains its true proportions. */
+#date{touch-action:none;-webkit-user-select:none;user-select:none}
+#date b{cursor:ew-resize}
+#desk.fine #date{pointer-events:auto;cursor:ew-resize;color:var(--cinnabar)}
+#desk.fine #flyingYear{display:none}
+

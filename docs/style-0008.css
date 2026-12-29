@@ -1,0 +1,292 @@
+/* 留句。从地图初开到题面，页眉和标尺始终占用原来的位置。 */
+.ribbon{display:block;width:.85em;height:1.15em;fill:transparent;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;flex:none}
+.lineRow{
+ position:relative;--signType:clamp(12px,1vw,16px);--signTop:calc(.67 * var(--body));
+ --signHeight:clamp(28px,calc(1.54 * var(--body)),36px);--reserve:5.61;
+}
+.lineRow+.lineRow :is(.reply em,.reply b,.headnote q){color:#a23821}
+.lineRow+.lineRow .reply em{box-shadow:inset 0 -.25em #c0834822}
+.lineRow .keep{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+ height:var(--signHeight);right:0;top:var(--signTop);white-space:nowrap;color:#735d38;
+ font:500 var(--signType)/1.2 var(--sans);padding:0 .24em 0 .3em;letter-spacing:.065em;border-radius:3px}
+.lineRow .keep .icon{width:1.1em;height:1.1em}
+.lineRow .keep:hover,.lineRow .keep:focus-visible,#continueWith:hover{color:#9e3219;background:#ab823616}
+.lineRow .keep:hover .ribbon,.lineRow .keep:focus-visible .ribbon,.lineRow .isKept .ribbon{fill:#b04a28;stroke:#9d391e}
+.lineRow .keep:focus-visible{outline-offset:-2px}
+.keeping .keep{color:#9f391f;font-weight:600}
+/* The short original has its own line. A retelling starts with body text
+   so give its action a separate column for the full height of the row. */
+.lineRow:has(.reply:not(.verse)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;
+ border-top:1px solid var(--paper-line)}
+.lineRow .reply:not(.verse){border-top:0}
+.lineRow .reply:not(.verse)+.keep{position:static;height:36px}
+#note .lineRow .reply.verse{display:flex}
+#note .lineRow .reply.verse .headnote{display:flex;float:none;min-height:calc(var(--signHeight) - 5px);
+ margin:0;padding-right:calc(var(--signType)*var(--reserve))}
+#note .lineRow .reply.verse .headnote:after{content:none}
+@media(max-width:1024px),(max-height:812px){
+ .lineRow{--signTop:5px;--signHeight:27px;--signType:12px}
+ .lineRow .ribbon{width:.8em}
+}
+@media(max-width:479px) and (max-height:755px),(max-width:559px) and (min-height:471px) and (max-height:755px){
+ .lineRow{--signTop:2.5px;--signHeight:25px}
+}
+#note:is(.trim,.snug) .lineRow{--signTop:1px;--signHeight:25px;--signType:12px}
+@media(max-width:374px),(min-width:560px) and (max-width:810px),(min-width:480px) and (max-height:470px) and (max-width:810px),(max-height:520px){
+ #note .lineRow{--signType:11px;--signHeight:24px;--signTop:1px;--reserve:4.96}
+ .lineRow .keep{gap:3px;letter-spacing:0}
+ #note.snug .lineRow{--signTop:0px}
+}
+#memo{display:flex;align-items:center;max-width:50vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+ color:#254b43;pointer-events:auto;background:linear-gradient(90deg,#eee1bf17,#fffaf0ab 30%,#f8f3e9b0 80%,transparent)}
+#memo button{height:42px}
+#heldText{display:grid;align-items:center;grid-template-columns:auto auto auto;gap:.75em;
+ font:700 clamp(17px,1.4vw,24px)/1.24 var(--song);letter-spacing:.04em;text-align:left;min-width:0}
+#heldText .ribbon{fill:#a13823;stroke:#96301b}
+#heldText small{font:500 clamp(12px,1vw,16px)/1.35 var(--sans);color:#805235}
+#heldText b{font-weight:800}
+#heldText:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+#drop{display:grid;width:38px;place-items:center;font-size:15px;margin-left:.5em;color:#735d38}
+#drop:hover{color:var(--cinnabar)}
+#memo :is(small,b){overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1190px){
+ #memo{position:relative;transform:none;left:0;margin:0 auto;min-width:0;max-width:none}
+ .keeping nav{margin:0}
+ #heldText{gap:0 .6em;grid-template-columns:auto 1fr;grid-template-rows:1fr 1.1fr}
+ #heldText .ribbon{grid-row:1/3}
+ #heldText b{font-size:16px;align-self:start}
+ #heldText small{font-size:12px;align-self:end}
+ #drop{margin-left:4px;width:32px}
+}
+@media(max-width:740px),(max-height:460px){
+ .keeping header{gap:10px}
+ .keeping #home{font-size:clamp(14px,4.1vw,18px);letter-spacing:.045em;gap:0}
+.keeping #notice{margin:0;font-size:11px;max-width:2.2em;line-height:1.25;letter-spacing:.02em}
+ .keeping #notice:before{content:none}
+ .keeping nav{gap:10px}
+ .keeping nav span{display:none}
+ .keeping nav button{justify-content:center;width:27px}
+ #heldText{font-size:15px;gap:0 .44em}
+ #heldText b{font-size:15px}
+ #heldText small{font-size:11px;letter-spacing:0}
+ #drop{width:26px;margin-left:2px}
+ #memo button{height:min(40px,var(--top))}
+}
+@media(max-width:410px){
+ .keeping header{gap:6px;padding:0 3vw}
+ .keeping #memo{flex:1}
+ .keeping #heldText{flex:1}
+ .keeping nav{gap:6px}
+}
+@media(max-width:353px){
+ #heldText b{font-size:14px}
+ #heldText .ribbon{display:none}
+ #heldText{grid-template-columns:1fr;gap:0}
+ .keeping header{gap:5px}
+}
+#otherYears{position:absolute;inset:0;z-index:2;pointer-events:none}
+#otherYears button{pointer-events:auto;position:absolute;left:0;top:0;display:grid;gap:.28em;
+ background:linear-gradient(102deg,#fffaf0f8,#f9f0def7);color:#224b43;min-width:6em;white-space:nowrap;
+ padding:.48em .85em .5em;text-align:left;letter-spacing:.025em;border-radius:4px 2px 4px 2px;
+ box-shadow:0 3px 14px #1d2e2240,0 0 0 1px #9a804447,inset 2px 0 #a85030bb;
+ font:700 clamp(15px,1.18vw,20px)/1.35 var(--song)}
+#otherYears button:after{content:'';position:absolute;width:9px;height:9px;top:0;right:0;background:linear-gradient(45deg,#dcbe81,#fff2c5 50%,transparent 51%)}
+#otherYears button small{font:500 max(11px,.78em)/1.2 var(--sans);color:#85472b;letter-spacing:.025em}
+#otherYears button b{font-weight:800}
+#otherYears button:hover,#otherYears button:focus-visible{background:#fffaed;color:#99351d;box-shadow:0 4px 18px #1d2e2240,inset 3px 0 var(--cinnabar)}
+.scrub #otherYears,#map.grabbing #otherYears{visibility:hidden}
+#otherYears{transition:opacity .24s}
+#map:has(#names.settling) #otherYears{visibility:hidden;opacity:0;transition:none}
+#marks{position:absolute;top:var(--line);inset-inline:0;pointer-events:none}
+#marks i{height:16px;width:10px;position:absolute;top:-4px;transform:translateX(-50%);background:var(--cinnabar);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#marks i+i{background:#155d4d}
+#rail.signed #words button:not(.inked){opacity:.57}
+#rail.signed #words .inked{color:#8c3018}
+#rail.signed #words .inked:hover{color:#af3118}
+#rail.signed #specks i:not(.answer):not(.with){opacity:.52}
+@media(max-width:860px),(max-height:540px){
+ #otherYears button{font-size:14px;padding:.4em .6em}
+ #otherYears button small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#otherYears{transition:none}}
+
+/* 两条纸签各有自己的年次，不在图面生成关系线。 */
+.interval{display:flex;align-items:center;gap:.74em;font:500 clamp(12px,1vw,16px)/1.6 var(--sans);color:#6f5839;
+ letter-spacing:.06em;margin:0 0 .85em}
+.interval i{height:1px;background:#a995694f;flex:1}
+.joined #note h1{font-size:clamp(26px,2.35vw,45px);margin-bottom:.6em}
+.choice{position:relative;text-align:left;display:grid;align-items:center;gap:.43em;width:100%;
+ font:600 var(--body)/1.64 var(--song);padding:.85em .1em .85em 1em;border-top:1px solid var(--paper-line);--pick:#1b5850}
+.choice+.choice{--pick:#943722}
+.choice:before{content:'';position:absolute;top:.8em;bottom:.8em;left:0;width:3px;background:var(--pick);opacity:.16}
+.choice[aria-pressed=true]:before{opacity:1}
+.choice[aria-pressed=true]{background:linear-gradient(90deg,#d9cb9929,transparent)}
+.choice:hover,.choice:focus-visible{background-color:#b7894920;outline-offset:-2px}
+.which,.voice{display:flex;gap:.75em;align-items:center;line-height:1.45}
+.which{font:500 max(.72em,12px)/1.4 var(--sans);color:#745236}
+.which i{font-style:normal;color:#36574c;margin-left:auto;letter-spacing:.04em;white-space:nowrap}
+.choice[aria-pressed=false] .which i{text-decoration:underline;text-decoration-color:#ad774987;text-underline-offset:.25em;color:var(--cinnabar)}
+.which b{font:800 1.39em/1.22 var(--song);white-space:nowrap;color:var(--pick)}
+.voice{color:var(--pick);gap:.65em;letter-spacing:.02em}
+.voice b{font:600 max(13px,.84em)/1.38 var(--sans)}
+.voice q{font:700 .98em/1.36 var(--song);letter-spacing:.04em}
+.voice q:before,.voice q:after{content:none}
+.voice :is(q,small){padding-left:.68em;border-left:1px solid #97784c78}
+.voice small{font:500 .77em var(--sans);color:#755837}
+.take{letter-spacing:.014em;text-wrap:pretty}
+.take em{color:var(--pick);font-style:normal}
+#continueWith{font-size:.95em;color:#214a44}
+#continueWith .ribbon{color:#a54b29}
+#note:is(.snug,.trim) .choice{gap:.27em;padding:.48em .15em .48em .75em;line-height:1.48}
+#note:is(.snug,.trim) .interval{margin-bottom:.35em}
+#note.snug .choice{font-size:15px;line-height:1.35;gap:.14em}
+#note.snug .which b{font-size:1.22em}
+.joined #note.snug h1{font-size:19px;margin-bottom:.32em}
+.joined #note.smallType .choice{font-size:14px;padding-block:.31em}
+.joined #note.smallType .interval{font-size:11px}
+#paper .juxtapose .discretion{font-size:14px;line-height:1.68;color:#69563f}
+#paper .ownTop{display:flex;justify-content:space-between;align-items:center;gap:.5em;flex-wrap:wrap;color:#85522c;font:500 14px/1.6 var(--sans)}
+#paper .ownTop small{font-size:12px}
+#paper .ownCut h4{font-size:clamp(19px,1.56vw,24px);margin:.6em 0 .4em;line-height:1.5}
+#paper .ownCut p{font-size:16px;line-height:1.76}
+#paper .ownCut .circumstances{font:400 14px/1.75 var(--sans);color:#4b554f;margin:.5em 0 1em}
+#paper .ownLinks{display:flex;align-items:center;justify-content:space-between;gap:.3em;margin-top:1.1em}
+#paper .ownLinks button{display:flex;align-items:center;gap:.42em;min-height:36px;color:#22534b;font:600 14px/1.4 var(--sans);border-bottom:1px solid #ac955080}
+#paper .ownLinks button:hover{color:#9a391c}
+#paper .ownCut+.ownCut{--tone:#95321c;--wash:#aa552827}
+#paper .ownCut+.ownCut :is(b,mark,.ownLinks button){color:#973619}
+@media(max-width:920px),(max-height:730px){
+ .choice{gap:.28em;line-height:1.5;padding:.6em 0 .6em .85em}
+ .joined #note h1{font-size:23px;margin-bottom:.35em}
+ .interval{margin-bottom:.5em;line-height:1.43}
+}
+@media(max-width:479px),(max-width:559px) and (min-height:471px),(max-height:486px){
+ .choice{gap:.23em;font-size:16px;line-height:1.43;padding-block:.55em}
+ .joined #note h1{font-size:20px}
+ #paper .ownCut p{font-size:15px}
+ #paper .ownCut .circumstances{font-size:14px}
+}
+@media(max-height:510px){
+ #note .choice{font-size:14px;padding-block:.29em;gap:.12em}
+ #note .interval{font-size:11px;margin:0}
+ .joined #note h1{font-size:18px}
+ .joined #note.snug h1,.joined #note.smallType h1{font-size:17px}
+ #note .voice b,#note .voice q{font-size:13px}
+ #note .which{font-size:11px}
+}
+
+
+/* Keep both actions out of the running title on the smallest sheets. */
+.joined #note.fold #sourceTurn{position:static;max-width:100%;justify-content:space-between;gap:.6em;border-top:1px solid var(--paper-line);height:auto;font-size:13px;padding-top:4px}
+.joined #note.fold #heading #why{max-width:calc(100% - 42px);gap:.5em}
+.joined #note.fold #sourceTurn button{padding:.22em .62em;min-height:30px}
+.joined #note.fold #heading{margin-bottom:2px}
+.joined #note.fold #release{height:30px}
+.joined #note.fold .interval{font-size:12px;line-height:1.38;margin:0 0 .22em}
+.joined #note.fold .choice{padding-block:.25em;gap:.1em}
+.joined #note.fold .choice:before{top:.35em;bottom:.35em}
+.joined #note.smallType .choice{font-size:14px}
+.joined #note.fold .voice b{font-size:13px}
+.joined #note.fold .voice q{font-size:14px}
+.joined #note.fold .which{font-size:11.5px}
+.joined #note.fold h1{font-size:17px;line-height:1.26;margin-bottom:4px}
+#otherYears.counterpart button{font-size:clamp(14px,1.1vw,18px);padding:.45em .7em}
+@media(max-width:374px){.keeping #welcome{font-size:13px;letter-spacing:.06em}}
+#why .shortGap{display:none}
+@media(max-height:612px) and (max-width:479px),(max-height:612px) and (max-width:559px) and (min-height:471px),(max-height:460px){
+ .joined #note #heading{margin-bottom:2px}
+ .joined #note #why .kind,.joined #note .interval{display:none}
+ .joined #note #why{gap:.45em;font-size:11.5px;max-width:calc(100% - 36px)}
+ .joined #note #why .shortGap{display:block;color:#805b39;font-size:11px;padding-left:.6em;border-left:1px solid #ad915776}
+ .joined #note h1,.joined #note.snug h1{font-size:17px;margin-bottom:4px;line-height:1.26}
+ .joined #note .choice{gap:3px;padding:.31em 0 .31em .63em;line-height:1.38}
+ .joined #note .choice::before{top:.37em;bottom:.37em}
+ .joined #note .which{font-size:11.5px}
+ .joined #note .which b{font-size:14px}
+}
+@media(max-height:430px) and (min-width:560px),(max-height:430px) and (min-width:480px) and (max-height:470px), (max-height:552px) and (max-width:479px), (max-height:552px) and (max-width:559px) and (min-height:471px){
+ .joined #note .choice{display:flex;align-items:baseline;flex-wrap:wrap;gap:.06em .55em;line-height:1.34}
+ .joined #note .choice .take{flex:0 0 100%;font-size:14px;letter-spacing:0}
+ .joined #note .choice .voice{gap:.4em}
+ .joined #note .choice .voice q{font-size:13px;padding-left:.42em;letter-spacing:0}
+ .joined #note .choice .which{gap:.39em}
+ .joined #note .choice .which i{display:none}
+ .joined #note .choice[aria-pressed=false] .which b{text-decoration:underline;text-decoration-color:#98723099;text-underline-offset:.18em}
+ .joined #note .choice[aria-pressed=true]{background:linear-gradient(90deg,#dfc58950,transparent)}
+ .joined #note h1,.joined #note.snug h1{font-size:16px;line-height:1.22;margin-bottom:3px}
+ .joined #note #sourceTurn{padding-top:2px}
+}
+#paper .underLetter summary,#paper .keep{ -webkit-tap-highlight-color:#a1552926 }
+
+/* A cinnabar emphasis mark under each corresponding original character. */
+.grain{font-style:normal;font-weight:inherit;color:#a23519;box-shadow:inset 0 -.11em #bc673d73}
+#paper .juxtapose .grain{color:#942b0c;box-shadow:none;text-emphasis:filled dot #ad3414;text-emphasis-position:under right;-webkit-text-emphasis:filled dot #ad3414;-webkit-text-emphasis-position:under right}
+#paper .juxtapose .nameBasis{margin:1.1em 0 0;color:#736048;font:400 13px/1.65 var(--sans)}
+#paper .underLetter{margin:.9em 0 0;border:1px solid #b298665e;border-inline:0;background:#e9d5a325;padding:0 1em}
+#paper .underLetter summary{cursor:pointer;line-height:1.55;font:600 clamp(15px,1.4vw,20px)/1.56 var(--song);padding:.7em 0;color:#803820}
+#paper .underLetter p{margin:0 0 .9em;font-size:clamp(15px,1.25vw,19px);line-height:1.82;color:#28473f}
+#relay{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.63em;padding:.22em .93em;min-height:2.23em;
+ background:linear-gradient(90deg,transparent,#fff8e2de 12% 88%,transparent);letter-spacing:.05em;
+ font:700 clamp(17px,min(1.49vw,2.41vh),26px)/1.4 var(--song);white-space:nowrap}
+#relay .slipOpen{border-right:1px solid #b59864b8;padding-right:.76em}
+#relay small{font:500 max(12px,.72em)/1.4 var(--sans);color:#875634;letter-spacing:.025em}
+#relay:hover b{box-shadow:inset 0 -.24em #cebb7870}
+@media(max-width:599px),(max-height:480px){
+ #relay{font-size:clamp(14px,4.4vw,18px);padding-inline:.3em;gap:.5em}
+}
+@media(max-width:365px){
+ #relay .slipOpen{font-size:12px;padding-right:.45em}
+ #relay .slipOpen svg{display:none}
+}
+
+.fromPage{display:flex;justify-content:flex-end;margin-top:.3em}
+.fromPage .keep{display:inline-flex;align-items:center;gap:6px;padding:5px 3px 5px 9px;min-height:34px;
+ font:500 14px/1.42 var(--sans);letter-spacing:.05em;color:#705632}
+.fromPage .keep .icon{width:1.25em;height:1.25em}
+.fromPage .keep:hover,.fromPage .keep:focus-visible,.fromPage .keep.isKept{color:#923b1e}
+.fromPage .keep:hover .ribbon,.fromPage .keep.isKept .ribbon{fill:#a53923}
+.fromPage::before{content:'';width:2.55em;align-self:center;height:1px;background:linear-gradient(to right,transparent,#b397615e)}
+
+#paper .speakerHit{color:#872c14;background:#f2d893a1;border-bottom:2px solid #98331a;padding-bottom:.08em}
+#paper .bylineNote{border-left:2px solid #b96a40;padding-left:.82em;margin:1em 0;color:#734529;font-weight:500;font-size:15px}
+@media(max-width:370px){#paper .ownLinks [data-intro]{font-size:13px}}
+#paper .contextHit{color:#134d49;background:#bcddd3a1;border-bottom:2px solid #24685d;padding-bottom:.08em}
+#paper .extraSource{padding-inline:16px;background:#badbd12e}
+
+/* Only the two active readings use these colours. Text dates and the
+   underline still identify the active year without colour perception. */
+.joined #marks i:first-child{background:#175850}
+.joined #marks i+i{background:var(--cinnabar)}
+#desk.joined #rail #words [data-face="0"]{color:#175850}
+#desk.joined #rail #words [data-face="1"]{color:#933619}
+#desk.joined #rail #words [data-face="both"]{color:#513e27}
+#desk.joined #rail #words [data-face]{letter-spacing:.012em;font-variant-numeric:tabular-nums}
+#desk.joined #rail #words [data-face].now span{box-shadow:inset 0 -1.4px currentColor}
+/* The very shortest sheets have no spare line above the reply. Reserve
+   real space for the action on the first line, then let the text run to
+   the right edge below it. Neither the excerpt nor the gloss is elided. */
+@media(max-height:394px) and (min-width:560px),(max-height:394px) and (min-width:480px) and (max-height:470px),(max-height:553px) and (max-width:479px),(max-height:553px) and (max-width:559px) and (min-height:471px){
+ #note.smallType .lineRow{display:block}
+ #note.smallType .lineRow .reply{display:block;line-height:1.34;padding:4.6px 0 3px;text-align:left;font-size:14px}
+ #note.smallType .lineRow .reply:before{content:"";float:right;width:55px;height:17px}
+ #note.smallType .lineRow .reply+.keep{top:0;right:0;height:24px;position:absolute}
+ #note.smallType .lineRow .reply.verse .headnote{padding:0;display:inline-flex;min-height:0;align-items:baseline;
+  float:none;gap:.42em;margin:0 .29em 0 0;line-height:1.31;vertical-align:baseline}
+ #note.smallType .lineRow .reply.verse .headnote q:before{margin-right:.42em}
+ #note.smallType .lineRow .reply.verse .headnote q{font-size:13px;letter-spacing:.012em}
+ #note.smallType .lineRow .reply.verse .headnote b{font-size:13px}
+ #note.smallType .lineRow .reply.verse .headnote:after{content:"";height:.8em;border-right:1px solid #927f5459}
+ #note.smallType .lineRow .reply:not(.verse)>b{margin-right:.55em}
+ #note.smallType .scene{line-height:1.34;margin:.2em 0 .37em}
+}
+@media(max-width:479px) and (min-height:441px) and (max-height:542px),(max-width:559px) and (min-height:471px) and (min-height:441px) and (max-height:542px){
+ :root{--foot:clamp(89px,calc(50vh - 161px),101px)}
+ #note{padding-block:2px 3px}
+ #note #heading{min-height:30px}
+ #note #release{height:30px}
+ #note.fold #sourceTurn{top:2px}
+ #ticks i b{top:6px}
+ #ticks i.major,#ticks i.tenth{height:5px}
+ #words button{padding-bottom:2px}
+}

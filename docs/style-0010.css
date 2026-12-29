@@ -1,0 +1,306 @@
+/* The fold control shares the date block. The ruler stays put. */
+#adjacent{grid-row:1;justify-content:space-between}
+#unfold{grid-column:2;grid-row:2;justify-self:stretch;display:flex;justify-content:center;
+ align-items:center;white-space:nowrap;font:600 clamp(13px,.94vw,17px)/1.3 var(--sans);
+ min-height:28px;color:#13564e;letter-spacing:.02em;position:relative}
+#unfold svg{width:1.32em;height:1.24em;margin-right:.3em}
+#unfold:active,#unfold[aria-expanded=true]{color:var(--cinnabar)}
+@media(hover:hover){#unfold:hover{color:var(--cinnabar)}}
+#unfold::after{content:'';position:absolute;bottom:.02em;width:92%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .24s var(--ease)}
+@media (hover:hover){#unfold:hover::after{transform:scaleX(1)}}
+#unfold[aria-expanded=true] svg{transform:scaleX(.77)}
+@media (min-width:560px) and (max-width:1030px), (min-width:480px) and (max-height:470px) and (max-width:1030px){#unfold{font-size:12px}}
+@media (min-width:560px) and (max-height:555px), (min-width:480px) and (max-height:470px) and (max-height:555px),(min-width:560px) and (max-width:790px) and (orientation:landscape),(min-width:480px) and (max-height:470px) and (max-width:790px) and (orientation:landscape){
+ #adjacent button{height:26px;width:29px}
+ #unfold{font-size:12px;min-height:23px}
+ #unfold svg{display:none}
+}
+@media(max-width:479px),(max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){
+ /* Keep a long political period from widening the ruler under a finger. */
+ footer{grid-template-columns:minmax(0,1fr)}
+ #counter{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:clamp(2px,calc(4vw - 12px),9px)}
+ #adjacent{grid-row:1;grid-column:4;gap:0}
+ #adjacent button{width:clamp(26px,7.8vw,42px)}
+ #unfold{grid-row:1;grid-column:3;min-height:0;height:100%;font-size:clamp(12px,3.1vw,15px)}
+ #unfold span+span{display:none}
+}
+@media(max-width:389px){
+ #unfold{min-width:32px}
+ #unfold svg{display:none}
+ #period{letter-spacing:0;gap:.28em}
+}
+@media(max-width:358px){
+ #counter{gap:2px}
+ #period{letter-spacing:-.025em;gap:.18em}
+ #adjacent button{width:24px}
+ #date{gap:.06em}
+ #date b{font-size:22px}
+ #unfold{min-width:28px}
+}
+@media(max-width:330px){
+ #period{letter-spacing:-.036em;gap:.12em}
+ #period i{display:none}
+ #date b{font-size:21px}
+ #date small{letter-spacing:0}
+}
+#desk.unfurled{--roll:clamp(159px,19vh,219px);grid-template-rows:minmax(0,1fr) var(--roll) var(--foot)}
+#rollPane{
+ --strap:clamp(37px,4.25vw,110px);
+ --page:calc((100% - 2 * var(--strap))/3);
+ --letter:clamp(14px,min(1.14vw,1.96vh),22px);
+ --queen:clamp(17px,min(1.57vw,2.58vh),30px);
+ --mini:clamp(12px,min(.94vw,1.64vh),18px);
+ --gutter:clamp(14px,2.42vw,63px);
+ position:relative;isolation:isolate;z-index:3;min-width:0;
+ -webkit-user-select:none;user-select:none;touch-action:none;
+ background:linear-gradient(180deg,#eee7d3,#fcf8eb 6%,#fffcf3 47%,#faf5e6);
+ border-top:1px solid #9c763f8a;
+ box-shadow:0 -7px 18px #80531a0f;
+}
+#rollPane:before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(90deg,#8d5e2211,transparent var(--strap),transparent calc(100% - var(--strap)),#8d5e2211)}
+#rollPane:after{content:'';position:absolute;inset-block:0;left:50%;width:var(--page);transform:translateX(-50%);
+ background:linear-gradient(180deg,#f4ead85e,#fff4d85c);
+ box-shadow:inset 1px 0 #9271425c,inset -1px 0 #9271425c;
+ z-index:-1;pointer-events:none}
+#rollWindow{height:100%;overflow:hidden;overflow:clip;touch-action:none}
+#unbound{position:relative;width:var(--page);margin-inline:auto;height:100%;touch-action:none}
+#rollPane button{touch-action:none}
+#rollPane :focus-visible{outline-offset:1px}
+#turnEarlier,#turnLater{position:absolute;inset-block:0;width:var(--strap);z-index:2;color:var(--teal);display:grid;place-content:center;font-size:clamp(18px,1.6vw,26px)}
+#turnEarlier{left:0}
+#turnLater{right:0}
+#turnEarlier svg{transform:rotate(180deg)}
+/* A tap has a pressed state but should not leave the last margin lit. */
+@media (hover:hover){
+ #turnEarlier:enabled:hover,#turnLater:enabled:hover{color:var(--cinnabar);background-color:#9e6a3410}
+}
+#turnEarlier:enabled:active,#turnLater:enabled:active{color:var(--cinnabar);background-color:#9e6a3410}
+#rollPane>button:disabled{opacity:.16}
+.stripPage{position:absolute;inset:0;transform:translate3d(calc(var(--turn) * 100%),0,0);cursor:pointer}
+.rollText{position:absolute;inset:0 var(--gutter);display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+ color:#344a41;font:400 var(--letter)/1.42 var(--sans);letter-spacing:.015em}
+.rollText h2{margin:.12em 0 .26em;font:900 var(--queen)/1.5 var(--song);letter-spacing:.023em;color:#243f3d;text-wrap:pretty}
+.stripPage.core .rollText h2{color:#132e2e}
+.rollBrow,.rollTail,.gapJumps{display:flex;align-items:center;white-space:nowrap;gap:.8em}
+.rollBrow{font:500 var(--mini)/1.35 var(--sans);min-height:2em}
+.rollBrow strong{font:700 1.12em/1.32 var(--song);color:#634624;letter-spacing:.03em}
+.rollNames,.distance{font:500 1em/1.35 var(--sans);color:#615235}
+.core .rollBrow strong{color:#a23816}
+.rollBrow .distance{padding-inline-start:.85em;position:relative}
+.distance:before{content:'';position:absolute;left:0;top:42%;height:4px;width:4px;background:#ac8245;transform:rotate(45deg)}
+.rollActions{margin-left:auto;display:flex;align-items:center;gap:1em;white-space:nowrap}
+.rollActions button{font:600 1.045em/1.35 var(--sans);min-height:2.08em;color:#15504a;display:inline-flex;align-items:center;gap:.26em}
+.rollActions [data-join]{color:#a2351d;position:relative}
+.rollActions [data-join]:after{content:'';inset:auto -.05em .19em;position:absolute;height:1px;background:currentColor}
+@media(hover:hover){.rollActions button:hover{color:var(--cinnabar);background-color:#ab6e2511}}
+.rollActions svg{font-size:1em}
+.rollLines{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.12em .84em}
+.rollVerse{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;line-height:1.65;white-space:nowrap}
+.rollVerse b{font:600 .92em/1.5 var(--sans);color:#175b54;justify-self:start}
+.rollVerse:nth-child(2) b{color:#954323}
+.core .rollVerse{color:#172f30}
+@media(hover:hover){
+ button.rollVerse:hover,button.rollVerse:hover b{color:#a0391f}
+ button.rollVerse:hover span{text-decoration:underline;text-decoration-color:#aa683776;text-decoration-thickness:1px;text-underline-offset:.28em}
+}
+.rollTail{font:500 var(--mini)/1.45 var(--sans);color:#735d3e;gap:1.3em;margin-top:.49em;letter-spacing:0}
+.rollTail span+span{position:relative}
+.rollTail span+span:before{content:'';position:absolute;height:1em;width:1px;left:-.66em;top:.22em;background:#9c74475e}
+.takeLeaf{position:absolute;inset:0;width:100%;display:block}
+.takeLeaf>*{display:none}
+.stripPage:not(.core) .rollText{opacity:.82;transition:opacity .2s}
+.stripPage:not(.core):is(:hover,.brush) .rollText{opacity:1}
+.stripPage:is(.brush,:not(.core):hover) h2{color:#9c3822}
+#rollPane.dragging .stripPage,#rollPane.dragging button{cursor:grabbing}
+#rollPane.dragging .rollText{opacity:1}
+#rollPane .core:before{position:absolute;content:'';top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);height:8px;width:8px;background:#a5381e;border:2px solid #fff1ce;box-shadow:0 0 0 1px #a55e32}
+#rollPane .blankLeaf{cursor:default}
+.blankLeaf p{margin:.07em 0;color:#4b5c53;font-size:.96em;line-height:1.55}
+.gapJumps{font-size:.87em;gap:1.15em}
+.gapJumps button{display:inline-flex;align-items:center;gap:.47em;line-height:2;color:#21554e;font-weight:600}
+.gapJumps b{font:700 1em var(--song)}
+#leafShadow{position:absolute;top:var(--line);height:12px;width:12px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 1px #9a652d;background:#fff7e2;border:2px solid #e4ac4d;pointer-events:none;z-index:1}
+
+#desk.unfurled #hint{bottom:1.14%;width:auto;max-width:100%;min-width:0;padding:0;background:none;white-space:nowrap}
+#rollGuide{display:flex;align-items:center;justify-content:center;gap:.8em;white-space:nowrap;
+ padding:.14em 1.7em;background:linear-gradient(90deg,transparent,#fff9e7d9 12% 88%,transparent);
+ font:600 clamp(14px,min(1.22vw,2vh),20px)/1.55 var(--song);letter-spacing:.045em;color:#204442;text-shadow:0 0 5px #fff9eb}
+#rollGuide button{display:inline-flex;align-items:center;gap:.45em;justify-content:center;min-height:2em;
+ font:800 1em var(--song);pointer-events:auto;color:#a33b21}
+#rollGuide button svg{font-size:.8em;display:block}
+#rollGuide b{font:500 .85em var(--sans);letter-spacing:0}
+#rollGuide b+span{font:500 .86em var(--sans);letter-spacing:.01em}
+#rollGuide button:hover{text-decoration:underline;text-underline-offset:.3em}
+#desk.unfurled:not(.common) #names .meet strong:after{content:'';display:block;position:absolute;top:calc(50% + .59em);width:100%;height:2px;background:linear-gradient(90deg,transparent,#ffda5e 15% 85%,transparent);box-shadow:0 1px 2px #513309be}
+#desk.unfurled #names .meet:not(.station) strong{position:relative}
+#desk.unfurled #names .through strong{color:#ffeda8;text-shadow:0 0 8px #451108,0 1px 2px #432e12}
+#desk.unfurled #names .pale.through strong{color:#8d2e16;text-shadow:0 0 5px #fff5d5}
+#desk.unfurled.scrub #rollPane>*,
+#desk.unfurled.scrub :is(#leafShadow,#glosses){visibility:hidden}
+#desk.unfurled #margin{width:min(62vw,90vh)}
+#desk.unfurled #banner span{font-size:clamp(29px,min(4vw,6.7vh),75px)}
+@media(max-width:1290px){
+ #rollPane{--gutter:1.65vw;--letter:clamp(13px,1.22vw,15px);--queen:clamp(16px,1.69vw,20px)}
+ .rollLines{column-gap:.55em}
+ .rollText{letter-spacing:0}
+ .rollBrow{gap:.52em}
+ .rollActions{gap:.6em}
+}
+@media(max-width:975px),(max-height:471px){
+ #rollPane{--page:min(446px,calc(100% - 2 * var(--strap)),62vw);--gutter:18px;--letter:15px;--queen:20px;--mini:12px}
+ #rollPane .stripPage:not(.core) .rollText{display:none}
+ #rollPane .takeLeaf{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;color:#25453e;inset:auto;height:100%;width:calc(50vw - var(--page) * .5 - var(--strap));font:700 clamp(15px,2.12vw,19px)/1.45 var(--song)}
+ #rollPane .stripPage[data-offset^="-"] .takeLeaf{right:0}
+ #rollPane .takeLeaf>*{display:block}
+ #rollPane .takeLeaf b,#rollPane .takeLeaf small{font:500 12px/1.35 var(--sans);color:#715b39}
+ @media(hover:hover){#rollPane .takeLeaf:hover{color:var(--cinnabar)}}
+ .rollBrow{gap:.7em}
+}
+@media(max-width:661px){
+ #rollPane{--page:calc(100% - 2 * var(--strap));--strap:clamp(30px,8.9vw,44px);--gutter:8px;--mini:clamp(11px,3.02vw,13px);--queen:clamp(15px,4.65vw,21px);--letter:clamp(12px,3.64vw,16px)}
+ #rollWindow{margin-inline:var(--strap)}
+ #unbound{width:100%}
+ #rollPane:after{box-shadow:none;background:none}
+ #rollPane .core:before{display:none}
+ #rollPane .stripPage:not(.core) .rollText{display:flex}
+ #rollPane .takeLeaf{display:none}
+ .rollLines{column-gap:.58em}
+ .rollActions button{min-height:2.6em}
+ #rollGuide{font-size:14px;gap:.7em;letter-spacing:0;padding-inline:.8em}
+ #rollGuide button{min-height:2.35em}
+ #desk.unfurled #hint{bottom:.45%}
+ #desk.unfurled #margin{width:78vw}
+}
+@media(max-width:376px){
+ .rollActions{gap:.5em}
+ .rollBrow{gap:.49em}
+ .rollBrow .rollNames{letter-spacing:-.06em}
+ .rollVerse{line-height:1.82}
+ .rollActions svg{display:none}
+ .rollTail{font-size:11px;gap:1em}
+ #rollPane{--gutter:4px}
+ #rollGuide{gap:.53em;font-size:13px}
+}
+@media(max-height:740px){
+ #desk.unfurled{--roll:149px}
+ .rollText h2{margin:.05em 0 .15em;font-size:min(19px,var(--queen))}
+ .rollText{font-size:min(14px,var(--letter))}
+ .rollTail{margin-top:.26em}
+}
+@media(max-width:479px) and (min-height:596px) and (max-height:830px),(max-width:559px) and (min-height:471px) and (min-height:596px) and (max-height:830px){
+ #desk.unfurled #banner{top:calc(var(--top) + 5px);left:var(--pad);align-items:center}
+ #desk.unfurled #banner span{writing-mode:horizontal-tb;font-size:27px}
+ #desk.unfurled #banner i{margin-bottom:0}
+}
+@media(max-height:595px){
+ #desk.unfurled{--roll:131px}
+ .rollText h2{line-height:1.34;font-size:min(18px,var(--queen))}
+ .rollText{font-size:min(13px,var(--letter))}
+ .rollTail,.rollBrow{font-size:11px}
+ .rollTail{margin-top:.25em}
+ #desk.unfurled #banner{top:calc(var(--top) + 2%);left:var(--pad)}
+ #desk.unfurled #banner span{writing-mode:horizontal-tb;font-size:25px}
+ #desk.unfurled #banner i{display:none}
+ #desk.unfurled #hint{bottom:0}
+}
+@media(max-height:471px){
+ #desk.unfurled{--roll:106px}
+ .rollBrow,.rollActions button{min-height:1.9em}
+ .rollVerse{line-height:1.45}
+ .rollText h2{font-size:16px;margin:0;line-height:1.38}
+ .rollTail{margin-top:0}
+ #desk.unfurled #banner,#desk.unfurled #margin{display:none}
+ #rollGuide{font-size:12px}
+ .gapJumps button{line-height:1.68}
+}
+@media(max-height:377px){
+ #desk.unfurled:not(.following) #hint{display:none}
+}
+
+/* Only three columns are exposed, even at the ends of the roll. */
+@media(min-width:976px) and (min-height:472px){
+ #rollWindow{clip-path:inset(0 var(--strap))}
+}
+@media(min-width:976px) and (max-width:1100px){
+ #rollPane{--gutter:1.4vw;--mini:11.5px}
+ .rollActions svg{display:none}
+}
+@media(max-width:371px){
+ .rollBrow{letter-spacing:0}
+ #rollPane .rollTail{gap:1.08em}
+}
+
+/* A larger year-by-year scale only occupies the roll during a drag. */
+#yearLens{position:absolute;inset:0;display:none;pointer-events:none;
+ --index:clamp(16px,2.1vh,23px);
+ background:radial-gradient(ellipse at 50% 58%,#fff7db88 5%,transparent 73%)}
+#desk.unfurled.scrub #yearLens{display:block;visibility:visible}
+#desk.unfurled.scrub #rollPane:after{visibility:hidden}
+#lensTip{position:absolute;inset:0 0 51%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+ justify-items:end;gap:clamp(16px,2vw,32px);font:500 var(--index) var(--sans);color:#715938}
+#lensTip small:last-child{justify-self:start}
+#lensTip small.rich{color:#175950}
+#lensYear{font:800 1.36em var(--song);color:var(--cinnabar);letter-spacing:.05em}
+#lensBand{position:absolute;inset:46% 0 0;overflow:hidden;overflow:clip;mask-image:linear-gradient(90deg,transparent,black 11% 89%,transparent)}
+#lensStrip{position:absolute;left:50%;height:12px;top:24%;border-top:1px solid #a78c5f;will-change:transform;
+ background:repeating-linear-gradient(90deg,#ab9065 0 1px,transparent 1px var(--stride))}
+#lensStrip span{position:absolute;display:block;top:0;width:1px;height:100%;background:#a5875c}
+#lensStrip [data-slot="0"]{background:#a74e2a}
+#lensStrip b{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;
+ font:600 clamp(14px,1.9vh,20px)/1.27 var(--song);color:#654e31}
+#lensStrip i{width:10px;height:10px;position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+ background:#266253;box-shadow:0 0 0 1px var(--paper)}
+#lensStrip [data-items="2"]{box-shadow:0 0 0 1.65px var(--paper),0 0 0 3px #256556}
+#lensBand>i{position:absolute;left:50%;top:24%;background:#b1411c;transform:translateY(-1px);width:2px;height:18px}
+#lensBand>i:after{position:absolute;content:'';width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#a23518;top:-17px;left:50%}
+#desk.unfurled.scrub #flyingYear{display:none}
+#rollPane,#fourLeaves [data-cut],#rollGuide{-webkit-tap-highlight-color:transparent}
+@media(max-width:500px){
+ #lensTip{font-size:14px;gap:12px}
+ #lensTip b{font-size:18px;letter-spacing:.01em}
+}
+@media(max-height:471px){
+ #lensTip{font-size:15px}
+ #lensStrip{height:8px}
+ #lensBand>i{height:10px}
+ #lensBand>i:after{width:6px;height:6px;top:-14px}
+}
+
+.stripPage.closedEdge{pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;
+ color:#7b6848;font:500 var(--mini) var(--sans);letter-spacing:.08em}
+.closedEdge b{display:flex;align-items:center;gap:.8em;font:700 1.3em var(--song);letter-spacing:.2em;padding-left:.2em}
+.closedEdge b:before,.closedEdge b:after{content:'';height:1px;width:3.4em;background:linear-gradient(90deg,#977c4700,#ae8e5e)}
+.closedEdge b:after{transform:scaleX(-1)}
+@media(max-width:975px),(max-height:471px){.stripPage.closedEdge{display:none}}
+
+#rail.foldMarks #words .dateStamp{font-family:var(--song);letter-spacing:.04em}
+#rail.foldMarks #words .dateStamp span{position:relative}
+#rail.foldMarks #words .dateStamp:is(.now,:hover,:focus-visible) i{background:#a33b21;height:1.45px}
+#rail.foldMarks #words .dateStamp:is(.now,:hover,:focus-visible) span{box-shadow:inset 0 -.25em #d9b85f49}
+
+/* Two directions on the sheet turn leaves. The date is a one-year step. */
+#desk.unfurled #adjacent{position:relative}
+#desk.unfurled #adjacent button svg{display:none}
+#adjacent button span{display:none}
+#desk.unfurled #adjacent button span{display:block;white-space:nowrap;font:600 clamp(12px,.95vw,15px)/1.5 var(--sans);letter-spacing:.02em}
+#desk.unfurled #adjacent:after{position:absolute;content:"";top:32%;height:36%;width:1px;left:50%;background:#94774e6b;pointer-events:none}
+@media(max-width:780px),(max-height:520px){
+ #desk.unfurled #adjacent button span{font-size:clamp(11px,2.93vw,13px);letter-spacing:0}
+}
+@media(max-width:358px){
+ #desk.unfurled #adjacent:after{display:none}
+ #desk.unfurled #adjacent{gap:3px}
+}
+/* A sailing map never carries the article-specific gold ink of the
+   previous stop, even if both years share exactly the same polygons. */
+#desk.unfurled.scrub :is(#names,#afterimage) .nation.indexed strong{color:inherit;text-shadow:inherit}
+#desk.unfurled.scrub :is(#names,#afterimage) .station.indexed i{background:#2d5956;border-color:#fff4cc;box-shadow:0 0 0 1px #224741cf,0 0 5px #233e38aa}
+#desk.unfurled.scrub .frontier.other{stroke:#ffebba;stroke-width:1.27}
+
+/* Keep the rail, its short diagonal leaders and the map-period dot in a
+   consistent paint layer as the leaf slides. Only the visible roll asks
+   for this. The full map keeps the original, lighter compositing path. */
+#desk.unfurled #rail,
+#desk.unfurled #period i,
+#desk.unfurled .dateStamp i{will-change:transform}
