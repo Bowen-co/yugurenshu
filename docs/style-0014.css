@@ -1,0 +1,241 @@
+/* 刑罚的轻重 */
+#dropInk{
+ display:flex;pointer-events:auto;align-items:center;justify-content:center;gap:.72em;
+ min-height:34px;letter-spacing:.06em;font:800 1em/1.5 var(--song);color:#133f3a;white-space:nowrap;
+ text-shadow:0 0 6px #fff5de,0 0 13px #fff6da;
+}
+#dropInk b{font-weight:inherit;border-bottom:1px solid #37746670}
+#dropInk span{font:700 .76em/1 var(--song);letter-spacing:.05em;padding:.22em .3em;color:#a03721;border:1px solid currentColor;border-radius:1px 3px 2px 3px;transform:rotate(-2deg)}
+#dropInk:hover b{color:var(--cinnabar);border-color:currentColor}
+#hint:has(#dropInk:not([hidden])){width:max-content;max-width:100%}
+@media(max-width:479px),(max-width:559px) and (min-height:471px){
+ #hint:has(#dropInk:not([hidden])){gap:.8em;letter-spacing:.028em;white-space:nowrap}
+ #hint:has(#dropInk:not([hidden])) #welcome i{display:none}
+ #dropInk{gap:.45em;letter-spacing:.029em}
+}
+@media(max-width:360px){#dropInk span{display:none}}
+#note.weight{
+ --words:clamp(15px,min(1.18vw,1.92vh),21px);
+ --quote:clamp(20px,min(1.57vw,2.73vh),33px);
+ --number:clamp(19px,min(1.6vw,2.66vh),31px);
+ --tiny:clamp(12px,min(1vw,1.62vh),18px);
+ --breath:clamp(10px,1.64vh,21px);
+}
+#note.weight #heading{justify-content:initial;min-width:0;gap:10px;margin-bottom:var(--breath)}
+#note.weight .meta{min-width:0;display:flex;align-items:center;gap:.7em;flex-shrink:1;font-size:var(--tiny)}
+#note.weight .meta .land{flex-shrink:0}
+#note.weight #why>span:last-child{white-space:nowrap;border:0}
+#note.weight #viewEssay{display:inline-flex;align-items:center;gap:.42em;margin-left:auto;flex:none;min-height:30px;font:700 calc(var(--tiny) + 1px)/1.4 var(--song);white-space:nowrap;color:#195750;letter-spacing:.04em}
+#viewEssay span{border-bottom:1px solid #54756a88}
+#viewEssay:is(:hover,:focus-visible) span{color:var(--cinnabar)}
+#note.weight #verso{padding-right:0}
+#note.weight.moreText #verso{padding-right:10px}
+#note.weight h1{font:900 clamp(25px,min(2.39vw,4.2vh),46px)/1.26 var(--song);margin:0 0 .45em;letter-spacing:.012em;text-wrap:balance;text-wrap:pretty}
+#note.weight h1 span{display:inline}
+#note.weight .scene,#note.weight .weightAfter{font:400 var(--words)/1.74 var(--sans);margin:.1em 0 var(--breath);text-wrap:pretty;color:#3e4c43;letter-spacing:.012em}
+#note.weight .weightAfter{color:#50513e;font-size:calc(var(--words) - 1px)}
+.weight .essayVoice{width:100%;display:block;position:relative;padding:var(--breath) 0 calc(1.15 * var(--breath)) 1.1em;margin:0 0 var(--breath);
+ border-block:1px solid var(--hair);text-align:left;line-height:1.48}
+.weight .essayVoice:before{content:'';position:absolute;top:calc(var(--breath) + .16em);bottom:calc(1.15 * var(--breath) + .32em);width:3px;left:1px;background:linear-gradient(#a13721 20%,#bd814f88)}
+.weight .essayVoice small{display:block;color:#844225;font:600 var(--tiny)/1.4 var(--sans);letter-spacing:.1em}
+.weight .essayVoice q{display:block;quotes:none;margin:.21em 0 .29em;color:#173f3c;font:800 var(--quote)/1.54 var(--song);letter-spacing:.017em;text-wrap:pretty}
+.weight .essayVoice:hover q{color:var(--cinnabar)}
+.weight .essayVoice>span{font:400 var(--words)/1.7 var(--sans);text-wrap:pretty;color:#44504a;display:block}
+.weight .tallyHeading{font:600 var(--tiny)/1.4 var(--sans);color:#795735;display:flex;justify-content:space-between;align-items:center;margin-top:.5em}
+.weight .tallyHeading small{font-weight:400;font-size:1em;color:#546355}
+.tally{
+ display:grid;grid-template-columns:1.23fr repeat(3,1fr);margin:.46em 0 var(--breath);
+ align-items:stretch;line-height:1.35;isolation:isolate;--slot:calc(var(--number) * 1.53)
+}
+.tally .tallyStub,.tally button.columnYear{display:grid;grid-template-rows:calc(var(--slot) * .89) var(--slot) var(--slot);align-items:center;text-align:center;padding:.18em 0 .33em;color:#344438;min-width:0;white-space:nowrap}
+.tally .tallyStub{text-align:left;font:500 var(--tiny)/1.25 var(--sans);padding-left:0}
+.tallyStub span{display:block}
+.tally b{font:700 calc(var(--tiny) + .8px)/1.45 var(--song);letter-spacing:.02em;color:#1f554f;white-space:nowrap}
+.tally .tallyStub>b{color:#705332}
+.tally .quantity{display:flex;align-items:center;flex-direction:column;gap:2px;width:100%}
+.quantity i{display:block;width:calc(var(--num) * .75);height:3px;background:#2d7068}
+.tier1 i{background:#a8783d}
+.tally .quantity em{font:600 var(--number)/1.03 var(--fig);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.025em}
+.tally button.columnYear:hover,.tally button.columnYear:focus-visible{background:#c8ad7640}
+.tally button.columnYear[aria-current=true]{background:linear-gradient(180deg,#bd592316,#ba82360c);box-shadow:inset 0 1.5px #b3492cba,inset 0 -1px #b3492c50}
+.tally button.columnYear:is([aria-current=true],:hover) :is(b,em){color:#993921}
+#note.weight #sourceTurn{display:flex;justify-content:space-between;align-items:center;gap:.66em;padding-top:var(--breath)}
+#note.weight #book{font-size:calc(var(--tiny) + 1px);padding:.68em .98em;letter-spacing:.02em;flex:none;min-height:32px;white-space:nowrap}
+.weightText{color:#175d56;font:600 calc(var(--tiny) + 1px)/1.65 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.37em;text-decoration-color:#28635980;white-space:nowrap;min-height:36px}
+#note.weight.trim{--breath:9px}
+#note.weight.snug{--words:15px;--quote:19px;--number:18px;--tiny:13px;--breath:7px}
+#note.weight.snug .scene,#note.weight.snug .weightAfter{line-height:1.55}
+#note.weight.smallType{--breath:6px}
+#note.weight.smallType h1{font-size:24px}
+#note.weight.smallType #sourceTurn{padding-top:4px}
+#desk.weighing #aside{max-width:min(16.5em,32vw)}
+#desk.weighing #aside b strong{transform:none;letter-spacing:0}
+#desk.weighing #aside>span{font-family:var(--song);line-height:1.6}
+@media(max-width:920px) and (orientation:portrait),(max-width:479px),(max-width:559px) and (min-height:471px){
+ #note.weight{--words:clamp(14px,3.59vw,19px);--quote:clamp(18px,4.52vw,26px);--number:clamp(18px,4.34vw,24px);--tiny:clamp(12px,3.18vw,16px);--breath:9px;
+  height:min(calc(100% - 180px),clamp(325px,53vh,617px))}
+ #note.weight #heading{gap:.43em;margin-bottom:3px;min-height:30px}
+ #note.weight h1{font-size:clamp(21px,5.7vw,32px);margin-bottom:6px;text-wrap:balance}
+ #note.weight #sourceTurn{padding-top:4px}
+ #note.weight .scene,#note.weight .weightAfter{line-height:1.56}
+ #note.weight.trim{--breath:6px}
+ #note.weight .essayVoice{padding-left:13px}
+ #note.weight .essayVoice q{margin:.18em 0;line-height:1.37}
+ #note.weight .essayVoice>span{line-height:1.5}
+ #note.weight .tally{--slot:calc(var(--number) * 1.34)}
+ #note.weight.snug,#note.weight.smallType{--words:14px;--tiny:12px;--quote:17px;--number:17px;--breath:5px}
+ #note.weight.smallType h1{font-size:20px}
+ #desk.weighing #aside{max-width:93vw}
+ #desk.weighing #aside.loose>span{font-size:13px;line-height:1.43}
+ #note.weight #viewEssay{letter-spacing:.02em}
+}
+@media(max-height:690px) and (orientation:portrait),(max-width:375px){
+ #desk.weighing #aside.loose{display:none}
+ #note.weight #viewEssay svg{display:none}
+ #note.weight #book svg{display:none}
+ #note.weight .meta .land{font-size:16px}
+ #note.weight #heading{gap:.25em}
+ #note.weight .meta{gap:.38em;letter-spacing:0}
+}
+@media(orientation:landscape) and (max-width:1010px), (max-height:530px){
+ #note.weight #book svg,#note.weight #viewEssay svg{display:none}
+ #note.weight .meta{gap:.2em;letter-spacing:0}
+ #note.weight .meta,#note.weight.snug .meta{font-size:12px}
+ #note.weight .meta .land{font-size:16px}
+ #note.weight #heading{gap:4px}
+ #note.weight #book{padding:.43em .6em}
+ #note.weight #why>span:last-child{white-space:normal;line-height:1.36}
+ #note.weight #sourceTurn{gap:.18em}
+}
+
+/* 书页的眉题、行文、引文与小注分四级。 */
+.studyDetail{--slowgreen:#185750;--wine:#9e3c27;--faded:#70634e;--indent:clamp(11px,1.65vw,22px);--fine:clamp(13px,1.03vw,15px);--slip:clamp(17px,2vw,26px)}
+#paper .chapter, #paper .essayIntro,#paper .canto,#paper .manuscript{max-width:690px;margin-inline:auto}
+#paper :is(.chapter,.essayIntro) h3{font-size:clamp(24px,2.6vw,38px);line-height:1.34;letter-spacing:.026em;margin:.31em 0}
+#paper .chapter .leadIn{font:550 clamp(18px,1.58vw,23px)/1.8 var(--song);color:#243c36;letter-spacing:.022em;margin:.68em 0 1.15em}
+#paper .chapter h4{font:800 clamp(20px,1.73vw,25px)/1.44 var(--song);margin:.29em 0;letter-spacing:.04em;text-wrap:pretty}
+#paper .chapter h4+p{margin-top:.45em}
+#paper .chapter .docket{margin-top:1.5em}
+#paper .diptych{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--hair);margin:1.2em 0 1.7em;background:linear-gradient(98deg,#bb974813,#ffffff18)}
+#paper .diptych>div{margin:1.24em 0;display:flex;flex-direction:column;align-items:start;padding-inline:var(--indent);min-width:0}
+#paper .diptych>div+div{border-left:1px solid var(--hair)}
+#paper .diptych small{color:#854729;font-weight:600}
+#paper .diptych b{font:800 clamp(18px,1.54vw,23px)/1.6 var(--song);letter-spacing:.02em;color:#164f49;margin-top:.42em;text-wrap:pretty}
+#paper .diptych p{font-size:15px;line-height:1.72;margin:.45em 0}
+#paper .diptych button{margin-top:auto}
+#paper .studyDetail :is(.proofWord,.footText,.journalNav button){color:var(--slowgreen);font:600 var(--fine)/1.66 var(--sans);
+ display:inline-flex;align-items:center;gap:.6em;min-height:34px;text-align:left}
+#paper .studyDetail .footText>span{color:#8d472c}
+#paper .studyDetail :is(.proofWord,.footText,.journalNav button) svg{width:1em;height:1em}
+#paper .studyDetail button:not(.columnYear):is(:hover,:focus-visible){color:var(--wine)}
+#paper .studyDetail :is(.proofWord,.footText,.journalNav button,.readerTools button):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.29em;text-decoration-thickness:1px}
+#paper .studyDetail .readerTools{gap:.2em 1.6em}
+#paper .studyDetail .journalNav{display:flex;align-items:center;gap:.28em 1.5em;flex-wrap:wrap;border-top:1px solid var(--hair);margin-top:1.8em;padding-top:.8em}
+#paper .studyDetail .journalNav button{font-size:15px}
+#paper .journalNav button:last-child{margin-left:auto}
+#paper .chapter :is(.leafText,.reckon,.backThen){margin-top:1.75em;padding-top:1em;border-top:1px solid var(--hair)}
+#paper .chapter .leafLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .9em}
+#paper .chapter .leafLine .footText{letter-spacing:.03em;font-size:calc(var(--fine) + 1px)}
+#paper .chapter .bindingNote{color:var(--faded);font-size:15px;padding-left:1em;border-left:2px solid #b57344b0;margin-top:1.5em}
+#paper .chapter .who{font-size:var(--fine);color:var(--faded);line-height:1.63}
+#paper .tally.uncut{--number:clamp(21px,2.1vw,32px);--tiny:clamp(14px,1.14vw,17px);--breath:12px;grid-template-columns:1.12fr repeat(3,1fr);border-bottom:1px solid var(--hair);margin-top:1.48em}
+#paper .tally.uncut :is(.columnYear,.tallyStub){grid-template-rows:calc(var(--slot) * .66) calc(var(--slot) * .61) var(--slot) var(--slot);padding:.56em 0 .62em}
+#paper .tally.uncut small{color:#766143;font-size:calc(var(--tiny) - 1px)}
+#paper .essayIntro .readerTools{margin-bottom:1.1em}
+#paper .studyDetail .canto{border-top:1px solid var(--hair);padding:1.6em 0 1.7em}
+#paper .studyDetail .canto h4{color:#7f4227;margin:0 0 .88em;font:700 16px/1.5 var(--song);letter-spacing:.1em}
+#paper .canto blockquote{margin:0 0 .7em;color:#113c35;padding-left:var(--indent);border-left:2px solid #b07040a3;letter-spacing:.03em}
+#paper .canto p{margin:0 0 .83em}
+#paper .studyDetail .sourceLine{color:var(--faded);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.12em .65em;font:500 13px/1.6 var(--sans)}
+#paper .studyDetail .sourceLine a{white-space:nowrap}
+#paper .studyDetail .manuscript{margin-top:1.1em;border-bottom:1px solid var(--hair)}
+#paper .studyDetail .manuscript summary{padding-block:.82em}
+#paper .studyDetail .manuscript p:not(.digest){font-size:14px}
+
+/* 假想的三天 */
+#paper #workday .leadIn{margin-bottom:.54em}
+.choseDays{display:flex;align-items:center;gap:1em;min-height:54px}
+.choseDays label,.choseDays output{color:var(--ink);font:600 17px/1.55 var(--song);white-space:nowrap}
+.choseDays output{color:var(--wine);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+#paper #duration{
+ flex:auto;min-width:40px;height:42px;accent-color:var(--slowgreen);background:none;cursor:ew-resize;
+ appearance:none;-webkit-appearance:none;touch-action:pan-y;overflow:visible;outline-offset:-4px}
+#duration::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#60877b 49.64%,#a85f37 49.64% 50.36%,#60877b 50.36%);border-radius:2px}
+#duration::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border-radius:50%;height:21px;width:21px;margin-top:-9px;background:#225d55;border:3px solid #fcf3d9;box-shadow:0 0 0 1px #1f6156}
+#duration::-moz-range-track{height:3px;background:#60877b}
+#duration::-moz-range-thumb{border-radius:50%;height:17px;width:17px;border:2px solid #fff4de;background:#225d55}
+.ledger{margin-block:.68em 1.3em;border-block:1px solid var(--hair);font-variant-numeric:lining-nums tabular-nums}
+.ledgerRow{display:grid;grid-template-columns:1.4fr repeat(3,1fr) 1.06fr;align-items:center;gap:.4em;font:700 var(--slip)/1.3 var(--fig);min-height:2.25em;text-align:center}
+.ledgerRow b{font:600 16px/1.3 var(--song);text-align:left}
+.ledgerRow+.ledgerRow{border-top:1px solid #b8a5714d}
+.ledgerRow.heads,.ledgerRow.heads :is(b,strong){color:#71603f;font:500 var(--fine)/1.55 var(--sans);min-height:0}
+.ledgerRow.heads{min-height:2.84em}
+.ledgerRow:not(.heads) span{position:relative;display:flex;align-items:center;justify-content:center;height:1.6em}
+.ledgerRow i{position:absolute;left:8%;height:1.34em;width:calc(var(--rest) * .84);background:#397d7128;box-shadow:inset 0 -2px #23695eb0;transition:width .2s var(--ease)}
+.ledgerRow em{font-style:normal;position:relative}
+.ledgerRow strong{color:var(--wine)}
+#paper #workday #subtotal h4{color:var(--wine)}
+#paper #workday .backThen{margin-top:1.18em;padding-top:1.1em}
+@media(max-width:640px){
+ #paper .studyDetail .readerTools{gap:.1em .95em}
+ #paper .chapter .leadIn{line-height:1.68}
+ #paper .chapter .leafLine{gap:0 .48em}
+ #paper .studyDetail .footText{gap:.44em}
+ #paper .diptych{grid-template-columns:1fr;margin-bottom:1.25em}
+ #paper .diptych>div{display:block;margin:.85em 0;padding:0 var(--indent)}
+ #paper .diptych>div+div{border:0;border-top:1px solid var(--hair);margin-top:0;padding-top:.82em}
+ #paper .diptych b{display:block;margin-top:.27em}
+ #paper .diptych p{margin:.2em 0}
+ #paper .studyDetail .journalNav{gap:.12em .87em}
+ #paper .tally.uncut{--number:19px;--tiny:13px}
+ #paper .tally.uncut small{font-size:11px}
+ #paper .studyDetail .canto{padding-block:1.2em}
+ #paper .studyDetail .canto h4{margin-bottom:.65em}
+ #paper .chapter .leafText{margin-top:1.2em;padding-top:.78em}
+ #paper .chapter h4{font-size:19px}
+ #paper #workday .leadIn{font-size:17px}
+ .ledgerRow{min-height:2.4em;gap:.1em}
+ .ledgerRow b{font-size:14px}
+ .ledgerRow.heads,.ledgerRow.heads :is(b,strong){font-size:12px}
+ .choseDays{gap:.68em}
+ .choseDays label,.choseDays output{font-size:15px}
+}
+@media(max-width:370px){
+ #paper .studyDetail .journalNav button{font-size:14px}
+ #paper .chapter .leafLine .footText{font-size:13px;gap:.4em}
+ #paper .tally.uncut{--tiny:12px}
+ .ledgerRow{grid-template-columns:1.55fr repeat(3,1fr) 1.12fr}
+}
+@media(prefers-reduced-motion:reduce){.ledgerRow i{transition:none}}
+
+#rail.studying #specks i:not(.with,.now,.hot){opacity:.17}
+#rail.studying #specks i.with:not(.now){background:#a54724}
+#rail.studying #words .dateStamp span{color:#1c534c;letter-spacing:.02em}
+#rail.studying #words .dateStamp:is(.now,:hover,:focus-visible) span{color:#98311c;box-shadow:inset 0 -.26em #ce9c543c}
+#rail.studying #words .dateStamp:is(.now,:hover,:focus-visible) i{background:#913b20;height:1.5px}
+
+#paper .chapter .twoEdicts{margin:1.7em 0 1.33em;padding-top:1.4em;border-top:1px solid var(--hair)}
+#paper .twoEdicts .diptych{margin:1em 0 .8em}
+#paper .twoEdicts b em{color:#a7371f;font-style:normal;box-shadow:inset 0 -.2em #b050252e}
+#paper .twoEdicts .proofWord{font-size:var(--fine);margin-left:-.37em}
+#paper .studyDetail [data-cut] h4:focus{outline:none;color:#9c361f}
+#paper .studyDetail [data-cut] h4:focus:before{content:'◆';padding-right:.5em;font-size:.7em}
+@media(max-width:355px){
+ #note.weight #sourceTurn{gap:.42em}
+ #note.weight #book{padding-inline:.67em}
+}
+
+.rollActions [data-issue-note]{color:var(--cinnabar);text-decoration:underline;text-underline-offset:.26em;text-decoration-color:#a45d3399}
+#rollGuide [data-all-issues]{color:#8c361e;letter-spacing:.027em}
+@media(max-width:360px){
+ #rollGuide:has([data-all-issues]){gap:.54em}
+ #rollGuide:has([data-all-issues]) span{display:none}
+}
+
+@media(max-height:377px){
+ #desk.unfurled:not(.following) #hint:has([data-all-issues]){
+   display:flex;left:var(--pad);bottom:2px;transform:none;width:max-content;height:31px;min-width:0
+ }
+ #hint:has([data-all-issues]) #rollGuide{padding-inline:.42em;letter-spacing:0;gap:.4em}
+ #hint:has([data-all-issues]) #rollGuide span{display:none}
+}

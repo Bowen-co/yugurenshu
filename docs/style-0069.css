@@ -1,0 +1,943 @@
+
+/* 随文对读。图在一侧，窄屏把它放回第一段之后。 */
+.jzSet{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.jzArt{width:100%;position:relative;isolation:isolate;overflow:hidden;flex:2 0 auto;height:clamp(125px,24vh,320px);max-height:39vh;mask-image:linear-gradient(to bottom,#000 56%,#000b 78%,transparent 100%)}
+.jzArt img{object-position:center 64%;display:block}
+.jzSet:has(.jzLetters,.jzSeam,.jzRhyme) .jzArt{height:clamp(80px,14vh,235px);max-height:31vh}
+.jzSet:has(.jzMap) .jzArt{height:clamp(66px,11.75vh,245px);max-height:28vh}
+#jzMargins{--sp:clamp(27px,4vw,72px);--s:clamp(15.5px,1.25vw,21px);--t:clamp(19px,1.51vw,26px);
+ position:relative;padding:1.07em var(--sp) 1.7em;font:510 var(--s)/1.78 var(--song);letter-spacing:.035em;line-break:strict;
+ flex:1 0 auto;min-width:0;width:100%;max-width:850px;margin:0 auto;text-wrap:pretty}
+#jzMargins:has(.jzWindow){padding-block:.28em 1.3em}
+#jzMargins button{text-align:inherit;letter-spacing:inherit}
+#jzMargins p{margin:0}
+.jzHeading,.jzStepper,.jzHeading>button,.jzHeading .jzStepper>button,.jzDue,.jzCaption .jzSwitch,.jzKnot{display:flex;align-items:center}
+.jzHeading{justify-content:space-between;min-height:41px;line-height:1.47;gap:.4em;padding-bottom:.54em;letter-spacing:.05em}
+.jzHeading>b{font:800 var(--t)/1.51 var(--song);text-wrap:balance}
+.jzHeading small,.jzHeading>button,.jzStepper,.jzCaption,.jzKnot,.jzDue,.jzFine,.jzSwitch,.jzYears,.jzSideLink{font:570 max(13.25px,.841em)/1.66 var(--sans);color:var(--sepia);letter-spacing:.047em}
+.jzHeading>button{gap:.55em;color:#145848;min-height:38px;white-space:nowrap}
+.jzHeading>button:after{height:1px;background:currentColor}
+.jzHeading button[data-jz=du]{padding-inline:.78em;box-shadow:inset 0 0 0 1px #8c733c73;border-radius:2px}
+.jzStepper{gap:.65em;white-space:nowrap;letter-spacing:.016em;margin-right:0}
+.jzHeading .jzStepper>button{height:36px;width:36px;justify-content:center;color:var(--deep);position:relative}
+.jzStepper .jzI{width:1.1em;height:1.1em}
+.jzStepper span{font-weight:660;color:var(--seal)}
+#jzMargins .jzSwitch,.jzYears{position:relative;display:flex;justify-content:space-between;gap:.25em .4em;border-block:1px solid var(--thin);flex-wrap:wrap;margin-bottom:1.19em;color:var(--pine)}
+#jzMargins .jzSwitch button,.jzYears button{position:relative;min-height:42px;white-space:nowrap;font-weight:585;flex:auto;padding:.52em .06em;text-align:center}
+.jzSwitch button:after,.jzYears button:after{content:"";display:block;width:1.65em;height:2px;position:absolute;left:50%;bottom:-1px;background:currentColor;opacity:0;transform:translateX(-50%) scaleX(.33);transition:opacity .18s,transform .24s ease}
+#jzMargins [aria-pressed=true]{color:var(--seal);font-weight:710}
+#jzMargins button[aria-pressed=true]:after{opacity:1;transform:translateX(-50%)}
+#jzMargins .jzCitation{display:flex;flex-direction:column;align-items:flex-start;position:relative;isolation:isolate;width:100%;padding:.95em 1.93em 1em 1em;background:linear-gradient(100deg,#fff9e98c,#fffcf08a);border:1px solid #a876412e;text-align:start;font:675 var(--t)/1.78 var(--song);color:var(--deep);letter-spacing:.05em}
+.jzCitation small{color:var(--sepia);font:560 max(13px,.685em)/1.6 var(--sans);padding-bottom:.34em;letter-spacing:.057em}
+.jzCitation .icon{color:#986d39;position:absolute;bottom:1em;right:.825em;font-size:.68em;opacity:.89}
+#jzMargins :is(.jzCitation,.jzRhymes,.jzLetter) em,.jzTable em{font-style:normal;color:var(--seal);font-weight:780}
+#jzMargins .jzCitation em{background:linear-gradient(transparent 72%,#dba35342 72%)}
+#jzMargins .jzKnot{position:relative;gap:1em;justify-content:center;min-height:3.32em;color:#84512e;letter-spacing:.19em;font-size:max(.75em,12.5px)}
+.jzKnot i{width:2.7em;height:1px;background:var(--thin)}
+#jzMargins .jzPoint,#jzMargins .jzCaption>strong{display:block;font:760 1.13em/1.56 var(--song);margin-top:1em;color:var(--deep);letter-spacing:.05em}
+#jzMargins .jzMeaning{font:535 var(--s)/1.87 var(--song);letter-spacing:.039em;margin-top:.86em;color:#243f36}
+#jzMargins :is(strong,.jzPoint)+.jzMeaning{margin-top:.47em}
+#jzMargins .jzFine{font-weight:455;line-height:1.76;letter-spacing:.039em;margin-top:1.08em;color:#705b3d}
+#jzMargins .jzSideLink,#jzMargins .jzMarginRef{display:flex;gap:.65em;align-items:center;min-height:40px;margin-top:.86em;color:var(--pine)}
+#jzMargins .jzMarginRef{font:630 1em/1.75 var(--song);letter-spacing:.06em}
+#jzMargins .jzMarginRef .icon{font-size:.89em;flex-shrink:0;color:#91602f}
+.jzSideLink .jzI{width:1em;height:1em}
+.jzAfter .jzCitation,.jzSeam .jzCitation{font-size:.96em}
+#jzMargins :is(.jzAfter,.jzSeam) .jzCitation{padding:.72em 1.84em .72em .96em}
+#jzMargins .jzSeam .jzCitation+.jzCitation{border-top:none}
+.jzHalf{margin-block:.45em 1.3em;display:grid;gap:.6em}
+#jzMargins .jzHalf .jzCitation{font-size:1.3em}
+#jzMargins .jzHalf .jzCitation small{margin-bottom:.16em}
+#jzMargins .jzWindow{position:relative;overflow:hidden;box-shadow:0 1px 2px #72543218;width:100%;isolation:isolate}
+.jzWindow:after{pointer-events:none;position:absolute;inset:0;content:"";border:1px solid #a47d4557;box-shadow:inset 0 0 42px #ad763517;background:linear-gradient(155deg,#fffdf42f,#eddbae11);mix-blend-mode:multiply;opacity:.66}
+.jzMap{display:block;width:100%;height:auto;overflow:hidden}
+.jzMap text{font-family:var(--song);font-weight:780;letter-spacing:.05em;paint-order:stroke;stroke:#fbf1d7;fill:#133b34;stroke-width:4.25;stroke-linejoin:round}
+.jzMap .jzTag{font:600 16.6px var(--sans);letter-spacing:.025em;fill:#4d4a2e}
+.jzMap .jzCompass text{font-size:16px}
+.jzMap .jzSegment path{fill:none;stroke:#fff7db;stroke-width:4.75;stroke-linecap:round}
+.jzMap .jzSegment path+path{stroke:#326a62;stroke-width:2.45;stroke-dasharray:7.2 5}
+.jzMap .jzSegment[data-gap] path+path{stroke-dasharray:1.2 6.6}
+.jzMap g[data-loc]{color:#22584c;cursor:default}
+.jzMap g[data-loc] circle,.jzMap g[data-loc] rect:not(.jzTarget){fill:currentColor;stroke:#fff7d9;stroke-width:2}
+.jzMap g[data-kind=now]{color:var(--seal)}
+.jzMap g[data-kind=now] .jzPulse{stroke:currentColor;stroke-width:1.25;fill:#f3cca682}
+.jzMap g[data-kind=now] text:not(.jzTag){fill:#922f18}
+.jzMap g[data-kind=poem] rect:not(.jzTarget),.jzMap g[data-kind=hint] circle{fill:#fff5d4;stroke:#785525;stroke-width:2.5}
+.jzMap :is(g[data-kind=poem],g[data-kind=hint]) text{fill:#67471d}
+.jzMap g[role=button]{cursor:pointer;outline:none}
+.jzMap g[role=button]:is(:hover,:focus-visible) text{fill:var(--seal);text-decoration:underline}
+#jzMargins .jzYears,#jzMargins .jzNative .jzSwitch{margin-block:.73em}
+#jzMargins .jzYears{gap:.13em}
+#jzMargins .jzYears button{text-align:center;font-size:1em;letter-spacing:.02em}
+.jzYears button sup{font-size:.62em;position:absolute;top:.39em}
+#jzMargins .jzNative .jzCitation{margin-top:.83em;padding:.46em 1.8em .46em .75em;font-size:1.06em}
+#jzMargins .jzNative .jzCitation svg{bottom:.89em}
+#jzMargins .jzNative .jzMeaning,#jzMargins .jzDufu .jzMeaning{margin-top:.56em}
+#jzMargins .jzNative .jzFine,#jzMargins .jzDufu .jzFine{margin-top:.53em}
+#jzMargins .jzLetter{display:flex;justify-content:space-around;align-items:stretch;overflow:hidden;
+ background:linear-gradient(100deg,#efe2c2 0%,#fff6de 10%,#fffae8 50%,#f8edcf 91%,#f2e4c2 100%);
+ min-height:12em;border:1px solid #a7774859;padding:.75em 13%;flex-direction:row-reverse;
+ font:650 clamp(18px,1.45vw,27px)/1.6 var(--song);box-shadow:0 3px 7px #7844140c;color:#403729;letter-spacing:.07em}
+#jzMargins .jzLetter button{flex:1;display:block;writing-mode:vertical-rl;min-width:0;text-align:start;position:relative;border-right:1px solid #be633d56;height:12.72em;padding-inline:.13em;white-space:nowrap;line-height:1.95}
+#jzMargins .jzLetter button:last-child{border-left:1px solid #be633d56}
+#jzMargins .jzLetter button[aria-pressed=true]{background:#ac481413;color:var(--deep)}
+#jzMargins .jzLetter button[aria-pressed=true] em{box-shadow:inset -.22em 0 #dca15344}
+.jzCaption .jzSwitch{margin-top:1.31em}
+#jzMargins .jzCaption .jzSwitch button{font:650 1.24em/1.5 var(--song);padding:.26em 0}
+#jzMargins .jzCaption>strong{font-size:1.34em}
+#jzMargins .jzRhymes{border:1px solid var(--thin);background:#fff7e382;padding:.46em 0;letter-spacing:.062em;font:650 var(--t)/1.68 var(--song)}
+#jzMargins .jzRhymes button{display:grid;grid-template-columns:4.05em 1fr;align-items:center;text-align:left;gap:.38em;width:100%;position:relative;padding:.42em .8em}
+.jzRhymes small{font:490 .735em/1.72 var(--sans);letter-spacing:.03em;color:var(--sepia);word-break:keep-all}
+.jzRhymes span{white-space:pre-line}
+.jzRhymes em{background:#b3451710;padding-inline:.1em}
+.jzSyllables{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;font-size:.98em;margin-top:1.27em}
+#jzMargins .jzSyllables button{position:relative;min-height:36px;text-align:center;border-bottom:1px solid var(--thin);font-weight:680}
+#jzMargins .jzSyllables button[aria-pressed=true]{color:#fff9ea;background:#93361f;border-color:#93361f;border-radius:2px}
+#jzMargins .jzAccounts{margin-block:.35em 1.35em;letter-spacing:.055em}
+.jzTable,.jzCarry{padding:1.21em .88em 1.46em;background:#fff9ea75;border:1px solid var(--thin);font:600 1em/1.75 var(--song)}
+.jzTable{display:flex}
+.jzTable>div{flex:1;display:flex;gap:.33em;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.jzTable>div+div:before{content:"";position:absolute;inset:0 auto 0 -1px;width:1px;background:var(--thin)}
+.jzTable small,.jzCarry small,.jzTable span{font:560 max(.83em,13px)/1.73 var(--sans);letter-spacing:.05em;color:var(--sepia)}
+.jzTable small{color:#744921}
+.jzTable b{font-size:1.25em;font-weight:740}
+.jzTable span:empty{display:none}
+.jzDue{justify-content:space-between;padding:.73em .2em 0;letter-spacing:.026em}
+.jzDue b{color:#98361f;font:730 1.27em/1.7 var(--song);letter-spacing:.037em}
+.jzCount{display:grid;gap:1.3em;padding:1.14em 1.85em 2em}
+.jzCount>div:first-child{flex-direction:row;gap:.8em}
+.jzCount>div+div:before{display:none}
+#jzMargins .jzCount button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--thin);background:#fffaed;border-radius:50%;color:#70442a}
+.jzCount button .jzI{width:1.12em;height:1.12em}
+.jzCount .jzBins{display:grid;grid-template-columns:3.2em minmax(5em,1fr) 3.4em;align-items:center;justify-content:stretch;color:#216451}
+.jzCount .jzBins:last-child{color:var(--seal)}
+.jzCount .jzBins i{height:.87em;background:#e2d3af;position:relative}
+.jzCount .jzBins i:after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--load))}
+.jzCount .jzBins em{color:inherit;text-align:right;font-size:.98em;letter-spacing:0;white-space:nowrap}
+.jzCarry{padding:1.4em 1.8em}
+.jzCarry small{display:block;margin-bottom:.81em}
+.jzCarry div{display:flex;align-items:center;min-height:2.4em;gap:.81em}
+.jzCarry div span{min-width:4.5em}
+.jzCarry i{display:block;width:calc(100% - 10em);border-top:1.6px dashed #9f783e;position:relative}
+.jzCarry i:after,.jzCarry i:before{content:"";position:absolute;left:-3px;top:-4px;background:#ad5c2f;width:6px;height:6px;border:1px solid #935134;border-radius:50%}
+.jzCarry i:after{left:100%}
+.jzCarry i.jzNear{width:calc((100% - 10em) * .44);border-color:var(--pine)}
+.jzCarry i.jzNear:after{background:var(--pine);border-color:var(--pine)}
+#jzMargins button:disabled{opacity:.32;cursor:default}
+@media(hover:hover){
+ #jzMargins button:not(:disabled):hover,#jzMargins button:not(:disabled):hover small{color:var(--seal)}
+ #jzMargins .jzLetter button:hover,#jzMargins .jzCitation:hover,#jzMargins .jzSwitch button:hover,#jzMargins .jzYears button:hover,.jzSyllables button:hover{background-color:#fdf4df}
+ #jzMargins .jzCitation:hover{border-color:#b67851ae}
+ #jzMargins .jzSyllables button[aria-pressed=true]:hover{color:white}
+}
+@media(min-width:900px) and (max-width:1199px){
+ #jzMargins{--sp:2.66vw;--t:clamp(17.5px,1.72vw,19px);--s:15.6px}
+ .jzSyllables{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #jzMargins .jzLetter{padding-inline:7%}
+ .jzHeading>button{font-size:13px}
+ .jzHeading .jzStepper{gap:.3em}
+ #jzMargins .jzRhymes button{padding-inline:.5em;grid-template-columns:3.62em 1fr}
+}
+@media(min-width:900px) and (max-aspect-ratio:13/9){
+ .jzSet{min-height:min(100%,96vw)}
+}
+@media(min-width:900px) and (min-aspect-ratio:7/4){
+ .jzSet:has(.jzMap) .jzArt{max-height:10.8vh}
+ #jzMargins:has(.jzMap){max-width:calc(90vh - 1em)}
+ #jzMargins .jzLetter{font-size:clamp(17px,2.43vh,26px)}
+ #jzMargins .jzHeading{min-height:37px}
+ .jzSet:has(.jzLetters,.jzSeam,.jzRhyme) .jzArt{max-height:17vh}
+}
+@media(max-width:899px),(max-height:460px){
+ .jzSet{min-height:0;width:100%;background:#f2e8cf91;border-block:1px solid #90622e46}
+ #jzMargins,#jzMargins:has(.jzMap){width:100%;--sp:clamp(14px,4.5vw,28px);--s:clamp(16px,2.65vw,18px);--t:clamp(18.5px,3.35vw,22px);max-width:none;padding-block:.74em 1.45em}
+ #jzMargins .jzHeading{padding-bottom:.58em}
+ .jzSet .jzArt,.jzSet:has(.jzLetters,.jzSeam,.jzRhyme) .jzArt{height:clamp(90px,30vw,180px);max-height:none}
+ .jzSet:has(.jzMap) .jzArt{display:none}
+ #jzMargins .jzWindow{width:calc(100% + 2*var(--sp));margin-left:calc(0px - var(--sp))}
+ .jzNative .jzSwitch{font-size:14px}
+ .jzMap .jzTag{font-size:17.4px}
+ #jzMargins .jzLetter{padding:.87em 8%;font-size:clamp(18px,4.6vw,21px)}
+ #jzMargins .jzHeading>button{min-height:36px;gap:.28em}
+ .jzStepper{gap:.19em}
+}
+@media(max-width:540px){
+ .jzSyllables{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #jzMargins .jzSyllables button{min-height:41px}
+ #jzMargins .jzHeading b{letter-spacing:.026em}
+ #jzMargins .jzRhymes button{padding-inline:.53em;grid-template-columns:3em 1fr;gap:.57em}
+ .jzTable,.jzCount,.jzCarry{padding-inline:.96em}
+ .jzCount,.jzTable{font-size:.94em}
+ #jzMargins .jzSwitch{font-size:13.6px;gap:.3em .06em;letter-spacing:.015em}
+ .jzYears{font-size:13px}
+}
+@media(max-width:374px){
+ #jzMargins{--sp:12px;--t:17.5px;--s:15.5px}
+ #jzMargins .jzHeading>button{font-size:13px;padding-inline:.4em}
+ #jzMargins .jzHeading b{font-size:17px}
+ #jzMargins .jzSwitch{font-size:13px}
+ #jzMargins .jzStepper{gap:.05em}
+ #jzMargins .jzHeading .jzStepper>button{width:31px}
+ .jzSyllables{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #jzMargins .jzLetters .jzHeading .icon{display:none}
+ .jzYears{font-size:12px}
+ #jzMargins .jzRhymes button{font-size:.96em}
+ .jzCount .jzBins{grid-template-columns:3em 1fr 3em}
+}
+
+@media(min-width:900px){
+ .jzRead:is([data-k=geese],[data-k=south])[data-v="2"] .jzArt{display:none}
+ .jzRead:is([data-k=geese],[data-k=south])[data-v="2"] #jzMargins{padding-top:.8em;max-width:min(100%,calc(78vh + 2vw))}
+ .jzWindow,.jzMap{touch-action:pan-y}
+}
+
+/* 纸上拨一拨钱数、年成，页首的插画不跟着升降。矮窗先让给字。 */
+@media(min-width:900px) and (min-height:461px){
+ .jzSet{--headband:24vh}
+ .jzSet:has(.jzLetter,.jzSeam,.jzRhyme,.jzAfter){--headband:15.6vh}
+ .jzSet:has(.jzMap){--headband:12vh}
+ .jzRead[data-v="4"] .jzSet{--headband:17vh}
+ .jzSet .jzArt,.jzSet:has(.jzLetters,.jzSeam,.jzRhyme,.jzMap) .jzArt{flex:0 0 min(320px,var(--headband));height:var(--headband)}
+ #jzMargins{flex:0 0 auto}
+}
+@media(min-width:900px) and (min-height:461px) and (max-height:755px){
+ .jzSet{--headband:17.5vh}
+ .jzSet:has(.jzLetter,.jzAfter,.jzMap,.jzRhyme,.jzSeam){--headband:7vh}
+ .jzRead[data-v="4"] .jzSet{--headband:5.3vh}
+ #jzMargins,#jzMargins:has(.jzWindow){padding-block:.48em .79em}
+ #jzMargins .jzHeading{margin-bottom:.25em;min-height:34px}
+ #jzMargins .jzSwitch{margin-bottom:.75em}
+ #jzMargins .jzCaption .jzSwitch{margin-top:.83em}
+ #jzMargins .jzLetter{font-size:17px}
+ #jzMargins .jzPoint{font-size:1.16em}
+ #jzMargins .jzMeaning{margin-top:.32em}
+ #jzMargins .jzFine{margin-top:.56em}
+ #jzMargins .jzDue{margin:.58em auto}
+}
+@media(min-width:900px) and (min-height:461px) and (max-height:620px){
+ .jzSet .jzArt{display:none}
+ #jzMargins:has(.jzWindow){max-width:calc(71vh + 5vw)}
+}
+
+#jzMargins .jzToMap{gap:.32em;color:#0f584c;letter-spacing:.05em;font-weight:600;border-bottom:1px solid #2d6b573f;min-height:35px;margin-bottom:.38em}
+#jzMargins .jzToMap .jzI{width:1em;margin-left:-.19em}
+#jzMargins .jzToMap span{font-family:var(--sans);font-variant-numeric:tabular-nums}
+#jzMargins .jzToMap:hover,#jzMargins .jzToMap:focus-visible{color:var(--seal);border-color:currentColor}
+#jzMargins .jzCapital .jzCitation small{font-size:.79em}
+#jzMargins .jzMap [data-jz=pick]:hover circle{stroke:#a95022}
+@media(max-width:460px){#jzMargins .jzHeading .jzToMap{font-size:13px;letter-spacing:0;gap:.21em;padding-inline:.1em}}
+
+/* 与古人书 · 九章。地图下方的纸张与卷内共用一套墨色与字体。 */
+#jz {
+ --deep:#183d37;--pine:#20554a;--sepia:#775632;--thin:rgba(134,92,43,.275);--faint:#ede0be;
+ --seal:#9d351d;--side:clamp(24px,4.15vw,90px);--bar:clamp(62px,8.2vh,94px);
+ --footage:clamp(54px,7.6vh,82px);--nav:clamp(14.5px,1.14vw,19px);--measure:clamp(17.5px,1.44vw,23px);
+ --leaf:#fbf7ed;--gutter:clamp(38px,5.3vw,136px);
+ border:0;inset:0;position:fixed;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ margin:0;background:#f8f2e2;color:var(--deep);overflow:hidden;isolation:isolate;
+ text-rendering:optimizeLegibility;font:500 var(--nav)/1.6 var(--sans);
+}
+#jz::backdrop{background:#eae0c7}
+#jzFloor,.jzLibrary,.jzRead{height:100%;overflow:hidden;position:relative;min-width:0}
+.jzLibrary,.jzRead{display:grid;grid-template-rows:var(--bar) minmax(0,1fr);isolation:isolate}
+.jzLibrary{background:radial-gradient(ellipse at 51% 31%,#fffcf0 10%,transparent 75%),#f4ecd9}
+.jzLibrary:after,.jzRead:after,.jzSlip:after{content:"";pointer-events:none;position:absolute;inset:0;background:var(--hw-fiber) 0 0/210px;mix-blend-mode:multiply;opacity:.065;z-index:9}
+.jzI{width:1.25em;height:1.25em;display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none}
+#jz button:focus-visible,#jz a:focus-visible,#jz summary:focus-visible,.jzBy:focus-visible{outline:2px solid #aa4a29;outline-offset:2px;border-radius:2px}
+#jz :is(#jzGallery,#jzPage,#jzLedger,#jzSide):focus{outline:none}
+#jz a{color:inherit}
+#jz .jzHead,#jz .jzTail,#jz .jzSlipBar{position:relative;z-index:5;background:#f9f3e4ed;font:600 var(--nav)/1.5 var(--sans)}
+#jz .jzHead{padding-inline:var(--side);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--thin)}
+.jzHead>div,.jzHead>button,.jzHead>span,.jzHead button,.jzTail button,.jzSlipBar button{
+ display:inline-flex;gap:.47em;align-items:center;white-space:nowrap;min-height:42px;letter-spacing:.05em}
+.jzHead>div,.jzHead>button{justify-self:start}
+.jzHead .jzBack .jzI{width:1.17em;transform:translateY(-.1em)}
+.jzHead #jzName{font:800 clamp(24px,2.05vw,42px)/1.3 var(--song);letter-spacing:.18em;margin:0;justify-self:center;display:flex;align-items:center}
+.jzHead #jzName>span{display:inline-block;letter-spacing:.25em;font-size:.6em;border-left:1px solid var(--thin);margin-left:.78em;padding-left:1.13em;color:var(--seal)}
+.jzHead .jzSearch{min-height:38px;justify-self:end;gap:.56em;color:var(--pine);border-bottom:1px solid #8f723c66;position:relative}
+.jzHead .jzSearch input{-webkit-appearance:none;appearance:none;width:clamp(145px,13vw,236px);border:0;background:transparent;padding:.25em 1.65em .25em 0;outline:0;color:var(--deep);font-weight:540;font-size:.963em;line-height:1.65}
+.jzSearch input::-webkit-search-cancel-button{display:none}
+.jzSearch:focus-within{border-color:var(--seal)}
+.jzSearch input::placeholder{color:#70664f;letter-spacing:.04em}
+.jzSearch .jzClear{position:absolute;right:0;min-height:34px;width:32px;justify-content:center}
+.jzSearch .jzClear .jzI{width:1.03em}
+#jzGallery,#jzPage,#jzSide,#jzLedger{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ab925e96 transparent}
+.jzDisplay{max-width:1920px;padding:0 var(--side) calc(var(--side)*.6);margin:auto}
+.jzIntro{display:flex;align-items:center;justify-content:space-between;min-height:clamp(55px,8vh,90px);color:var(--sepia);letter-spacing:.05em;gap:1.2em}
+.jzIntro>p{margin:0;font:500 clamp(14px,1.12vw,20px)/1.66 var(--song)}
+.jzIntro>small{font-size:.84em;font-weight:500;letter-spacing:.13em;color:#75674b;flex-shrink:0}
+.jzIntro .jzContinue{display:inline-flex;min-height:40px;gap:.81em;align-items:center}
+.jzContinue i{color:var(--seal);font:620 .9em/1.5 var(--sans);white-space:nowrap}
+.jzContinue strong{color:var(--pine);font-weight:690}
+.jzContinue:hover strong{color:inherit}
+.jzContinue .jzI,.jzPick .jzI{width:.89em;height:.89em}
+#jzTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vh,40px) clamp(19px,2.04vw,46px)}
+.jzTile{min-width:0;position:relative;border-bottom:1px solid var(--thin)}
+#jz .jzCover{width:100%;position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;min-height:max(clamp(127px,9.6vw,210px),min(18.1vh,15vw));color:var(--deep);overflow:hidden}
+.jzCover:before,.jzCover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2}
+.jzCover:before{background:linear-gradient(110deg,#ebe2c6,#e7d5ae)}
+.jzCover:after{border:1px solid #805e2630;z-index:2}
+.jzPicture,.jzValley,.jzPicture img,.jzArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jzValley{background:none center/cover no-repeat}
+.jzPicture{left:auto;right:0;width:81%;z-index:-1;mask-image:linear-gradient(95deg,transparent 1%,#0002 23%,#0008 47%,#000 68%);transition:transform .71s var(--ease),filter .58s ease;transform-origin:70% 50%}
+.jzTile .jzPicture img{object-position:71% 63%}
+.jzTile[data-vol="4"] .jzPicture{width:96%}
+.jzTile[data-vol="5"] .jzPicture img{object-position:91% 67%}
+.jzTile[data-vol="6"] .jzPicture img{object-position:85% 66%}
+.jzTile[data-vol="7"] .jzPicture img{object-position:100% 64%}
+.jzTile[data-vol="8"] .jzPicture img{object-position:93% 58%}
+.jzTile[data-vol="9"] .jzPicture img{object-position:80% 62%}
+.jzTitle{position:relative;display:grid;justify-items:start;line-height:1.48;gap:.29em;align-self:stretch;letter-spacing:.07em;color:inherit;padding:.77em 5.3%;text-shadow:0 1px 2px #f7f0db,0 1px 8px #fff4d9,0 0 15px #f7f1da}
+.jzTitle small,.jzTitle>span{font:570 clamp(12px,.96vw,17px)/1.45 var(--sans);color:#694621;letter-spacing:.08em;display:flex;align-items:center;gap:1.05em}
+.jzTitle i,.jzWhere i{letter-spacing:.08em;border:1.3px solid;border-radius:2px;display:inline-block;transform:rotate(-2.5deg);color:var(--seal);font:750 1.028em/1.5 var(--song);padding:0 .37em}
+.jzTitle strong{font:850 clamp(20px,1.63vw,32px)/1.54 var(--song);letter-spacing:.045em;white-space:nowrap;transition:color .3s}
+.jzTitle>span{color:#393f2e;font-size:clamp(12px,1vw,18px);font-family:var(--song);font-weight:650}
+#jz .jzPick{display:flex;align-items:center;gap:.71em;min-height:clamp(43px,5.9vh,68px);width:100%;padding:.37em 1%;color:var(--pine);font:560 clamp(14px,1.09vw,20px)/1.6 var(--song);letter-spacing:.02em}
+.jzPick span{font:600 .88em/1.25 var(--sans);letter-spacing:.11em;border-right:1px solid var(--thin);padding-right:.65em;flex:none;color:var(--seal)}
+.jzPick b{font-weight:570}
+.jzPick .jzI{margin-left:auto;transition:transform .24s}
+.jzEndMark{display:flex;justify-content:center;align-items:center;gap:.72em;color:#8e7752;font-size:.9em;margin-top:3.9vh;letter-spacing:.25em}
+.jzEndMark:before,.jzEndMark:after{content:"";height:1px;background:var(--thin);width:4.4em;margin-inline:.5em}
+#jzResults{width:min(960px,100%);margin:0 auto;min-height:10em;padding-top:.6em}
+#jzResults>p{margin:0 0 .65em;color:var(--sepia);font-size:.96em}
+#jzResults>button{display:grid;width:100%;grid-template-columns:minmax(8em,20%) 1fr auto;gap:.3em 1em;align-items:baseline;border-top:1px solid var(--thin);padding:1.1em .2em}
+#jzResults>button:has(.jzI)>.jzI{align-self:center;width:1em}
+#jzResults small{color:var(--seal);font-size:.95em;letter-spacing:.04em}
+#jzResults b{font:760 1.24em/1.55 var(--song);letter-spacing:.05em}
+#jzResults em{display:block;font:480 .97em/1.84 var(--sans);color:#46594e;margin-top:.36em;text-wrap:pretty}
+#jzResults mark,#jzLedger mark{color:var(--seal);background:#d6a35229}
+@media(hover:hover){
+ #jz .jzCover:hover strong,#jz .jzPick:hover{color:var(--seal)}
+ #jz .jzPick:hover .jzI{transform:translateX(3px)}
+ .jzCover:hover .jzPicture{transform:scale(1.063);filter:saturate(1.1)}
+}
+@media(min-width:901px) and (max-width:1170px){
+ #jz{--side:3.05vw}
+ .jzTitle strong{font-size:clamp(17px,1.82vw,22px)}
+ #jz .jzPick{gap:.47em;font-size:13.6px}
+ .jzPick span{letter-spacing:.022em;padding-right:.49em}
+}
+@media(max-width:900px){
+ #jz{--side:4vw;--bar:58px;--nav:14.5px}
+ #jzTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 20px}
+ .jzTitle strong{font-size:clamp(18px,2.6vw,23px)}
+ .jzIntro>small{display:none}
+ .jzTitle small,.jzTitle>span{font-size:13px}
+ .jzHead .jzSearch input{width:145px}
+}
+@media(max-width:650px){
+ #jz{--side:5vw;--bar:55px;--nav:14px;--footage:54px}
+ #jzTiles{grid-template-columns:1fr;gap:20px}
+ .jzBar.jzHead #jzName{font-size:20px;letter-spacing:.085em;justify-self:center;white-space:nowrap}
+ .jzBar.jzHead #jzName>span{font-size:.65em;padding-left:.61em;margin-left:.62em;letter-spacing:.1em}
+ .jzHead .jzSearch{border:0;min-height:44px;cursor:pointer;gap:.34em;padding-left:1px}
+ .jzHead .jzSearch input{position:relative;width:3.82em;padding-right:0;cursor:pointer;font-size:14px}
+ .jzHead .jzSearch input::placeholder{letter-spacing:0}
+ .jzHead .jzSearch:not(:focus-within):has(.jzClear[hidden]) input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+ .jzHead .jzSearch:not(:focus-within):has(.jzClear[hidden]):after{content:'查找';cursor:pointer}
+ .jzHead .jzSearch:focus-within,.jzHead .jzSearch:has(.jzClear:not([hidden])){position:absolute;right:var(--side);width:66%;background:#f9f3e4;border-bottom:1px solid var(--thin);padding-inline:.3em}
+ .jzBar:has(.jzSearch:focus-within) #jzName,.jzBar:has(.jzClear:not([hidden])) #jzName{visibility:hidden}
+ .jzHead .jzSearch:focus-within input,.jzHead .jzSearch:has(.jzClear:not([hidden])) input{width:90%;font-size:16px;cursor:text;padding-right:1.6em}
+ .jzIntro{min-height:0;padding:1.15em .1em}
+ .jzIntro>p{font-size:14.5px}
+ #jz .jzCover{min-height:clamp(124px,31.4vw,172px)}
+ #jz .jzPick{min-height:47px;font-size:clamp(13.8px,3.85vw,16px)}
+ .jzTitle strong{font-size:clamp(19px,5.42vw,26px)}
+ .jzTitle small,.jzTitle>span{font-size:clamp(12px,3.44vw,16px)}
+ .jzPick .jzI{margin-right:4px}
+ .jzEndMark{margin-block:24px}
+ #jzResults>button{grid-template-columns:1fr auto}
+ #jzResults small{grid-column:span 2}
+}
+@media(max-width:370px){
+ #jz{--nav:13.5px;--side:4.3vw}
+ .jzBar.jzHead #jzName{font-size:18px}
+ .jzPick .jzI{display:none}
+}
+@media(max-height:460px){
+ #jz{--bar:45px;--footage:43px;--nav:13.5px}
+ #jzTiles{gap:16px 17px}
+}
+
+#jzResults>p{padding-block:1em .1em}
+#jzResults>p span{font-size:.9em}
+#jzResults small i{display:inline-block;border:1px solid #a3592e70;color:#845a27;font:560 .855em/1.41 var(--sans);letter-spacing:.06em;margin-left:.6em;padding:.02em .31em}
+#jzResults span{overflow-wrap:anywhere;min-width:0}
+#jzResults button:hover b{color:var(--seal)}
+::highlight(jzLine){color:#842d17;background:#ebcd8b78}
+#jz .jzFound,#csLeaf .jzFound{background:#ebcd8b4d}
+
+#jzResults .jzHitBy{display:block;font:570 .93em/1.6 var(--sans);color:#79603a;margin-top:.3em}
+#jzResults .jzHitBy+em{font:550 1.06em/1.82 var(--song);margin-top:.15em}
+
+/* Page and witness slip */
+.jzRead{--wing:43%;--air:clamp(28px,3.5vw,72px);--height:calc(100dvh - var(--bar) - var(--footage) - env(safe-area-inset-bottom) - env(safe-area-inset-top));background:linear-gradient(90deg,#eee4cd 0%,#f8f0dc calc(var(--wing) - 5%),#f1e9d5 var(--wing),#fffdf6 var(--wing),#faf6ec 90%,#f5efdf 100%);grid-template-rows:var(--bar) minmax(0,1fr) var(--footage)}
+#jz .jzLeft,#jz .jzRight{gap:clamp(16px,2.3vw,56px)}
+#jz .jzRight{justify-self:end}
+.jzHead .jzToShelf,.jzHead .jzQuit{color:#6f6043}
+.jzHead .jzSource span{margin-left:-.47em}
+.jzHead .jzQuit{min-width:36px;justify-content:flex-end;margin-inline:0}
+.jzHead .jzQuit svg{width:1.43em;height:1.43em}
+#jz .jzName{font:790 clamp(20px,1.59vw,32px)/1.42 var(--song);display:inline-flex;align-items:center;gap:.74em;letter-spacing:.065em}
+.jzHead .jzName small{color:var(--seal);font:670 .704em var(--sans);border-right:1px solid var(--thin);letter-spacing:.125em;padding-right:1.1em}
+.jzHead .jzName b{font:inherit}
+.jzHead .jzName em{display:none;font:inherit}
+.jzName svg{width:.75em;height:.75em;color:#87642f}
+.jzSpread{position:relative;display:grid;grid-template-columns:var(--wing) minmax(0,1fr);min-height:100%;align-items:start}
+#jzSide{grid-column:1;grid-row:1;position:sticky;top:0;width:100%;height:var(--height);border-right:1px solid #a2783842;scrollbar-width:thin;overscroll-behavior-y:auto}
+#jzCopy{grid-column:2;grid-row:1;align-self:start;justify-self:center;max-width:calc(33.5em + var(--gutter)*2);padding:clamp(45px,6.9vh,110px) var(--gutter) clamp(39px,6vh,97px);
+  font:500 var(--measure)/2.00 var(--song);letter-spacing:.038em;line-break:strict;min-width:0;text-wrap:pretty}
+.jzWhere{display:flex;align-items:center;gap:.93em;font:590 clamp(13.4px,1.03vw,18px)/1.65 var(--sans);letter-spacing:.08em;color:var(--sepia)}
+.jzWhere i{font-size:1.015em;white-space:nowrap}
+.jzFore h2{font:840 clamp(27px,2.41vw,41px)/1.51 var(--song);text-wrap:balance;letter-spacing:.058em;margin:.52em 0 .77em;color:#113b35}
+.jzFore h2>span{display:inline-block;max-width:100%}
+.jzFore h2:after{content:"";width:1.62em;display:block;height:1px;background:linear-gradient(to right,var(--seal) 0 40%,var(--thin) 40%);margin-top:.68em}
+.jzFrom{font:500 .79em/1.7 var(--sans);color:var(--sepia);margin-block:-.5em .9em;display:block}
+#jzCopy p,#jzCopy h3{margin:0}
+#jzCopy :is(.jzFore,.jzProse)>p{color:#213a34;text-align:justify;text-justify:inter-ideograph}
+#jzCopy .jzProse>p{margin-top:.89em}
+#jzCopy h3{font:740 1.18em/1.6 var(--song);letter-spacing:.06em;position:relative;padding-top:1.38em;color:#18493f}
+#jzCopy h3:before{content:"";height:.7em;width:2px;background:#b34a27;display:inline-block;margin-right:.5em}
+#jzCopy p a{color:#1e6356;text-decoration:none;border-bottom:1px solid #367b696e;padding-bottom:.06em;transition:color .17s,border-color .17s}
+#jzCopy p a:hover,#jzCopy p a:focus-visible{color:var(--seal);border-color:currentColor;background:linear-gradient(0deg,#eac48f54 29%,transparent 29%)}
+#jz .jzText{display:block;margin:1.34em 0 1.21em;color:#18554a;position:relative;padding:.08em 0 .09em 1.08em;max-width:100%;border-left:2px solid #aa8039a3;white-space:normal;letter-spacing:inherit;text-align:start}
+#jz .jzText+.jzText{margin-top:-.22em}
+#jz .jzText>span{display:block;font:645 1.06em/1.74 var(--song);letter-spacing:.052em;white-space:pre-wrap}
+#jz .jzText>small{display:block;font:490 clamp(13.3px,.73em,18px)/1.65 var(--sans);letter-spacing:.05em;color:#795e38;margin-top:.34em}
+#jz .jzText .icon{margin-left:.25em;transform:translateY(-.08em);color:var(--seal);font-size:.95em}
+#jz .jzText:is(:hover,:focus-visible){border-color:#b04827;color:var(--seal)}
+#jzCopy .jzBoundary{font:470 clamp(14px,.8em,19px)/1.96 var(--sans);letter-spacing:.035em;color:#685539;border-top:1px solid var(--thin);margin-top:2.44em;padding:1.12em 0}
+#jzCopy .jzBoundary>i{font:650 1em/1.63 var(--song);display:block;letter-spacing:.16em;margin-bottom:.4em;color:var(--seal)}
+#jz summary{cursor:pointer;padding:.55em 0;font-weight:620;color:var(--pine)}
+#jz summary:hover{color:var(--seal)}
+.jzBoundary details>p{padding-block:.3em .6em}
+.jzPapers{display:flex;flex-wrap:wrap;gap:0 1.95em;align-items:center}
+.jzPapers button{display:flex;align-items:center;gap:.63em;min-height:44px;font:620 .81em/1.8 var(--sans);letter-spacing:.015em;color:#234e45}
+.jzPapers button:hover{color:var(--seal)}
+.jzLast{font:500 .688em/1.68 var(--sans);text-align:center;letter-spacing:.2em;color:#816841;margin:3em 0 0}
+#csLeaf .jzEcho,#jz .jzEcho{margin:2em 0 0;line-height:1.7}
+.jzEcho>span{display:flex;align-items:center;gap:1em;font:680 clamp(14px,1.11vw,18px)/1.68 var(--song);letter-spacing:.17em;color:#8d381e}
+.jzEcho>span:after{content:"";flex:1;border-bottom:1px solid #a7875c78}
+#csLeaf .jzEcho a,#jz .jzEcho a{display:block;text-decoration:none;padding:.91em 1em .91em 0;font:585 clamp(16px,1.26vw,22px)/1.77 var(--song);letter-spacing:.045em;color:#1b574b}
+#csLeaf .jzEcho a+a,#jz .jzEcho a+a{padding-top:.51em}
+#csLeaf .jzEcho small,#jz .jzEcho small{font:550 .812em/1.72 var(--sans);display:block;letter-spacing:.048em;color:#745a35;margin-bottom:.31em}
+#csLeaf .jzEcho a:is(:hover,:focus-visible),#jz .jzEcho a:is(:hover,:focus-visible){color:#a5381d}
+.jzEcho .jzI{width:.85em;height:.85em;margin-left:.24em}
+#jz .jzTail{display:grid;grid-template-columns:var(--wing) auto;border-top:1px solid var(--thin)}
+#jz .jzSideFoot,#jz .jzTail nav{display:flex;align-items:center;margin:0;justify-content:space-between;padding-inline:var(--side);gap:8px;letter-spacing:.075em}
+#jz .jzSideFoot{background:#f5edd938;border-right:1px solid var(--thin)}
+#jz .jzSideFoot small{color:var(--sepia);font-size:.85em;font-weight:510}
+#jz .jzTail nav{padding-inline:var(--gutter)}
+#jz .jzTail nav button{font:inherit;width:auto}
+#jz .jzTail nav button .jzI{width:1.06em;height:1.06em}
+#jz .jzReveal,#jz .jzTail button[data-jz=next]{color:var(--seal)}
+#jz .jzTail nav .jzLoc{font-size:.94em;color:var(--sepia);letter-spacing:.045em;gap:.52em}
+.jzLoc em{font-style:normal;letter-spacing:.04em}
+#jz .jzTail nav button:not(:disabled):hover,#jz .jzTail button:not(:disabled):hover{color:#bc3811}
+.jzBarline{position:absolute;top:-1.25px;right:0;left:var(--wing);height:2px}
+.jzBarline i{display:block;background:#ac4024bc;width:100%;height:100%;transform:scaleX(0);transform-origin:left;pointer-events:none}
+#jzShade{display:flex;justify-content:flex-end;position:absolute;inset:0;z-index:20;background:#192f2cc7;align-items:stretch;cursor:pointer;isolation:isolate}
+.jzSlip{display:grid;grid-template-rows:var(--bar) minmax(0,1fr);min-height:0;position:relative;cursor:auto;background:linear-gradient(to right,#f7efdd,#fcf9ee 10%,#fbf6ea 91%,#f6ecd8);width:min(100%,max(670px,49vw));border-left:1px solid #9c6b3f45;box-shadow:-18px 0 70px #15211830;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+.jzSlipBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--thin);padding:0 7%}
+.jzSlipBar span{color:var(--seal);font:620 1em/1.65 var(--sans);letter-spacing:.066em}
+.jzSlipBar strong{font:800 1.32em/1.37 var(--song);letter-spacing:.108em}
+.jzSlipBar>button{justify-self:end;min-width:42px;justify-content:flex-end}
+.jzSlipBar>button .jzI{width:1.55em;height:1.55em}
+#jzLedger{padding:1.5em 8% 4em;line-break:strict;font-size:clamp(15px,1.2vw,21px)}
+.jzOriginal h2{font:760 1.52em/1.62 var(--song);margin:.58em 0 .47em;text-wrap:balance;letter-spacing:.03em}
+.jzKind,.jzOriginal .jzLocate{font:540 .88em/1.77 var(--sans);color:#765838;letter-spacing:.05em}
+.jzOriginal p{margin:.75em 0;line-height:1.94;color:#32423d;letter-spacing:.032em}
+.jzOriginal p>b{font-size:.91em;color:#884322;display:block;letter-spacing:.13em;margin:.65em 0 .12em}
+.jzOriginal blockquote{font:620 1.27em/1.97 var(--song);padding:1em 0;border-block:1px solid var(--thin);margin:1.05em 0;letter-spacing:.06em;white-space:pre-line}
+#jzLedger blockquote mark{color:#90371d;background:linear-gradient(transparent 64%,#cc854a42 64%)}
+#jzLedger details{margin-top:.93em;border-top:1px solid var(--thin);padding-top:.46em}
+#jzLedger summary{letter-spacing:.07em;font-size:1.03em}
+#jzLedger summary small{font:500 .79em/1.68 var(--sans);color:var(--sepia);margin-left:.63em}
+.jzRaw ol{list-style:none;margin:.48em 0;padding:0;border-left:2px solid #a87d464f}
+.jzRaw li{padding:.58em 0 .58em 1em;overflow-wrap:anywhere}
+.jzRaw li small{display:block;overflow-wrap:anywhere;font-size:.77em;color:var(--sepia);margin-bottom:.2em}
+.jzRaw li span{font:530 1.07em/1.78 var(--song);white-space:pre-wrap}
+#jzLedger details p,.jzCredit code,.jzCredit small{font:475 .86em/1.84 var(--sans);color:var(--sepia);overflow-wrap:anywhere}
+.jzCredit code{color:var(--pine);display:block;user-select:all}
+.jzCredit small{display:block;margin-top:.55em}
+.jzFinish{width:100%;display:flex;justify-content:space-between;gap:1em;align-items:center;border-top:1px solid var(--thin);padding-top:1em;margin-top:2em}
+.jzFinish button{display:inline-flex;align-items:center;gap:.67em;color:var(--seal);min-height:44px;letter-spacing:.08em;font-weight:630}
+.jzOrigins,.jzContents{display:grid;grid-template-columns:minmax(0,1fr);margin-block:.47em}
+.jzOrigins button,.jzContents button{width:100%;display:flex;align-items:center;gap:1.4em;padding:1.23em 0;line-height:1.65;border-bottom:1px solid var(--thin)}
+.jzOrigins span,.jzContents span{min-width:0;display:grid;gap:.34em;flex:1}
+.jzOrigins b,.jzContents b{font:700 1.16em/1.55 var(--song);letter-spacing:.024em}
+.jzOrigins em,.jzContents small{font:490 .93em/1.58 var(--sans);color:var(--sepia);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jzContents i{font:490 1.06em/1 var(--sans);color:var(--sepia)}
+.jzContents [aria-current] :is(i,b){color:var(--seal)}
+.jzOriginal .jzGloss{font:500 1.14em/1.93 var(--song)}
+@media(min-width:900px) and (max-width:1099px){
+ #jz{--gutter:3.7vw;--measure:17.4px}
+ .jzRead{--wing:41.5%}
+ #jz .jzSideFoot{padding-inline:2.8vw}
+}
+@media(max-width:899px),(max-height:460px){
+ #jz{--gutter:max(6vw,calc(50vw - 17em));--measure:clamp(17px,2.65vw,19.5px)}
+ .jzRead{background:linear-gradient(90deg,#f6f0de,#fefaf0 11%,#fffaf0 88%,#f5efdd 100%);--wing:0%}
+ .jzSpread{display:flex;flex-direction:column;align-items:stretch;max-width:678px;margin-inline:auto;padding:clamp(22px,5vw,45px) var(--gutter) 2em;font:500 var(--measure)/1.89 var(--song);letter-spacing:.025em;line-break:strict}
+ #jzCopy{display:contents;font:inherit;letter-spacing:inherit}
+ #jzCopy .jzFore{order:1}
+ #jzSide{order:2;position:relative;top:auto;overflow:visible;height:auto;min-height:0;border:none;margin-block:1.5em .3em}
+ #jzCopy .jzProse{order:3}
+ .jzFore h2{font-size:clamp(23px,5.1vw,31px);line-height:1.45;letter-spacing:.045em;margin:.52em 0 .75em}
+ .jzFore h2:after{margin-top:.49em}
+ #jz .jzTail{grid-template-columns:auto 1fr}
+ #jz .jzTail nav{padding-inline:4vw}
+ .jzBarline{left:0}
+ #jz .jzSideFoot small,.jzHead .jzSource span{display:none}
+ #jz .jzSideFoot{padding-inline:4vw}
+ #jz .jzText{padding-left:.8em;margin:1.38em 0}
+ #jz .jzPapers{gap:0 1.24em}
+ #jzLedger{padding:1.3em 6.25vw 3em}
+ .jzSlipBar{padding:0 6vw}
+}
+@media(max-width:729px){
+ #jz .jzName{font-size:19px;letter-spacing:.06em;gap:.52em}
+ #jz .jzName small{padding-right:.75em}
+ .jzHead .jzName em{display:block}
+ .jzHead .jzName b{display:none}
+ .jzHead .jzToShelf .jzI{display:none}
+ #jz .jzLeft,#jz .jzRight{gap:1.3vw}
+ #jz .jzName .jzI{display:none}
+ .jzHead .jzBack{gap:.33em}
+ .jzHead .jzQuit{min-width:32px;margin:0}
+ .jzHead .jzSource{gap:.33em}
+ #jz .jzTail nav .jzLoc span,.jzTail .jzReveal .jzI{display:none}
+}
+@media(max-width:480px){
+ #jz .jzHead{padding-inline:4vw}
+ #jz .jzLeft:has(.jzBack) .jzToShelf{display:none}
+ .jzHead .jzName em{font-size:18px}
+ #jz .jzTail nav button{gap:.22em}
+ .jzHead .jzSource .icon{display:none}
+ .jzWhere{letter-spacing:.02em;gap:.66em;font-size:13px}
+ .jzTail .jzReveal{letter-spacing:.028em}
+ #jz .jzTail nav .jzLoc{gap:.21em;letter-spacing:.018em}
+ .jzSlipBar strong{font-size:1.18em}
+ .jzOrigins button,.jzContents button{gap:1em}
+ .jzOriginal blockquote{font-size:1.22em}
+}
+@media(max-width:360px){
+ #jz .jzTail nav .jzLoc .jzI{display:none}
+ #jz .jzTail nav,#jz .jzSideFoot{padding-inline:3vw}
+ #jz .jzName{gap:.46em}
+ #jz .jzHead{padding-inline:3.45vw}
+ #jz .jzHead .jzName small{display:none}
+}
+@media(max-height:460px){
+ .jzSpread{padding-block:1.2em}
+ .jzFore h2{font-size:23px}
+ .jzHead #jzName,.jzHead .jzName{font-size:18px}
+ .jzHead .jzName b{display:none}
+ .jzHead .jzName em{display:block}
+ .jzRead .jzTail nav button{height:36px;min-height:36px}
+}
+
+#jz .jzRight:has(.jzQuit[hidden]){padding-right:0}
+#jz .jzHead .jzName{color:var(--deep)}
+#jz .jzHead button:hover,#jz .jzOrigins button:hover b,#jz .jzContents button:hover b{color:var(--seal)}
+#jz .jzHead #jzName button{cursor:pointer}
+#jz .jzSlipBar strong{white-space:nowrap}
+@media(max-width:600px){
+ .jzSlipBar:has(.jzContents),#jzShade[data-kind=contents] .jzSlipBar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:.64em}
+ #jzShade[data-kind=contents] .jzSlipBar strong{white-space:normal;font-size:clamp(14px,4.18vw,17px);letter-spacing:.05em;text-align:center}
+ #jzShade[data-kind=contents] .jzSlipBar>button{min-width:32px}
+}
+@media(max-width:359px){
+ #jz .jzTail nav button{letter-spacing:0;font-size:13.25px}
+ #jz .jzTail nav .jzLoc{font-size:12.5px}
+ #jz .jzHead .jzLeft button,#jz .jzHead .jzSource{font-size:13.4px}
+ .jzFore h2{font-size:21.25px}
+}
+
+.jzHead .jzRight>.jzSource{min-width:35px;justify-content:center}
+#jz .jzHead .jzRight{gap:1.34vw}
+#jz .jzHead .jzQuit{margin-inline:0}
+@media(max-width:372px){#jz .jzHead .jzName{letter-spacing:.02em}
+ #jz .jzHead .jzSource,#jz .jzHead .jzLeft button{letter-spacing:.026em}
+ #jz .jzHead .jzLeft button .jzI{width:1.06em}
+}
+
+/* Two witnesses can be read without replacing the editorial context. */
+.jzVariants,.jzInTune{margin:1.22em 0;padding:1em 1.05em;background:#ac7c3310;border-inline-start:2px solid #ab753967}
+.jzVariants>b{color:#914623;letter-spacing:.14em;font-size:.91em}
+.jzVariants>div,.jzVariants>button,.jzInTune button{display:grid;align-items:center;grid-template-columns:6.45em minmax(0,1fr) 2em;gap:.72em;width:100%;min-height:46px;line-height:1.61;padding:.36em .05em;text-align:left}
+.jzVariants>div{margin-top:.55em;border-top:1px solid var(--thin)}
+.jzVariants>button,.jzInTune button+button{border-block:1px solid var(--thin)}
+.jzInTune button+button{border-bottom:none}
+.jzInTune button{grid-template-columns:3.55em minmax(0,1fr) 1.5em}
+.jzVariants i,.jzVariants small,.jzInTune small{color:var(--sepia);font:545 .82em/1.65 var(--sans);overflow-wrap:anywhere}
+.jzVariants i{text-align:center;font-size:.76em;color:var(--seal)}
+.jzVariants span,.jzInTune span{font:663 1.115em/1.65 var(--song);letter-spacing:.043em}
+.jzVariants svg,.jzInTune svg{width:1.22em;justify-self:center;color:var(--seal)}
+.jzVariants button:focus-visible,.jzInTune button:focus-visible{outline:2px solid var(--seal);outline-offset:1px}
+@media(hover:hover){.jzVariants button:hover,.jzInTune button:hover{background-color:#b77e3221}}
+.jzOriginal .jzVariants p{font-size:.94em;line-height:1.8;margin:.87em 0 .16em}
+@media(max-width:540px){
+ .jzVariants,.jzInTune{padding:.91em}
+ .jzVariants>div,.jzVariants>button,.jzInTune button{gap:.08em .5em;grid-template-columns:minmax(0,1fr) 1.97em;padding:.53em .12em}
+ .jzVariants>div span,.jzVariants>button span,.jzInTune button span{grid-column:1;grid-row:2}
+ .jzVariants>div :is(i,svg),.jzVariants>button svg,.jzInTune svg{grid-column:2;grid-row:1/3}
+}
+
+.jzOriginal,.jzProse{container-type:inline-size}
+.jzBreath{display:none}
+#jz .jzText>span,.jzOriginal blockquote{text-wrap:balance}
+.jzVerse{line-break:strict}
+@container (min-width:308px){
+ #jz .jzText>span.jzSeven{font-size:min(1.06em,5.54cqi)}
+ .jzOriginal blockquote.jzSeven{font-size:min(1.27em,5.79cqi)}
+}
+@container (max-width:307.99px){
+ .jzVerse.jzSeven .jzBreath{display:inline}
+}
+@container (max-width:235px){
+ .jzVerse .jzBreath{display:inline}
+}
+
+.jzKind{display:flex;gap:.8em;justify-content:space-between;border-bottom:1px solid var(--thin);padding-bottom:.84em}
+.jzKind>span:first-child,.jzOriginal .jzLocate,.jzOriginal h2{text-wrap:balance}
+.jzKind>span:last-child,.jzOriginal .jzLocate>span{white-space:nowrap}
+@media(max-width:395px){.jzKind{letter-spacing:.03em;font-size:.836em}}
+
+/* 从地图和各卷自己的读法进来。保持原有时间轴和图卷高度。 */
+#jzShelf b,.jzVols b{font:inherit;letter-spacing:inherit}
+#desk>header nav :is(#jzShelf,#jzUnder),.jzStart .jzVols,.jzStart #jzUnder{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:.45em;width:auto;min-width:42px;min-height:40px}
+#desk>header nav #jzShelf:hover,.jzStart .jzVols:hover,#jzUnder:hover{color:#972f18}
+#desk>header nav:has(#jzShelf:not([hidden])){gap:clamp(16px,2.13vw,46px)}
+#desk>header nav #jzUnder:not([hidden])~#hwGuide,#desk>header nav:has(#jzUnder:not([hidden])) #jzShelf,.jzStart:has(#jzUnder:not([hidden])) .jzVols{display:none}
+#csRead #csBar.jzCanRejoin #csVolume,#csRead #csBar.jzCanRejoin #csResume{display:none}
+#desk .jzCanRejoin #jzUnder,.jzStart #jzUnder,#desk>header nav #jzUnder{color:#9e351d;font-weight:670}
+#jzUnder .jzI{transform:translateY(-.12em);width:1.13em}
+#desk #kjFoot .kjMiddle.jzExtra{display:inline-flex;align-items:center;justify-content:center;gap:clamp(14px,1.94vw,36px);white-space:nowrap}
+#desk #kjFoot .jzExtra>button.jzOpen,.jzLead{font-weight:700;color:#9c341a;letter-spacing:.07em}
+#desk #kjFoot .jzExtra>button.jzOpen:before,.jzLead:before{content:"";width:.55em;height:.55em;box-shadow:inset 0 0 0 1px #fff6dc;border:1.5px solid;background:#a8401f;transform:rotate(45deg);margin-right:.08em}
+#desk #kjFoot .jzExtra>button:not(.jzOpen){color:#245448}
+#desk #kjFoot .jzExtra>button>span,#glBook #glSource>span,#xBook #xSource>span{margin-left:-.55em}
+#desk #kjFoot .jzExtra button:hover,.jzLead:hover,#glBook .jzBy:hover,#xBook .jzBy:hover{color:#a73414;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.33em}
+#glBook #glHead .jzStart,#czBook #czHead .jzStart,#xBook #xTop .jzStart{justify-self:start;gap:clamp(15px,1.7vw,29px);position:relative;z-index:1}
+#glBook #glHead .jzLead,#xBook #xTop .jzLead{font-weight:670}
+#glCopy .jzBy,#xBook .jzBy{display:flex;align-items:center;gap:.72em;min-height:44px;font:590 clamp(14.5px,1.09vw,19px)/1.64 var(--sans);letter-spacing:.038em;color:#91361c;text-align:left;margin:.79em 0 .12em}
+#glBook .jzBy b,#xBook .jzBy b{letter-spacing:.105em;display:inline-block;font:740 1.1em/1.36 var(--song);border:1px solid;border-radius:2px;padding:.075em .28em;transform:rotate(-2deg);white-space:nowrap}
+#czBook .czActions .jzBy span{line-height:1.7;text-wrap:pretty}
+#czBook #czWords[aria-label]{text-align:start}
+@media(max-width:1150px){
+ #desk #kjFoot .kjMiddle.jzExtra{gap:1.25em}
+ #desk>header nav:has(#jzShelf:not([hidden])){gap:1.62vw}
+ #desk #kjFoot .jzExtra :is([data-kw=gProof],[data-kw=moreInk],[data-kw=ref])>span{margin-left:-.45em}
+}
+@media(max-width:975px){
+ #desk #kjFoot .jzExtra>button:is([data-kw=gProof],[data-kw=moreInk],[data-kw=ref])>span,#glBook #glHead #glSource>span,#xBook #xSource>span{display:none}
+ #xBook #xTop>div>small,#glBook #glHead>div>small{display:none}
+ #desk #kjFoot .kjMiddle.jzExtra{gap:1.09em}
+}
+@media(max-width:815px){
+ #desk>header nav:has(#jzShelf:not([hidden])){gap:6px}
+ #desk>header nav :is(#jzShelf,#jzUnder){padding-inline:.21em;gap:.28em;font-size:14px;letter-spacing:.04em}
+ #desk #kjFoot .kjMiddle.jzExtra>button>svg.icon,#desk #kjFoot .jzExtra button.jzOpen:before{display:none}
+ #desk #kjFoot .kjMiddle.jzExtra{gap:1.28em}
+ #xBook #xTop .jzStart,#glBook #glHead .jzStart,#czBook #czHead .jzStart{gap:.81em}
+ #xBook #xTop .jzLead:before,#glBook #glHead .jzLead:before{display:none}
+ #xBook #xTop>div,#glBook #glHead>div{gap:.93em}
+ #glCopy .jzBy,#xBook .jzBy{margin-top:.63em;font-size:14px}
+ #jzUnder .jzI{display:none}
+}
+@media(max-width:639px){
+ #xBook #xTop .jzStart button>span,#glBook #glHead .jzStart button>span,#czBook #czHead .jzStart button>span{display:none}
+ #xBook #xTop #xBack,#glBook #glHead #glBack,#czBook #czHead #czBack{justify-content:flex-start;min-width:32px;min-height:44px;gap:0}
+ #xBook #xTop #xBack .icon,#glBook #glHead #glBack .icon,#czBook #czHead #czBack .icon{display:block;width:1.35em;height:1.35em}
+ #glBook #glHead #glSource .icon,#xBook #xTop #xSource .icon,.jzStart .jzVols .jzI{display:none}
+ #glBook #glHead .jzStart,#xBook #xTop .jzStart,#czBook #czHead .jzStart{gap:.23em}
+ #xBook #xTop>div:last-child,#glBook #glHead>div:last-child{gap:.95em}
+ #xBook #xTop .jzLead,#glBook #glHead .jzLead{background:linear-gradient(#89552752,#89552752) right center / 1px .9em no-repeat;padding-inline-end:.48em;margin-inline-end:-.48em}
+ #desk>header nav:has(#jzShelf:not([hidden])){gap:.8vw}
+ #desk>header nav #jzShelf,#desk>header nav #jzUnder{gap:.21em;font-size:13.9px}
+ #desk>header nav #jzUnder{font-size:13.4px}
+ #desk #kjFoot .kjMiddle.jzExtra{gap:1.03em}
+ #desk #kjFoot .kjMiddle.jzExtra button{font-size:13.45px;letter-spacing:.023em;gap:.26em}
+ #desk #kjFoot .kjMiddle.jzExtra>button[data-kw=duPin] svg{display:none}
+ #desk.gBook #kjFoot .kjMiddle.jzExtra{gap:1.46em}
+ #desk #kjFoot .jzExtra :is([data-kw=gProof],[data-kw=moreInk],[data-kw=ref])>span{margin:0}
+ #jz .jzTail nav button:hover{background:none}
+}
+@media(max-width:445px){
+ #desk>header nav:has(#jzShelf:not([hidden])){gap:.3vw}
+ #desk.unfurled>header nav:has(#jzShelf:not([hidden])){gap:.51vw}
+ #desk>header nav:has(#jzShelf:not([hidden])):has(#back:not([hidden])) #jzShelf svg{display:none}
+ #desk #kjFoot .kjMiddle.jzExtra{gap:.88em}
+ #desk.duBook #kjFoot .kjMiddle.jzExtra button{font-size:13px}
+ #desk.duBook #kjFoot .jzExtra button svg{display:none}
+ .jzStart button.jzVols{min-width:32px}
+ #glCopy .jzBy,#xBook .jzBy{font-size:13.7px}
+}
+@media(max-width:374px){
+ #desk>header nav #jzShelf .jzI{display:none}
+ #desk>header nav #jzShelf{min-width:34px}
+ #desk #kjFoot .kjMiddle.jzExtra{gap:.61em}
+ #desk #kjFoot .kjMiddle.jzExtra button{font-size:12.6px;letter-spacing:0}
+ #desk.duBook #kjFoot .kjMiddle.jzExtra button{font-size:12px}
+ #desk.duBook #kjFoot .kjMiddle.jzExtra{gap:.69em}
+ #desk #kjFoot .kjMiddle.jzExtra button>span{display:none}
+ #desk #kjFoot .kjMiddle.jzExtra .duQuill{display:none}
+ #xBook #xTop,#glBook #glHead{padding-inline:3.25vw}
+ #glBook #glHead button,#xBook #xTop button{font-size:13px}
+ #xBook #xTop #xBack,#glBook #glHead #glBack,#czBook #czHead #czBack{min-width:27px}
+ #desk>header nav:has(#jzShelf:not([hidden])) #hwGuide{min-width:36px;font-size:13.5px}
+ #desk>header nav:has(#jzShelf:not([hidden])) #hwGuide svg{display:none}
+}
+@media(max-height:460px){
+ #desk>header nav:has(#jzShelf:not([hidden])){gap:1.32vw}
+ #desk>header nav #jzShelf{font-size:13px}
+ #desk>header nav :is(#jzShelf,#jzUnder),#desk>header nav button,#xBook #xTop button,#glBook #glHead button,#czBook #czHead button,#xBook #xTop #xBack,#glBook #glHead #glBack,#czBook #czHead #czBack{min-height:36px;height:36px}
+ #desk #kjFoot .kjMiddle.jzExtra,#desk.duBook #kjFoot .kjMiddle.jzExtra{gap:1.04em}
+ #desk #kjFoot .kjMiddle.jzExtra button{min-height:30px;font-size:12.5px}
+ #glCopy .jzBy,#xBook .jzBy{margin-top:.38em}
+}
+#desk>header [hidden],#jz [hidden],#jzUnder[hidden]{display:none!important}
+#jz dialog[open]{pointer-events:auto}
+#jz button:not(:disabled),#jz [role=button]:not([aria-disabled]){cursor:pointer}
+#jz :is(.jzText,.jzOriginal p,.jzOriginal li,.jzProse,.jzFore,.jzCitation,.jzRhymes,.jzMeaning,.jzFine){user-select:text;-webkit-user-select:text}
+#jzMargins .jzLetter>button{display:flex;flex-flow:row nowrap;justify-content:flex-start;align-items:center;padding:0;height:13.34em;writing-mode:horizontal-tb;justify-content:center}
+#jzMargins .jzLetter>button>span{display:inline-block;writing-mode:vertical-rl;align-self:flex-start;line-height:1.6;letter-spacing:.04em;text-orientation:mixed}
+@media(prefers-reduced-motion:reduce){#jz *,#jz *:before,#jz *:after{transition:none!important;animation:none!important}}
+
+/* 五处在诗里出现过的落脚地。纸卷地图先后线退到地名之后。 */
+#kjPlace .jzPast{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#kjPlace .jzLeg path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-width:3.83;stroke:#284039bb}
+#kjPlace .jzLeg path+path{stroke:#efe1b7e8;stroke-dasharray:4 5;stroke-width:1.7}
+#kjPlace .jzLeg.fresh path+path{stroke:#ffdd8c;stroke-width:2.45}
+#kjPlace .jzLeg.indirect path+path{stroke-dasharray:1.1 5}
+#kjPlace .duAnchor.jzStation{color:#fcf6e3}
+#kjPlace .jzStation .duMark strong{font-size:.84em;font-weight:650}
+#kjPlace .jzStation .duMark small{display:none}
+#kjPlace .duAnchor.jzStation i{background:#f0c26f;box-shadow:0 0 2px 1.4px #173d39ae}
+#kjPlace .duAnchor.jzStation:is(:hover,:focus-visible) i{background:#b14623}
+#kjPlace .duAnchor.bearing i{background:transparent;border-style:solid;box-shadow:0 0 1px 1px #27352d}
+@media(max-width:560px),(max-height:570px){
+ #kjPlace .jzLeg path{stroke-width:3.17}
+ #kjPlace .jzLeg path+path{stroke-width:1.44}
+ #kjPlace .jzLeg.fresh path+path{stroke-width:1.95}
+ #kjPlace .duKey{max-width:calc(100% - 14px);letter-spacing:0}
+}
+
+#kjPlace .duAnchor.jzPassed i{background:#f1ca82;box-shadow:0 0 1px 1px #163930b0}
+#kjPlace .duAnchor.jzPassed:is(:hover,:focus-visible) i{background:#af4322}
+
+#desk>header nav:has(#jzUnder[data-dated]:not([hidden])) #back{display:none}
+
+/* 地图原有查找保持可用，能接读的文字另给一行。 */
+#folio #lookup #found button.jzFolioFind{display:flex;width:100%;align-items:center;gap:.73em;margin:.7em 0 1em;padding:.86em .24em;color:#153e35;border-block:1px solid #996f333f;text-align:start;background:#ead8ad2f;font:580 .92em/1.55 var(--sans)}
+#found .jzFolioFind b{font-weight:620;color:#8e3019;margin-left:auto}
+#found .jzFolioFind .jzI{width:1.14em;height:1.14em;flex-shrink:0}
+#found .jzFolioFind .jzI:last-child{width:.89em;margin-left:-.44em;color:#8e3019}
+#folio #lookup #found .jzFolioFind:hover b{text-decoration:underline;text-underline-offset:.28em}
+@media(max-width:445px){#folio #lookup #found button.jzFolioFind{font-size:13.5px;gap:.51em}}
+@media(max-width:356px){#found .jzFolioFind .jzI:first-child{display:none}}
+
+
+/* YGS Jingdu Serif / Sans - modified subsets of Noto CJK SC - SIL OFL 1.1
+© 2017-2024 Adobe (http://www.adobe.com/).
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face{font-family:"YGS Jingdu Serif";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/09eff51b7f8289006b71c4b7.woff2) format("woff2");unicode-range:U+8E4B;}
+@font-face{font-family:"YGS Jingdu Sans";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/7abed2bcf9a3ddff19b09ece.woff2) format("woff2");unicode-range:U+8E4B;}
+/* YGS Renjian Serif / Sans - modified subsets of Noto CJK SC - SIL OFL 1.1
+© 2017-2024 Adobe (http://www.adobe.com/).
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face{font-family:"YGS Renjian Serif";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/d61ebf5a94060aaabc002f2f.woff2) format("woff2");unicode-range:U+4FCF,U+51A4,U+5598,U+561F,U+56B7,U+56D4,U+56E4,U+575D,U+63B0,U+63B3,U+6D50,U+6D85,U+71E7,U+74E3,U+7504,U+776B,U+7F30,U+81B3,U+9554,U+FE63,U+FF5C;}
+@font-face{font-family:"YGS Renjian Sans";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/a509fe28349d4718035846a8.woff2) format("woff2");unicode-range:U+4FCF,U+51A4,U+5598,U+561F,U+56B7,U+56D4,U+56E4,U+575D,U+63B0,U+63B3,U+6D50,U+6D85,U+71E7,U+74E3,U+7504,U+776B,U+7F30,U+81B3,U+9554,U+FE63,U+FF5C;}
+/* YGS Jiuzhang · modified subsets of Noto CJK · SIL OFL 1.1 · © 2017-2024 Adobe (http://www.adobe.com/). / © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. */
+@font-face{font-family:"YGS Jiuzhang Serif";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/cb0f875aee465d5e3dbd82ba.woff2) format("woff2")}
+@font-face{font-family:"YGS Jiuzhang Sans";font-style:normal;font-weight:200 900;font-display:block;src:url(assets/f8545292b35de961790d7efe.woff2) format("woff2")}

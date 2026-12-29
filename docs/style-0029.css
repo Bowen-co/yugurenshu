@@ -1,0 +1,253 @@
+/* 半渡 · the print reads from bank to bank. */
+#handscroll[data-type=ford]{
+ --leafw:clamp(331px,34vw,625px);--leafgap:clamp(18px,3vw,78px);
+ --redInk:#963919;--blueInk:#14635b;--f-gold:#87652e;
+ background:radial-gradient(ellipse at 22% 74%,#fffaef8f,transparent 54%),
+ radial-gradient(ellipse at 73% 65%,#d2b16135,transparent 43%),linear-gradient(125deg,#fbf6ec,#f3e9ce);
+}
+#handscroll[data-type=ford] #atlasMount{display:none}
+#handscroll[data-type=ford] #atlasPage:before{opacity:.54}
+#handscroll[data-type=ford] #atlasPage{z-index:1}
+#handscroll[data-type=ford] #atlasSheet{padding-right:1px;margin-right:0}
+#handscroll[data-type=ford] #atlasExit{margin-right:0}
+#handscroll[data-type=ford] #atlasMast h1{margin:.14em 0 .43em;line-height:1.34;font-size:min(1.97em,3.08vw);letter-spacing:.015em}
+#handscroll[data-type=ford] #foldRegion b{font-weight:650}
+.fordParallel{
+ display:flex;align-items:stretch;border-block:1px solid var(--line);position:relative;
+}
+.fordParallel:after{content:"";position:absolute;top:27%;left:50%;bottom:27%;border-left:1px solid var(--line)}
+.fordParallel button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.86em;
+ gap:.06em;padding:.35em .15em .38em;font-size:1em;color:#554c32;letter-spacing:.03em}
+.fordParallel small{font:650 .79em/1.46 var(--sans);letter-spacing:.065em}
+.fordParallel strong{font:900 1.11em/1.45 var(--song);letter-spacing:.09em}
+.fordParallel button[aria-current=date]{background:linear-gradient(0deg,#cb8f4725,#c78b4305);color:var(--redInk)}
+.fordParallel button[aria-current=date]:after{content:"";position:absolute;bottom:-1px;left:3%;right:3%;border-bottom:2px solid var(--verm)}
+.fordParallel b{font-weight:900}
+.fordParallel b:nth-child(2){padding-right:.21em}
+.fordParallel button[aria-current=date] .red,.fordSide.red{--f-main:var(--redInk);color:var(--redInk)}
+.fordParallel button[aria-current=date] .green,.fordSide.green{--f-main:var(--blueInk);color:var(--blueInk)}
+.fordParallel button[aria-current=false]:hover{background:#b76c2312}
+#handscroll[data-type=ford] .atlasPull{margin:1em 0 .66em;line-height:1.65}
+#handscroll[data-type=ford] .atlasPull em{font-style:normal;color:var(--redInk)}
+#handscroll[data-type=ford] .atlasBridge{font-weight:550;font-size:.906em;margin:.5em 0 .78em;line-height:1.77}
+#handscroll[data-type=ford] #atlasSheet{padding-top:1em}
+#handscroll[data-type=ford] .atlasPlain{letter-spacing:.019em;line-height:1.84}
+#handscroll[data-type=ford] #atlasFoot button:last-child{text-align:right}
+#handscroll[data-type=ford] #atlasFoot button:first-child{flex:none}
+#handscroll[data-type=ford] #atlasScene{min-height:0;container-type:size}
+.fordPicture{width:100%;height:100%;display:grid;position:absolute;inset:0;
+  grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:100%;align-content:center;
+  padding:var(--ford-space) 0 .2em;isolation:isolate}
+.fordCaption{grid-row:1;display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;padding-inline:1.9%;z-index:1;gap:1.4%}
+.fordSide{display:grid;grid-template-columns:auto auto;align-items:baseline;justify-content:center;gap:0 .57em;justify-items:center;min-width:0;
+ padding:.18em .22em .12em;color:var(--f-main);line-height:1.23;text-align:center;min-height:45px}
+.fordSide>span{font:800 calc(var(--ford-type)*.59)/1.45 var(--song);white-space:nowrap;letter-spacing:.075em}
+.fordSide>span:empty{display:none}
+.fordSide strong{font:900 var(--ford-type)/1.32 var(--song);white-space:nowrap;letter-spacing:.065em}
+.fordSide small{font:600 var(--ford-line)/1.48 var(--sans);letter-spacing:.045em;color:#6d5940;grid-column:1/-1;margin-top:.27em;white-space:nowrap}
+.fordStamp{font:800 calc(var(--ford-line)*.9)/1.4 var(--song);letter-spacing:.105em;color:#875629;
+    padding:.28em .65em .32em;justify-self:center;background:linear-gradient(to right,transparent,#d4b15a20,transparent);
+    border-block:1px solid #b0874766;white-space:nowrap}
+.fordPicture[data-see=half] .fordStamp,.fordPicture[data-see=boats] .fordStamp{color:#9a3e23;border:1px dashed #ad6636}
+.fordPicture[data-see=break] .fordStamp,.fordPicture[data-see=clash] .fordStamp{color:#21614f;border-color:var(--jade)}
+.fordArt{grid-row:2;position:relative;min-width:0;min-height:0;isolation:isolate}
+.fordPicture[data-frame=land] .fordArt{grid-row:1/3}
+.fordPrint{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;display:block;
+ mask-image:radial-gradient(ellipse 68% 66% at 50% 51%,black 60%,#000e 75%,#0007 88%,transparent 100%),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+ mask-composite:intersect}
+.fordCharacter{font-family:var(--song);font-weight:900}
+.fordRed{color:#ab3e22}
+.fordGreen{color:#175c55}
+.fordFugitives,.fordRequest,.fordCry,.fordTwilight,.fordJinBoat,.fordRolled{opacity:0}
+.fordPicture[data-see=break] .fordFugitives,.fordPicture[data-see=shout] .fordFugitives,.fordPicture[data-see=shout] .fordCry,
+.fordPicture[data-see=ask] .fordRequest,.fordPicture[data-see=night] .fordTwilight,.fordPicture[data-see=bow] .fordJinBoat,
+.fordPicture[data-see=night] .fordRolled,.fordPicture[data-see=bow] .fordRolled{opacity:1}
+.fordPicture:not([data-see=boats]) .fordWuMen,.fordPicture[data-see=bow] .fordWuBoat{opacity:0}
+.fordPicture[data-see=half] :is([data-file=near],[data-file=head],[data-file=inwater]){filter:grayscale(.3);opacity:.55!important}
+.fordPicture[data-see=half] [data-file=inwater],.fordPicture[data-see=half] [data-file=head]{filter:sepia(.3) drop-shadow(1px 2px .45px #fff9e6)}
+.fordTrack{display:grid;grid-template-columns:repeat(var(--slots),1fr);position:relative;min-height:42px;margin:var(--ford-space) 2% .12em;
+  z-index:2;grid-row:3;align-items:stretch;text-align:center;touch-action:none;cursor:ew-resize;user-select:none}
+.fordTrack button{position:relative;font:800 var(--ford-band)/1.3 var(--song);letter-spacing:.07em;white-space:nowrap;
+ min-width:0;display:flex;align-items:flex-start;justify-content:center;padding:1.47em .1em .31em;color:#5d523a}
+.fordTrack button:before{content:"";position:absolute;width:.46em;height:.46em;background:#f4ebd3;border:1.5px solid #7e643e;
+ transform:translate(-50%,-50%) rotate(45deg);left:50%;top:.71em}
+.fordTrack button[aria-pressed=true]{color:var(--verm);font-weight:900}
+.fordTrack button[aria-pressed=true]:before{opacity:0}
+.fordThread{position:absolute;left:calc(50% / var(--slots));right:calc(50% / var(--slots));height:1px;top:.71em;
+ font-size:var(--ford-band);background:#ad935f;pointer-events:none}
+.fordThread i{position:absolute;z-index:2;width:1.01em;height:1.01em;left:calc(100% * var(--at) / (var(--slots) - 1));top:50%;transform:translate(-50%,-50%) rotate(45deg);
+ background:#ac371d;box-shadow:inset 0 0 0 .13em #f7edd5,0 0 0 1.5px #a54120,0 0 0 5px #f9f1d4aa;border-radius:2px}
+.fordThread i:after{content:"";position:absolute;inset:-12px}
+.fordPicture [data-ford-swipe]{touch-action:none;cursor:grab}
+.fordPicture.running,.fordPicture.running *{cursor:grabbing!important}
+.fordColophon{grid-row:4;display:flex;align-items:center;justify-content:space-between;gap:1em;
+ padding:0 .35em;align-self:end;font-size:clamp(13px,.765em,20px);margin-top:.4em}
+.fordColophon button{display:flex;align-items:center;justify-content:center;gap:.4em;min-height:38px;font:650 1em/1.4 var(--sans);color:#675439;white-space:nowrap}
+.fordColophon button:last-child{color:var(--jade)}
+.fordColophon .icon{width:1.08em;height:1.08em}
+.fordSide:hover strong,.fordColophon button:hover,.fordTrack button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+.fordRegion{position:absolute;inset:0}
+.fordRegion svg{mix-blend-mode:multiply}
+.fordPicture[data-frame=land] .fordArt{isolation:auto}
+.fordPicture[data-frame=land]{isolation:auto}
+.fordPicture[data-frame=land] .fordRegion{background:radial-gradient(ellipse,#ede1bc77,transparent 75%)}
+.fordRegion svg{width:100%;height:100%;position:absolute;inset:0;
+ mask-image:radial-gradient(ellipse 69% 66%,#000 53%,#0009 74%,transparent 99%)}
+.fordRegion image{opacity:.97;filter:sepia(.18) saturate(.86) contrast(1.09)}
+.fordRegion .main{stroke:#1f7583;stroke-width:clamp(2px,.43vw,7px)}
+.fordRegion .other{stroke:#2b6560;opacity:.48;stroke-width:2.3px}
+.fordNorth{position:absolute;top:4%;right:5%;font:800 var(--f-meta)/1 var(--song);color:#355d55}
+.fordNorth:after{content:"";position:absolute;top:1.44em;left:50%;transform:translateX(-50%);width:.79em;height:1.64em;
+ clip-path:polygon(50% 0,100% 100%,50% 70%,0 100%);background:linear-gradient(90deg,#8b9956 50%,#254a46 50%)}
+.fordPlace{position:absolute;width:30px;height:32px;margin:-16px 0 0 -15px;--label:#294740;color:var(--label);
+ display:flex;align-items:center;justify-content:center;font:800 var(--f-name)/1.27 var(--song)}
+.fordPlace i{position:absolute;background:var(--label);border-radius:50%;width:.48em;height:.48em;
+ outline:1px solid var(--label);box-shadow:0 0 0 2px #f8f1d6;border:1.4px solid #fff7dc}
+.fordPlace.hong i{border:2px dashed currentColor;background:#e2a8490a;width:1.65em;height:1.65em;outline:none;box-shadow:none}
+.fordPlace.jiang i{height:.4em;width:1.23em;border-radius:70%;transform:rotate(8deg);background:var(--blueInk);outline:none;border:none;box-shadow:none}
+.fordPlace span{position:absolute;display:flex;align-items:center;gap:.1em;
+ white-space:nowrap;padding:.2em .33em;background:#fdf4dfb0;border-radius:4px;flex-direction:column;text-shadow:0 2px 3px #fff9ea,0 1px 2px #fff8e4}
+.fordPlace.hong span,.fordPlace.jiang span{right:calc(50% + .82em)}
+.fordPlace.shou span{left:calc(50% + .53em);top:calc(50% - 1.57em)}
+.fordPlace.ye span{left:calc(50% + .55em);top:calc(50% - .18em)}
+.fordPlace strong{font-weight:900;letter-spacing:.07em}
+.fordPlace small{font:650 var(--f-meta)/1.3 var(--sans);letter-spacing:.036em}
+.fordPlace.jiang{--label:#1a5a54}
+.fordPlace[aria-pressed=true]{--label:var(--redInk)}
+.fordPlace[aria-pressed=true] span{box-shadow:inset 0 -2px 0 var(--verm);background:#fff4d9}
+.fordPlace:is(:hover,:focus-visible) span{color:var(--verm);background:#fff6dd}
+.fordPicture[data-frame=land] .fordTrack{grid-column:1}
+.fordPicture[data-frame=land] .fordTrack[data-series=hong]{visibility:hidden;pointer-events:none}
+.fordCompass{margin:0;align-self:center;justify-self:center;grid-row:3;grid-column:1;text-align:center;
+ font:560 clamp(12px,.84em,20px)/1.5 var(--sans);letter-spacing:.05em;color:#675439}
+.fordTrack:not([data-series=hong])+.fordCompass{display:none}
+.fordRegion.fit .fordPlace span{padding:.08em .23em;line-height:1.17}
+.fordRegion.fit .fordPlace.shou span{top:calc(50% - 2.73em)}
+.fordRegion.fit .fordPlace.ye span{top:calc(50% + .22em)}
+.fordRegion.fit .fordPlace:not(.hong){width:22px;height:24px;margin:-12px 0 0 -11px}
+.fordRegion.fit .fordPlace.hong span{right:calc(50% + 1em)}
+.fordRegion.fit .fordPlace.jiang span{right:calc(50% + 1.15em)}
+.fordRegion.fit .fordNorth{right:1.6%;top:1%}
+.fordRegion.tiny .fordPlace.shou span{top:calc(50% - 2.58em)}
+.fordRegion.tiny .fordPlace.ye span{top:calc(50% + .35em)}
+.fordRegion.tiny .fordPlace span{flex-direction:row;gap:.3em}
+.fordRegion.tiny .fordNorth{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .fordPicture:not(.running) :is(.fordInkFile,.fordPan){transition:transform .4s cubic-bezier(.21,.86,.24,1),opacity .21s}
+ .fordPicture:not(.running) :is(.fordRequest,.fordFugitives,.fordCry,.fordTwilight,.fordJinBoat,.fordRolled,.fordWuMen,.fordWuBoat){transition:opacity .35s}
+ .fordPlace span,.fordSide strong{transition:color .17s,background-color .2s}
+}
+@media(max-width:1080px),(max-height:712px){
+ #handscroll[data-type=ford]{--leafgap:clamp(10px,2vw,36px);--leafw:clamp(295px,36vw,410px)}
+ #handscroll[data-type=ford] #atlasMast h1{font-size:min(1.74em,3.16vw);margin:.15em 0 .31em}
+ #handscroll[data-type=ford] #atlasSheet{padding-top:.67em}
+ .fordParallel button{min-height:3.27em;padding:.27em .1em}
+ .fordParallel strong{font-size:1.047em}
+ .fordColophon{margin:0}
+ .fordColophon button{min-height:34px}
+ #handscroll[data-type=ford] .atlasPlain{line-height:1.74}
+ #handscroll[data-type=ford] .atlasPull{margin:.8em 0 .47em}
+ #handscroll[data-type=ford] .atlasBridge{font-size:.92em;line-height:1.67}
+}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px){
+ #handscroll[data-type=ford]{grid-template-rows:41.5% minmax(0,1fr);--leafgap:0px}
+ #handscroll[data-type=ford] #atlasPage{padding-inline:5%}
+ #handscroll[data-type=ford] #atlasPage:before{inset:0;opacity:.3}
+ #handscroll[data-type=ford] #atlasMast h1{font-size:clamp(19px,5.6vw,31px);max-width:calc(100% - 6.5rem);margin:.2em 0 .31em}
+ #handscroll[data-type=ford] #atlasMast.fordLong h1{font-size:clamp(16px,4.9vw,26px)}
+ #handscroll[data-type=ford] .atlasKnot{top:0;gap:.55em;height:32px}
+ #handscroll[data-type=ford] #foldRegion :is(b,i){display:none}
+ .fordParallel button{min-height:2.97em;padding:.16em .06em}
+ .fordParallel small{font-size:.75em}
+ .fordPicture{padding:0 4%}
+ .fordTrack{margin:.46em .2em 0}
+ .fordColophon{font-size:clamp(12px,2.95vw,16px)}
+ .fordColophon button{min-height:31px}
+ #handscroll[data-type=ford] .atlasPlain{font-size:1em}
+ #handscroll[data-type=ford] #atlasSheet{padding-top:.55em}
+ #handscroll[data-type=ford] .atlasBridge{margin-bottom:.24em}
+ #handscroll[data-type=ford] .atlasPull{margin:.67em 0 .39em;padding-left:.58em}
+ #handscroll[data-type=ford] .atlasPull b{font-size:1.046em;line-height:1.52}
+ .fordRegion .main{stroke-width:2.8px}
+ .fordRegion .other{stroke-width:1.4px}
+}
+.fordPicture.compact .fordSide{padding:.09em 0;min-height:0;gap:.08em .28em}
+.fordPicture.compact .fordStamp{padding:.18em .28em;font-size:11.5px}
+.fordPicture.compact .fordSide>span,.fordPicture.compact .fordSide small{font-size:12px;margin:0;line-height:1.35;letter-spacing:.01em}
+.fordPicture.compact .fordCaption{padding:0}
+.fordPicture.compact .fordSide strong{letter-spacing:.04em}
+.fordPicture.compact .fordTrack{min-height:37px;margin-top:.26em}
+.fordPicture.compact .fordTrack button{padding:1.29em 0 .15em;letter-spacing:.035em}
+.fordPicture.compact .fordTrack button:before,.fordPicture.compact .fordThread{top:.62em}
+.fordPicture.compact .fordThread i{width:.8em;height:.8em}
+.fordPicture.minute .fordSide small{display:none}
+.fordPicture.minute .fordColophon button{min-height:27px}
+@media(max-height:660px),(max-width:349px){
+ #handscroll[data-type=ford] #atlasFoot button{min-height:34px;font-size:13px}
+ #handscroll[data-type=ford] .atlasBridge{font-size:14px}
+ .fordParallel button{min-height:40px;gap:.03em;padding:.08em}
+ .fordParallel strong{font-size:15px}
+ .fordParallel small{font-size:11.5px}
+ #handscroll[data-type=ford] #atlasSheet{padding-top:.5em}
+ #handscroll[data-type=ford] .atlasPlain{font-size:15.5px;line-height:1.67}
+ #handscroll[data-type=ford] .atlasPull{margin:.57em 0 .31em}
+ #handscroll[data-type=ford] .atlasPull b{font-size:1em}
+}
+@media(min-width:480px) and (max-height:470px){
+ #handscroll[data-type=ford]{--leafgap:1vw;--leafw:44vw;padding-inline:1.8vw}
+ #handscroll[data-type=ford] #atlasMast h1{max-width:calc(100% - 6.2rem);margin:.03em 0 .25em;font-size:17px}
+ #handscroll[data-type=ford] #foldRegion i,#handscroll[data-type=ford] #foldRegion b{display:none}
+ #handscroll[data-type=ford] #atlasFoot button{font-size:12px}
+ #handscroll[data-type=ford] #foldRegion{font-size:11px;gap:.15em}
+ .fordParallel button{min-height:30px;flex-direction:row;gap:.3em;white-space:nowrap;padding-bottom:.24em}
+ .fordParallel button small{font-size:11px;letter-spacing:.02em}
+ .fordParallel strong{font-size:12px;letter-spacing:.03em}
+ .fordPicture{padding:0 1%}
+ .fordColophon{font-size:12px;margin:0}
+}
+
+.fordPrint{-webkit-mask-image:none;mask-image:none}
+.fordPicture:has([data-shore=left]:is(:focus-visible,:hover)) .fordGreen,
+.fordPicture:has([data-shore=right]:is(:focus-visible,:hover)) .fordRed{opacity:.48}
+.fordPicture:has([data-shore=left]:is(:focus-visible,:hover)) .fordFugitives,
+.fordPicture:has([data-shore=right]:is(:focus-visible,:hover)) .fordFugitives{opacity:0}
+.fordPicture:is([data-see=break],[data-see=shout]):has([data-shore=left]:is(:focus-visible,:hover)) .fordFugitives{opacity:1}
+.fordPicture:is([data-see=break],[data-see=shout]):has([data-shore=right]:is(:focus-visible,:hover)) .fordFugitives{opacity:.48}
+
+.fordFacing{display:inline-flex;align-items:center;gap:.3em;min-height:30px;letter-spacing:.02em;font-size:.9em;
+ font-weight:650;margin-left:.25em;color:var(--jade);vertical-align:baseline}
+.fordFacing .icon{width:1em;height:1em}
+.fordFacing:hover{text-decoration:underline;text-underline-offset:.33em}
+#paper .fordAside{margin:.3em 0 1em;color:#65502e;line-height:1.8;font-size:.91em}
+
+/* Reserve the close and map controls their own cells, including split
+   windows narrower than a tablet and wider than a handset. */
+@media(max-width:920px) and (orientation:portrait),(max-width:649px),(max-height:470px){
+ #handscroll[data-type=ford] #atlasMast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
+ #handscroll[data-type=ford] #atlasMast .atlasKnot{position:static;grid-area:1/2;min-height:34px;gap:.13em}
+ #handscroll[data-type=ford] #atlasMast h1{grid-area:1/1;max-width:100%;margin:.04em 0 .1em}
+ #handscroll[data-type=ford] .fordParallel{grid-area:2/1/3/3}
+ #handscroll[data-type=ford] #foldRegion,#handscroll[data-type=ford] #atlasExit{min-width:30px}
+}
+@media(min-width:480px) and (max-width:649px) and (min-height:471px) and (max-height:550px){
+ #handscroll[data-type=ford]{grid-template-rows:minmax(0,1fr);grid-template-columns:44vw minmax(0,1fr);gap:1.3vw;padding-inline:1.8vw}
+ #handscroll[data-type=ford] #atlasPage{padding-inline:0}
+ #handscroll[data-type=ford] #atlasMast h1,#handscroll[data-type=ford] #atlasMast.fordLong h1{font-size:17px}
+ #handscroll[data-type=ford] #foldRegion span{display:none}
+ #handscroll[data-type=ford] .fordPicture{padding:0 .35em}
+}
+@media(max-height:470px) and (min-width:480px) and (max-width:670px){
+ .fordParallel button{flex-direction:column;min-width:0;gap:0}
+ #handscroll[data-type=ford] #foldRegion span{display:none}
+ #handscroll[data-type=ford] #atlasMast h1{font-size:16px}
+}
+@container(max-width:305px){
+ .fordPicture .fordSide>span{font-size:11px;letter-spacing:0}
+ .fordPicture .fordSide strong{font-size:14px;letter-spacing:.01em}
+ .fordPicture .fordSide{gap:.08em .19em}
+ .fordPicture .fordStamp{font-size:11px;letter-spacing:.018em}
+ .fordPicture .fordSide small{font-size:11px}
+ .fordPicture .fordTrack button{font-size:12px}
+ .fordPicture .fordColophon{padding:0 .12em;font-size:11.5px}
+}

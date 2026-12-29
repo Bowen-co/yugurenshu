@@ -1,0 +1,414 @@
+/* 乡关 · place, household and the wording of a rule */
+#handscroll[data-type=roots]{
+ --green:#125951;--darkpine:#133934;--gold:#84602c;--seal:#9d351b;--ruled:#b18e534c;
+ --leafw:clamp(357px,34vw,630px);
+ background:radial-gradient(ellipse at 100% 4%,#e2e9dc88,transparent 42%),radial-gradient(ellipse at 73% 69%,#ead9af55,transparent 40%),linear-gradient(110deg,#faf6eb,#f6edd7 74%,#f3ead5);
+ isolation:isolate
+}
+#handscroll[data-type=roots] #atlasMount{display:none}
+#handscroll[data-type=roots] #atlasPage{padding-bottom:1.8vh}
+#handscroll[data-type=roots] #atlasMast h1{margin:.22em 0 .52em}
+#handscroll[data-type=roots] #atlasSheet{padding-top:1.08em}
+#handscroll[data-type=roots] #atlasFoot [data-village]{letter-spacing:.015em}
+#handscroll[data-type=roots] .atlasPlain{font-size:1.04em;line-height:1.86;letter-spacing:.03em}
+#handscroll[data-type=roots] .atlasPull{margin:1em 0 .85em;line-height:1.74}
+#handscroll[data-type=roots] .atlasPull b{font-size:1.07em;letter-spacing:.05em;line-height:1.66}
+#handscroll[data-type=roots] .atlasPull small{font-size:.82em}
+#handscroll[data-type=roots] .atlasBridge{font-size:.925em;line-height:1.76;margin:.7em 0 .6em}
+#handscroll[data-type=roots] #atlasFoot{margin-top:.32em}
+#handscroll[data-type=roots] #atlasScene{font:600 var(--home-type,17px)/1.52 var(--sans);color:var(--darkpine)}
+#handscroll[data-type=roots] #atlasDraw{isolation:isolate}
+#handscroll[data-type=roots] #plateGround{letter-spacing:.04em}
+#handscroll[data-type=roots] .homeYears{display:flex;align-items:stretch;width:100%;min-height:48px;
+ border-block:1px solid var(--line);isolation:isolate;text-align:center}
+[data-home-pull]{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#handscroll .homeYears button{flex:1;min-width:0;position:relative;padding:.38em 0 .51em;display:grid;align-content:center;justify-items:center;gap:.06em;color:#204842}
+.homeYears b,.homeYears span{line-height:1.39;white-space:nowrap;font-weight:700;letter-spacing:.055em}
+.homeYears b{font-family:var(--song);font-size:1.1em;letter-spacing:.065em;font-variant-numeric:tabular-nums lining-nums}
+.homeYears span{font-size:clamp(12px,.81em,19px);font-family:var(--sans)}
+.homeYears button+button:before{content:"";position:absolute;left:0;top:24%;bottom:24%;border-left:1px solid var(--line)}
+.homeYears button:after{content:"";position:absolute;bottom:-1px;width:86%;left:7%;height:2px;transform:scaleX(0);background:currentColor;transition:transform .19s ease-out}
+#handscroll .homeYears [aria-current=date],#handscroll .homeYears button:focus-visible,
+#handscroll [data-home-pull] button.touchHere{color:var(--seal);background:linear-gradient(#e6bd8126,#c16c3821)}
+#handscroll .homeYears [aria-current=date]:after,.homeYears button:focus-visible:after,.homeYears button.touchHere:after{transform:scaleX(1)}
+#handscroll .homeYears[data-hold] button:not(.touchHere){color:#3e594f;background:none}
+#handscroll .homeYears[data-hold] button:not(.touchHere):after{transform:scaleX(0)}
+#handscroll[data-type=roots] #atlasDraw button{outline-offset:3px;touch-action:manipulation}
+#handscroll[data-type=roots] #atlasDraw [data-home-pull] button{touch-action:pan-y}
+#handscroll[data-type=roots] #atlasDraw button:focus-visible{outline:2px solid var(--verm);outline-offset:0}
+#handscroll[data-type=roots] button{transition:color .18s,background-color .18s}
+.homeProof .homeContext p{font:500 1.05em/1.94 var(--song);letter-spacing:.045em}
+.homeProof .homeRel{margin:2em 0 .38em;font-size:1.06em;color:#64543c}
+.homeProof .rawSpans .rawFile{overflow-wrap:anywhere;word-break:break-all}
+.homeProof .atlasExtract[data-part=note] blockquote{border-left-color:#a34b29}
+
+/* Map. The pin remains projected on the terrain during every change of
+   text size. Printed scenes are side by side with their own legends. */
+.townsInk{position:absolute;inset:0;isolation:isolate}
+.rootChannel{pointer-events:none;position:absolute;inset:0;z-index:-2}
+.rootChannel:before{content:"";position:absolute;inset:-13% -16% -13% -12%;background:radial-gradient(ellipse,#a4c8b935 16%,transparent 70%)}
+#hearthLand{position:absolute;transform:translate(-50%,-50%);opacity:.81;mix-blend-mode:multiply;
+ -webkit-mask-image:radial-gradient(ellipse 22% 21% at 55% 56%,#000 40%,#0008 72%,transparent 100%);
+ mask-image:radial-gradient(ellipse 22% 21% at 55% 56%,#000 40%,#0008 72%,transparent 100%)}
+#hearthLand>svg{width:100%;height:100%;display:block}
+#hearthLand image{opacity:.89}
+#hearthLand path{stroke:#286d71;stroke-width:clamp(1.1px,.11vw,2.2px)}
+#hearthLand path[data-river-name=Han]{stroke-width:clamp(.8px,.08vw,1.6px)}
+.townsInk .streamword{position:absolute;pointer-events:none;font:700 max(11px,.57em)/1.24 var(--song);color:#225858;letter-spacing:.38em;
+ text-shadow:0 0 4px #fff9d9,0 1px 2px #fff9d9;transform:translate(-50%,-50%) rotate(-9deg)}
+.townsInk .riverHan{transform:translate(-50%,-50%) rotate(14deg)}
+.townsInk .riverHuang{transform:translate(-50%,-50%) rotate(-20deg)}
+.woodblock{width:100%;height:auto;display:block;overflow:visible;pointer-events:none}
+#atlasDraw .rootArt{position:absolute;display:flex;align-items:center;justify-content:center;gap:0;text-align:left;
+ border:0;color:#183f39;overflow:visible;line-height:1.28}
+.rootArt:before{content:"";position:absolute;pointer-events:none;inset:-40% -12%;z-index:-1;background:radial-gradient(ellipse closest-side,#fbf1d7f5 10%,#f8edd2ab 64%,transparent 100%)}
+#atlasDraw .gateInk{--tower:min(calc(var(--scene-w)*.43),calc(var(--scene-h)*.54));
+ height:calc(var(--tower)*.39);margin-left:calc(-.5 * var(--tower));margin-top:calc(-.3328 * var(--tower))}
+.raisedCity,.villagePlate{position:relative;display:block;flex:none}
+.raisedCity{width:var(--tower);height:calc(var(--tower)*.3662)}
+.rootArt .woodblock{transform-origin:center 90%;transition:transform .32s cubic-bezier(.26,.69,.3,1);filter:drop-shadow(0 2px 2px #69532734)}
+#atlasDraw .rootArt[aria-pressed=false] .woodblock{opacity:.83}
+#gateDot{display:block;position:absolute;left:50%;top:87.63%;transform:translate(-50%,-50%);width:.47em;height:.47em;
+ border-radius:50%;background:var(--green);box-shadow:0 0 0 .084em #f9ebc2,0 0 0 .159em #174740}
+[aria-pressed=true] #gateDot{background:#bb452a;box-shadow:0 0 0 .09em #fff3ce,0 0 0 .17em #a02c14}
+#atlasDraw .fieldsInk{flex-direction:row-reverse;left:49.4%;top:73.8%;transform:translate(-50%,-50%)}
+.villagePlate{width:min(calc(var(--scene-w)*.52),calc(var(--scene-h)*.67))}
+.homemark{display:flex;align-items:flex-start;flex-direction:column;gap:.2em;flex:none;min-width:0;white-space:nowrap;
+ text-shadow:0 1px 3px #f7e6b5,0 0 6px #fcf4df,0 0 17px #fdf2dc}
+.homemark b{display:inline-block;position:relative;font:900 1.5em/1.25 var(--song);letter-spacing:.115em}
+.homemark b:after{content:"";position:absolute;bottom:-.04em;left:0;right:.18em;border-bottom:1px solid currentColor;opacity:.42;transform:scaleX(.65);transform-origin:left;transition:transform .19s}
+.homemark span{font:900 .9em/1.44 var(--song);letter-spacing:.067em}
+.homemark small{font:600 max(11px,.612em)/1.4 var(--sans);letter-spacing:.034em;color:#5e5339}
+#atlasDraw .fieldsInk .homemark{text-align:right;align-items:flex-end}
+.fieldsInk .homemark b:after{transform-origin:right}
+#atlasDraw .rootArt[aria-pressed=true] .homemark b,.rootArt:focus-visible .homemark b{color:var(--seal)}
+[aria-pressed=true]>.homemark b:after{border-color:#ac3d27;transform:scaleX(1);border-width:2px;opacity:.74}
+.townsInk .hingeInk{position:absolute;left:66%;top:44.3%;transform:translate(-50%,-50%);display:flex;align-items:center;
+ gap:.56em;white-space:nowrap;min-height:36px;letter-spacing:.075em;color:#703719;font:800 max(13px,.755em)/1.26 var(--song);text-shadow:0 0 6px #fcf3d9}
+.hingeInk:before{content:"";position:absolute;inset:-21% -26%;z-index:-1;background:radial-gradient(ellipse closest-side,#fcf1d9fa 39%,#f9eccfa8 76%,transparent 100%)}
+.townsInk .sealGlyph,.jlnDecision b{display:inline-grid;place-items:center;border:1.6px solid #a73c25;
+ font:900 .94em/1.26 var(--song);color:#a0341f;letter-spacing:.065em;padding:.12em .24em .14em .31em;
+ transform:rotate(-4deg);border-radius:.14em .07em .11em .18em}
+.townsInk [aria-pressed=true] .sealGlyph,.jlnDecision[data-out=true] b{background:#a53521;color:#fef2d3;box-shadow:inset 0 0 0 1px #fae6b8}
+.hingeInk strong{border-bottom:1px solid #9d4d234d;padding-block:.1em}
+
+/* The two administrative registers belong in the same southern settlement.
+   They touch on the single-register side. No geographic pin travels north. */
+.hearthBook,.agePage,.jlnBook,.oldPaper,.rootsFamily{width:min(91%,calc(1.42 * var(--scene-h)));
+ height:86%;position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);isolation:isolate}
+.hearthBook,.agePage,.jlnBook,.oldPaper,.rootsFamily{--gold-line:#96673777;--ruled:#bea2635e;--bluewash:#e1e8d9;--margin:min(7%,1.62em)}
+.hearthBook:before,.agePage:before,.jlnBook:before,.oldPaper:before,.rootsFamily:before{
+ position:absolute;content:"";inset:-32% -29% -26%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse closest-side,#e9d5a389,transparent 97%)}
+.roofsLine{position:absolute;left:3%;top:0;width:58%;height:28%;display:flex;align-items:flex-end;justify-content:flex-end}
+.roofsLine .woodblock{max-width:calc(var(--scene-h)*.65);width:100%;height:100%}
+.roofCaption{position:absolute;top:2%;left:61%;height:24%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.roofCaption b{font:900 1.32em/1.47 var(--song);letter-spacing:.05em}
+.roofCaption small{display:none}
+.hearthNames{display:flex;position:absolute;top:29%;height:12.4%;width:100%;align-items:center}
+.hearthNames span{flex:1;position:relative;text-align:center;font:700 .9em/1.35 var(--sans);letter-spacing:.06em;color:#70501b}
+.hearthNames span:after{content:"";position:absolute;left:50%;height:calc(var(--scene-h)*.040);top:114%;border-left:1px dashed #856636b3}
+.registerLeaves{position:absolute;top:46%;left:0;right:0;height:23%}
+.recordPaper{background:repeating-linear-gradient(to right,#faeed2a8 0,#faeed2a8 7.6%,#77552018 calc(7.6% + 1px),#faeed2 8.2%),linear-gradient(#e4d0a4,#fff3d2 16%,#f3dfb3);
+ box-shadow:0 4px 11px #86401b16,inset 0 0 12px #b891532d;
+ border:1px solid #ae915d8f;position:absolute;width:47%;height:100%;inset:0 auto 0 0;
+ color:var(--green);display:grid;place-items:center;
+ transition:left .5s cubic-bezier(.28,.08,.26,1),width .48s cubic-bezier(.28,.08,.26,1),opacity .24s}
+.recordPaper:before,.recordPaper:after{position:absolute;inset:7% 3.3%;content:"";border-block:1px solid #87542978;pointer-events:none}
+.recordPaper:after{inset:10% 3.3%;border-color:#87542961}
+.recordPaper span{font:900 1.25em/1.4 var(--song);letter-spacing:.13em;white-space:nowrap;text-shadow:0 0 6px #ffedbf}
+.firstLeaf{z-index:1}
+.extraLeaf{left:53%;background-color:#e8bc73;color:var(--seal)}
+[data-fold=place] .firstLeaf{width:96%;left:2%}
+[data-fold=place] .extraLeaf{opacity:0;left:26.5%}
+.hearthStatus{position:absolute;top:70.5%;height:12%;width:100%;font:600 .81em/1.4 var(--sans);letter-spacing:.09em;margin:0;color:#5e5338;display:grid;place-items:center;text-align:center}
+.rootSwitch{position:absolute;inset:85% 1% auto;height:14.5%;display:flex;align-items:stretch;isolation:isolate;
+ border-block:1px solid var(--line);font:700 max(12px,.78em)/1.45 var(--sans)}
+.rootSwitch button{width:50%;color:var(--green);text-align:center;position:relative}
+.rootSwitch [aria-pressed=true]{color:var(--seal)}
+.rootSwitch:before{content:"";position:absolute;z-index:-1;left:0;top:0;width:50%;height:100%;background:#b6763822;border-bottom:2px solid var(--seal);transition:transform .36s ease-out}
+[data-fold=place] .rootSwitch:before{transform:translateX(100%)}
+
+/* A change of age category is a change of classification, not a chart of
+   hours of work or a ruler proportional to the ages. */
+.agePage{width:min(91%,calc(1.37 * var(--scene-h)));height:83.5%;top:46%}
+.ageHead{height:17%;display:flex;align-items:baseline;justify-content:center;gap:.85em;border-bottom:1px solid var(--gold-line)}
+.ageHead span{font:600 .83em/1.52 var(--sans);letter-spacing:.145em;color:#675531}
+.ageHead b{font:900 1.65em/1.52 var(--song);letter-spacing:.1em;color:var(--seal);min-width:2.5em}
+.duoAges{display:flex;height:58%;padding-top:2%;position:relative;color:var(--darkpine)}
+.duoAges:before{content:"";position:absolute;inset:16% auto 11% 50%;border-left:1px solid var(--gold-line)}
+.oneRole{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:space-around;gap:2%;height:100%;min-width:0}
+.roleIntro{display:flex;align-items:center;justify-content:center;gap:.29em;font:700 .88em/1.47 var(--song);letter-spacing:.04em}
+.roleIntro .icon{width:.9em;height:.9em}
+.oneRole b{font:900 1.33em/1.4 var(--song);color:var(--green);letter-spacing:.095em;white-space:nowrap}
+.oneRole+button b{color:var(--seal)}
+.personInk{height:58%;min-height:0;display:block;position:relative;color:#1b514a}
+.personInk>svg{height:100%;width:auto;max-width:100%;display:block;opacity:.95;transition:opacity .2s}
+.oneRole+button .personInk{color:#984829}
+.personInk:after{position:absolute;left:0;right:0;top:0;bottom:0;content:"";background:repeating-linear-gradient(-40deg,transparent 0,transparent 2px,#f6ecd1c9 2px,#f6ecd1c9 4px);
+ -webkit-mask:linear-gradient(90deg,transparent 50%,#000 50%);mask:linear-gradient(90deg,transparent 50%,#000 50%);opacity:0;transition:opacity .24s}
+[data-duty=半丁] .personInk:after{opacity:1}
+[data-duty=未到半丁] .personInk>svg{opacity:.3}
+.ageBar{display:flex;position:absolute;left:7%;right:7%;height:21%;bottom:0;isolation:isolate}
+.ageBar:before{position:absolute;content:"";top:24%;height:1px;background:#89673394;left:16.666%;right:16.666%;z-index:-1}
+.ageBar button{display:block;position:relative;width:33.3333%;letter-spacing:.065em;color:#42564c}
+.ageBar i{position:absolute;width:.55em;height:.55em;border-radius:50%;background:currentColor;
+ left:50%;top:24%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #f3e7cc}
+.ageBar b{font:900 1.04em/1.47 var(--song);position:absolute;top:43%;left:0;right:0;text-align:center}
+.ageBar [aria-pressed=true]{color:var(--seal)}
+.ageBar [aria-pressed=true] i{border-radius:.05em;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 2px #f7eed8,0 0 0 3.5px var(--seal)}
+.oldPaper{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;letter-spacing:.1em}
+.oldPaper b{font:900 1.4em/1.6 var(--song);letter-spacing:.13em}
+.oldPaper small{color:var(--seal);font:700 .85em/1.55 var(--sans);border-bottom:1px solid var(--gold-line);padding-bottom:.18em}
+.oldPaper{width:min(81%,calc(var(--scene-h)*1.17));height:73%;background:linear-gradient(90deg,#c6833822,#faebc9bf 9%,#f5e4bead 91%,#b5803124);
+ box-shadow:0 3px 16px #76511516,inset 0 0 0 3px #f6e8cf,inset 0 0 0 4px #b07d4144;border:1px solid #ad875972}
+.oldPaper b{color:var(--green);font-size:2.2em}
+.oldPaper span,.oldPaper strong{font:600 .94em/1.5 var(--song);letter-spacing:.1em}
+.oldPaper small{margin-top:.86em;font-size:.77em}
+
+.jlnBook{height:78%;width:min(94%,calc(1.27 * var(--scene-h)));color:var(--darkpine)}
+.jlnTitle{height:15%;display:flex;align-items:center;justify-content:center;font:700 .87em/1.45 var(--sans);letter-spacing:.125em;color:#685733}
+.stripWords{height:46%;min-width:0;display:flex;gap:2%;justify-content:center}
+.stripWords button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10%;
+  position:relative;isolation:isolate;min-width:0;white-space:nowrap;flex:1;
+  color:#244239;transition:transform .26s cubic-bezier(.29,.85,.31,1)}
+.stripWords button:first-child{flex:1.39}
+.stripWords button:before,.stripWords button:after{position:absolute;content:"";pointer-events:none;z-index:-1}
+.stripWords button:before{inset:0;background:linear-gradient(103deg,#ecd6a4,transparent 7%,#f7edcf 46%,#f6eac55c 84%,#e6c392ba),#faecc8;
+ box-shadow:0 6px 15px #65462817,inset 0 0 0 2px #f4e9cb,inset 0 0 0 3.5px #caa77385;border:1px solid #ab8a4d5c}
+.stripWords button:after{inset:6% 3.5%;border-block:1px solid #a05e3763}
+.stripWords small{font-size:.79em;letter-spacing:.09em;color:#68512e}
+.stripWords span{font:900 1.21em/1.6 var(--song);letter-spacing:.015em;white-space:nowrap}
+.stripWords b{font-size:max(11px,.67em);font-weight:700;color:#6d593c;letter-spacing:.12em}
+.stripWords [aria-pressed=false]{color:#776a4c}
+.stripWords [aria-pressed=false]:before{opacity:.37}
+.stripWords [aria-pressed=false] span{color:#836c4d;text-decoration:line-through #993414b5}
+.stripWords [aria-pressed=false] b{color:var(--seal)}
+.jlnDecision{height:24%;display:flex;align-items:center;justify-content:center;gap:.64em;font:900 1.08em/1.36 var(--song);letter-spacing:.05em}
+.jlnDecision[data-out=false] b{color:#58533b;border-color:#8a7654}
+.jlnHelp{display:grid;place-items:center;height:14%;font-size:max(12px,.78em);color:#72592c;letter-spacing:.075em;border-top:1px solid var(--gold-line)}
+#handscroll[data-type=roots] #atlasScene.flat .agePage{height:78%;top:48%}
+#handscroll[data-type=roots] #atlasScene.flat .ageBar b{top:40%}
+#handscroll[data-type=roots] #atlasScene.flat .jlnTitle{font-size:max(12px,.83em)}
+#handscroll[data-type=roots] #atlasScene.flat .oneRole b{font-size:1.23em}
+#handscroll[data-type=roots] #atlasScene.flat .oldPaper small{margin-top:.19em}
+#handscroll[data-type=roots] #atlasScene.tiny .homemark b{font-size:1.27em}
+#handscroll[data-type=roots] #atlasScene.tiny .homemark small{display:none}
+#handscroll[data-type=roots] #atlasScene.tiny .homemark span{font-size:12px}
+#handscroll[data-type=roots] #atlasScene.tiny .sealGlyph{display:none}
+#handscroll[data-type=roots] #atlasScene.tiny .hingeInk{left:71%;font-size:12px}
+#handscroll[data-type=roots] #atlasScene.tiny .streamword{display:none}
+#handscroll[data-type=roots] #atlasScene.tiny .registerLeaves{top:45%;height:21%}
+#handscroll[data-type=roots] #atlasScene.tiny .hearthStatus{height:13%;top:67%;font-size:11px}
+#handscroll[data-type=roots] #atlasScene.tiny .rootSwitch{top:81%;height:21%;font-size:11px}
+#handscroll[data-type=roots] #atlasScene.tiny .roleIntro{font-size:11px}
+#handscroll[data-type=roots] #atlasScene.tiny .ageHead b{font-size:1.25em}
+#handscroll[data-type=roots] #atlasScene.tiny .ageBar b{top:48%}
+#handscroll[data-type=roots] #atlasScene.tiny .stripWords button{gap:4%}
+#handscroll[data-type=roots] #atlasScene.tiny .stripWords span{font-size:1em}
+#handscroll[data-type=roots] #atlasScene.tiny .stripWords small{font-size:11px}
+#handscroll[data-type=roots] #atlasScene.tiny .oldPaper b{font-size:1.6em}
+@media(hover:hover){
+ #handscroll .homeYears button:hover{color:var(--seal);background:#ce9d5319}
+ #handscroll .homeYears button:hover:after{transform:scaleX(.94)}
+ .rootArt:hover .woodblock{transform:translateY(-2px) scale(1.025)}
+ #atlasDraw .rootArt:hover .homemark b,#atlasDraw .hingeInk:hover strong{color:var(--seal)}
+ #atlasDraw .rootArt:hover .homemark b:after{transform:scaleX(1)}
+ #atlasDraw .rootSwitch button:hover,#atlasDraw .ageBar button:hover{background:#c89d521d}
+}
+@media(prefers-reduced-motion:reduce){
+ #handscroll[data-type=roots] *,#handscroll[data-type=roots] *:before,#handscroll[data-type=roots] *:after{transition:none!important;animation:none!important}
+ .rootArt:hover .woodblock{transform:none}
+}
+@media(max-width:1080px),(max-height:725px){
+ #handscroll[data-type=roots]{--leafw:clamp(311px,38vw,455px)}
+ #handscroll[data-type=roots] #atlasSheet{padding-top:.77em}
+ #handscroll[data-type=roots] .homeYears button{padding-block:.3em}
+ #handscroll[data-type=roots] .atlasPlain{line-height:1.73}
+ #handscroll[data-type=roots] .atlasPull{margin:.78em 0 .69em}
+ #handscroll[data-type=roots] .atlasPull b{font-size:1.03em}
+ #handscroll[data-type=roots] .atlasBridge{margin:.68em 0 .34em}
+}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px){
+ #handscroll[data-type=roots]{grid-template-rows:40% minmax(0,1fr)}
+ #handscroll[data-type=roots] #atlasPage{padding-bottom:1vh}
+ #handscroll[data-type=roots] #atlasMast h1{margin:.05em 0 .35em;max-width:calc(100% - 5.1em);font-size:clamp(20px,5.6vw,30px)}
+ #handscroll[data-type=roots] .homeYears button{padding:.22em 0 .27em}
+ #handscroll[data-type=roots] #atlasSheet{padding-top:.65em}
+ #handscroll[data-type=roots] .atlasPlain{font-size:1.015em;line-height:1.68;letter-spacing:.019em}
+ #handscroll[data-type=roots] .atlasPull{margin:.62em 0 .52em}
+ #handscroll[data-type=roots] .atlasPull b{letter-spacing:.038em}
+ #handscroll[data-type=roots] .atlasBridge{font-size:.91em;line-height:1.72;margin:.52em 0 .12em}
+ #handscroll[data-type=roots] #atlasFoot{margin-top:.08em;padding:0}
+ #handscroll[data-type=roots] #atlasFoot button{min-height:40px}
+ #handscroll[data-type=roots] .atlasKnot{right:0;gap:.72em;top:-.1em}
+ #handscroll[data-type=roots] #foldRegion b{font-family:var(--sans);font-size:12px}
+ #handscroll[data-type=roots] #atlasRegion .copperNeedle{width:20px}
+ #handscroll[data-type=roots] #atlasRegion #plateGround{top:auto;bottom:0;left:auto;right:3%;min-height:29px;font-size:11px}
+}
+@media(max-height:719px) and (max-width:649px),(max-height:580px){
+ #handscroll[data-type=roots] #atlasMast h1{font-size:1.22em;line-height:1.33;margin:.04em 0 .34em}
+ #handscroll[data-type=roots] .homeYears button{padding:.18em 0}
+ #handscroll[data-type=roots] .homeYears b{font-size:1em;line-height:1.32}
+ #handscroll[data-type=roots] .atlasPull{margin:.6em 0 .44em}
+ #handscroll[data-type=roots] .atlasPull b{font-size:1.01em}
+ #handscroll[data-type=roots] #atlasFoot button{font-size:13px;min-height:36px}
+}
+@media(max-height:470px) and (min-width:480px){
+ #handscroll[data-type=roots]{--leafw:min(41vw,336px);--leafgap:2vw}
+ #handscroll[data-type=roots] .atlasKnot{position:absolute;right:0;top:-3px;gap:.4em}
+ #handscroll[data-type=roots] #atlasMast h1{max-width:calc(100% - 4em);font-size:1.12em}
+ #handscroll[data-type=roots] #atlasPage{padding-bottom:.15em}
+ #handscroll[data-type=roots] #atlasFoot button{font-size:12px;min-height:32px}
+ #handscroll[data-type=roots] #atlasFoot{gap:6px;margin:0}
+ #handscroll[data-type=roots] #foldRegion span,#handscroll[data-type=roots] #foldRegion i{display:none}
+ #handscroll[data-type=roots] #atlasRegion #plateGround{left:auto;right:3%;bottom:0;min-height:27px}
+}
+
+/* Read an order and a request side by side. The same pieces of land persist. */
+.hasResult .homemark small{color:var(--green);font:900 max(12px,.73em)/1.4 var(--song);display:flex;align-items:center;gap:.35em}
+.hasResult .homemark small .icon{width:.91em;height:.91em}
+.hasResult .fieldsInk .homemark small{color:var(--seal)}
+.hasResult .fieldsInk .homemark b{color:#673f31}
+.hasResult .gateInk .homemark span,.hasResult .gateInk .homemark b{color:#0d5149}
+.hasResult .homemark span{font-size:.89em}
+.hasResult .homemark b:after{transform:scaleX(1)}
+#handscroll[data-type=roots] #atlasScene.tiny .hasResult .homemark small{display:flex;font-size:11px}
+#handscroll[data-type=roots] #atlasScene.tiny .hasResult .homemark{gap:0}
+#handscroll[data-type=roots] #atlasScene.flat #plateGround{display:none}
+#handscroll[data-type=roots] #atlasScene.tiny .fieldsInk{top:75.5%}
+#handscroll[data-type=roots] #atlasScene.tiny .hasResult .hingeInk{left:76%;top:44%;min-height:32px}
+#handscroll[data-type=roots] #atlasScene.tightBank .hasResult .hingeInk{left:81%;top:40%}
+#handscroll[data-type=roots] #atlasScene.tightBank .hasResult .fieldsInk{top:77%}
+#handscroll[data-type=roots] #atlasRegion #plateGround{bottom:0;top:auto;min-height:29px}
+#handscroll[data-type=roots] #atlasScene.flat #atlasRegion #plateGround{display:none}
+#handscroll[data-type=roots] .homeYears button:focus-visible{outline-offset:-2px}
+#handscroll[data-type=roots] #atlasPage .atlasPull b{word-break:normal;text-wrap:pretty}
+#handscroll[data-type=roots] #atlasScene .stripWords [aria-pressed=false] span{text-decoration:none;color:transparent;text-shadow:none;opacity:0}
+#handscroll[data-type=roots] .stripWords button[aria-pressed=false]:after{
+ background:repeating-linear-gradient(97deg,#a8794321,#a8794321 4px,#ae885001 4.5px,#ae885010 8px) center/95% 40% no-repeat}
+#handscroll[data-type=roots] #foldRegion b{white-space:nowrap}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px),(max-height:470px){
+ #handscroll[data-type=roots] #foldRegion b,#handscroll[data-type=roots] #foldRegion i{display:none}
+ #handscroll[data-type=roots] #foldRegion span{font-size:12px;white-space:nowrap;display:inline-block}
+ #handscroll[data-type=roots] #foldRegion{width:auto;min-width:42px;gap:4px;font-size:12px}
+ #handscroll[data-type=roots] #atlasRegion #plateGround{width:auto;height:auto}
+ #handscroll[data-type=roots] #atlasPage .atlasKnot{gap:.47em}
+ #handscroll[data-type=roots] #atlasMast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .33em}
+ #handscroll[data-type=roots] #atlasPage #atlasMast h1{grid-area:1/1;max-width:100%;margin:.13em 0 .28em}
+ #handscroll[data-type=roots] #atlasPage #atlasMast .atlasKnot{position:static;grid-area:1/2;min-height:34px}
+ #handscroll[data-type=roots] #atlasPage #atlasMast .homeYears{grid-area:2/1/3/3}
+}
+@media(max-height:470px) and (min-width:480px){
+ #handscroll[data-type=roots] #atlasRegion #plateGround{top:auto;bottom:0;right:0;left:auto}
+ #handscroll[data-type=roots] #atlasPage .atlasKnot{gap:.22em}
+ #handscroll[data-type=roots] #atlasPage #atlasMast h1{font-size:min(1.14em,3.3vw)}
+ #handscroll[data-type=roots] #foldRegion .icon{display:none}
+}
+@media(max-width:500px) and (max-height:470px) and (min-width:480px){
+ #handscroll[data-type=roots] #atlasPage #atlasMast h1{font-size:15px}
+}
+
+#handscroll[data-type=roots] #atlasExit{margin-right:0}
+@media(min-width:480px) and (max-width:649px) and (min-height:471px) and (max-height:560px){
+ #handscroll[data-type=roots]{--leaf:15px;--leafw:44vw;--leafgap:1.2vw;
+  grid-template-rows:minmax(0,1fr);grid-template-columns:var(--leafw) 1fr;padding-inline:1.8vw}
+ #handscroll[data-type=roots] #atlasPage{grid-area:1/1;padding-inline:0}
+ #handscroll[data-type=roots] #atlasScene{grid-area:1/2}
+ #handscroll[data-type=roots] #atlasPage #atlasMast h1{font-size:min(1.16em,3.17vw)}
+ #handscroll[data-type=roots] #atlasPage .atlasKnot{gap:.22em}
+ #handscroll[data-type=roots] #foldRegion .icon{display:none}
+ #handscroll[data-type=roots] #atlasExit{width:27px}
+ #handscroll[data-type=roots] #atlasFoot{gap:.24em}
+ #handscroll[data-type=roots] #atlasFoot button{min-height:32px;font-size:12px}
+ #handscroll[data-type=roots] .atlasPlain{font-size:15px}
+}
+
+/* The previous sentence stays inside the commentary and travels with it. */
+#handscroll[data-type=roots] .atlasPull em{
+ color:var(--seal);font-style:normal;border-bottom:1.5px solid currentColor;background:linear-gradient(transparent 76%,#b76b2c29 76%)}
+.replyLine{font-size:.944em;letter-spacing:.012em;line-height:1.79;color:#243f38}
+.replyLine summary{
+ width:fit-content;min-height:38px;display:flex;align-items:center;gap:.55em;
+ color:var(--seal);cursor:pointer;font:700 .97em/1.6 var(--sans);list-style:none}
+.replyLine summary::-webkit-details-marker{display:none}
+.replyLine summary:before{
+ content:"";width:.54em;height:.54em;transform:rotate(45deg);margin:-.29em .28em 0;
+ border-color:currentColor;border-width:0 1.6px 1.6px 0;border-style:solid}
+.replyLine[open] summary:before{transform:rotate(225deg);margin-top:.21em}
+.replyLine:not([open]) .openReply,.replyLine[open] .closedReply{display:none}
+.replyLine>div{margin:0 0 .81em;padding:.46em 0 .9em;border-block:1px solid var(--line)}
+.replyLine p{margin:.32em 0 0;text-align:justify}
+#handscroll .replyProof{width:100%;padding:.22em .4em .22em 1em;
+ display:flex;justify-content:space-between;align-items:center;
+ margin:.6em 0;color:#13574d;border-left:2px solid #b25a27;text-align:left}
+.replyProof small{display:block;font:700 .82em/1.7 var(--sans);color:#825020}
+.replyProof b{font:900 1.14em/1.62 var(--song);letter-spacing:.054em}
+#handscroll .replyProof:hover,#handscroll .replyLine summary:hover{color:var(--verm)}
+#handscroll[data-type=roots] .replyLine summary:focus-visible{outline:2px solid var(--verm);outline-offset:-1px}
+#handscroll[data-type=roots] .replyLine+.underNotes{margin-top:.22em}
+#handscroll .rootSwitch[data-hold]:before{opacity:0}
+#handscroll [data-home-pull][data-hold] button:not(.touchHere){color:#30554e}
+#handscroll .ageBar[data-hold] button:not(.touchHere) i{
+ border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #f3e7cc}
+#handscroll .ageBar .touchHere i{border-radius:.05em;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 2px #f7eed8,0 0 0 3px var(--seal)}
+
+/* The city sits on the survey. The woodcut underneath is a separate image. */
+#handscroll[data-type=roots] #atlasScene .rootChannel{
+ -webkit-mask-image:linear-gradient(transparent 0,#000 7% 55%,#000b 61%,transparent 67%);
+ mask-image:linear-gradient(transparent 0,#000 7% 55%,#000b 61%,transparent 67%)}
+#handscroll[data-type=roots] #hearthLand path{stroke:#24686b;stroke-width:clamp(1.25px,.12vw,2.3px)}
+#handscroll[data-type=roots] #hearthLand path[data-river-name=Han]{stroke-width:clamp(1.05px,.105vw,2px)}
+#handscroll[data-type=roots] #atlasScene #atlasDraw .fieldsInk{left:50%;top:83.2%}
+#handscroll[data-type=roots] #atlasScene #atlasDraw .villagePlate{width:min(calc(var(--scene-w)*.50),calc(var(--scene-h)*.61))}
+#handscroll[data-type=roots] #atlasScene:not(.tiny) #atlasRegion #plateGround.riverGloss{
+ display:flex;position:absolute;align-items:center;justify-content:center;gap:.85em;
+ top:min(66%,calc(69.6% - 17px));bottom:auto;left:6%;right:6%;width:88%;height:clamp(27px,calc(var(--scene-h)*.061),45px);
+ min-height:27px;padding:0;transform:translateY(-50%);
+ font:600 max(12px,.60em)/1.45 var(--song);letter-spacing:.077em;
+ color:#4e5c49;white-space:nowrap;border-radius:0;border:0;background:none}
+#handscroll[data-type=roots] #atlasScene #plateGround.riverGloss span{display:flex;gap:.44em;align-items:center}
+#handscroll[data-type=roots] #atlasScene #atlasRegion #plateGround.riverGloss:is(:hover,:focus-visible){color:var(--seal)}
+#handscroll[data-type=roots] .riverGloss:before,#handscroll[data-type=roots] .riverGloss:after{
+ content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#89744d99)}
+#handscroll[data-type=roots] .riverGloss:after{transform:rotate(180deg)}
+#handscroll[data-type=roots] #atlasScene.tiny .townsInk:after{
+ content:"";position:absolute;pointer-events:none;left:8%;right:8%;top:60%;height:1px;
+ background:linear-gradient(90deg,transparent,#89744d80,transparent)}
+#handscroll[data-type=roots] #atlasScene.tiny .rootChannel{
+ -webkit-mask-image:linear-gradient(transparent 0,#000 7% 47%,transparent 60%);
+ mask-image:linear-gradient(transparent 0,#000 7% 47%,transparent 60%)}
+#handscroll[data-type=roots] #atlasScene.tiny #atlasDraw .fieldsInk{top:79.3%}
+
+/* In this print the cultivated strip is at left, the mounds are at right.
+   The two halves open separate texts, with their own dates. */
+#atlasDraw .rootsFamily{top:48%;width:min(94%,max(300px,calc(var(--scene-h) * 1.34)));height:93%;
+ display:flex;flex-direction:row;align-items:stretch;justify-content:center;letter-spacing:0}
+.sameRoof{position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none}
+.sameRoof .woodblock{height:100%;width:100%}
+#atlasDraw .farmSaying{position:relative;display:grid;flex:1;align-items:center;justify-items:center;gap:0;
+ grid-template-rows:50% 12% 15% 10.5% 12.5%;text-align:center;color:var(--green);white-space:nowrap;min-width:0;
+ --tint:#99592c;--wash:#86521010;--thread:#916c44ac}
+#atlasDraw .farmSaying:first-of-type{--tint:#2a634e;--wash:#31745b11;--thread:#255f52b5}
+#atlasDraw .farmSaying:before{content:"";position:absolute;pointer-events:none;top:43%;height:8%;
+ left:50%;border-left:1px dashed var(--thread);transition:height .16s}
+#atlasDraw .farmSaying:after{content:"";position:absolute;top:50%;bottom:-4%;left:2%;right:2%;z-index:-1;
+ background:linear-gradient(transparent,var(--wash) 10% 88%,transparent);opacity:0;transition:opacity .2s}
+#atlasDraw .farmSaying:is(:hover,:focus-visible):after{opacity:1}
+#atlasDraw .farmSaying:is(:hover,:focus-visible) b{color:var(--seal)}
+.rootsFamily:after{content:"";position:absolute;left:50%;bottom:0;height:46%;border-left:1px solid var(--ruled)}
+.farmBy{grid-row:2;display:flex;align-items:center;gap:.32em;letter-spacing:.055em;color:var(--tint);font:700 max(11px,.72em)/1.25 var(--sans)}
+.farmBy svg{height:1em;width:1em}
+.farmSaying b{grid-row:3;font:900 1.36em/1.35 var(--song);letter-spacing:.09em;transition:color .2s}
+.farmRead{grid-row:4;font:500 max(12px,.81em)/1.4 var(--sans);letter-spacing:.026em;color:#584729}
+.farmSaying strong{grid-row:5;font:900 1.07em/1.38 var(--song);letter-spacing:.09em;color:var(--tint)}
+#atlasScene.flat .farmSaying b{font-size:1.21em}
+#atlasScene.tiny .farmRead{display:none}
+#atlasScene.tiny #atlasDraw .farmSaying{grid-template-rows:41% 20% 19.5% 19.5%}
+#atlasScene.tiny .sameRoof{height:38%}
+#atlasScene.tiny #atlasDraw .farmSaying:before{top:37%;height:5%}
+#atlasScene.tiny .farmSaying b{font-size:1.12em}
+#atlasScene.tiny .farmSaying strong{grid-row:4;font-size:1.01em}
+#atlasScene.tiny .rootsFamily:after{height:51%}
+
+#atlasScene:not(.flat) #atlasDraw .rootsFamily{
+ top:min(47%,calc(50% - 15px));height:min(92%,calc(100% - 46px))}

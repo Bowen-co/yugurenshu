@@ -1,0 +1,148 @@
+.alsoGate,.gateDates{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+.alsoGate{padding:5px 0;margin:8px 0 4px}
+.alsoGate button,.gateDates button{min-height:38px;color:#30534c;text-align:left;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+.alsoGate b{color:#943c27}
+.gateDates{border-top:1px solid #8c765146;margin:6px 0}
+.gateDates button{width:100%;gap:13px;padding:6px 0}
+.gateDates button time{color:#94422a;font-weight:650;flex:none}
+.gateDates svg{width:15px;height:15px;margin-left:auto}
+.alsoGate button:hover,.gateDates button:hover{color:#ab3918}
+
+#hint #bookmarks.twoInks [data-court-print]{color:#732b18}
+#bookmarks.twoInks [data-court-print] b{border:1.4px solid #a23c21;color:#a23c21;padding:.15em .32em;font:900 .85em/1.21 var(--song);
+ border-radius:2.5px 1.5px;transform:rotate(-3deg);transition:background .18s,color .18s,transform .23s}
+#bookmarks.twoInks [data-court-print]:is(:hover,:focus-visible) b{background:#a43521;color:#fff4db;box-shadow:inset 0 0 0 1.5px #fff2d3;transform:rotate(0)}
+#paper .courtInPaper{display:flex;align-items:center;gap:.42em;color:#8b361f;font:650 .9em/1.6 var(--song);padding-block:6px;margin-block:0 .5em}
+#paper .courtInPaper span{margin-left:.55em;color:#33544b;font-weight:500}
+.courtInPaper svg,.courtSheet svg:not(.courtVignette svg){width:1.08em;height:1.08em;flex:none}
+.courtTop,.courtTop button,.courtPlaces,.courtSheet .courtLine{display:flex;align-items:center}
+.courtTop{justify-content:space-between;gap:.32em;color:#824226;font-size:clamp(13px,1.02vw,17px);min-height:32px;margin-bottom:.28em}
+.courtTop>span{font:650 1.07em/1.3 var(--song);letter-spacing:.12em;color:#884527;white-space:nowrap}
+.courtTop button{font:550 1em/1.5 var(--sans);text-align:left;gap:.42em;color:#245149;min-height:34px}
+.courtTop time{font-weight:680;color:#8f4026;white-space:nowrap}
+.courtTop button:hover,.courtPlaces button:hover,.courtLine:hover,.courtPlaces button:hover b{color:#a53620}
+.courtVignette{isolation:isolate;pointer-events:none;position:relative;mix-blend-mode:multiply;
+ mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.courtVignette svg{display:block;width:100%;height:auto;
+ mask-image:linear-gradient(180deg,transparent,#000 11%,#000 88%,transparent)}
+.courtPlaces{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:.12em 0 .84em;border-bottom:1px solid #84644060;color:#30534e}
+.courtPlaces :is(button,[aria-current]){position:relative;display:flex;align-items:center;justify-content:center;
+ flex-wrap:wrap;padding:.44em 0;gap:.4em;font-size:clamp(13px,1.05vw,16px);min-height:42px;line-height:1.35}
+.courtPlaces b{font:700 1.15em/1.3 var(--song)}
+.courtPlaces [aria-current]{color:#943c27}
+.courtPlaces [aria-current]::after{content:"";position:absolute;inset:auto 6% -1.5px;height:2px;background:linear-gradient(to right,transparent,#af4328 14%,#af4328 86%,transparent)}
+.courtPlaces>*+*::before{content:"";position:absolute;left:0;top:31%;height:38%;border-left:1px solid #886f4752}
+#note #verso .courtSheet h1{margin:0 0 .42em;font-size:clamp(19px,1.61vw,27px)}
+#note #verso .courtSheet p{margin:0 0 .39em;line-height:1.76}
+.courtSheet .courtLine{gap:.6em;font:620 1em/1.48 var(--song);color:#78522c;min-height:36px;padding:3px 0;text-align:left}
+.courtSheet .courtLine span{border-bottom:1px dotted #a76a40ad}
+.courtSheet .courtNote{display:block;color:#745f49;font-size:max(13px,.79em);line-height:1.6}
+#note .gateway .inkLine{margin:0 0 .48em}
+.gateway .alsoGate button{flex:none;min-width:0;max-width:100%;font-size:.93em;padding:0 2px}
+.gateway .alsoGate{gap:3px 1.05em}
+.alsoGate button:not(:hover) b{font-weight:650}
+.alsoGate button b{flex:none}
+.gateway .gateDates button{font-size:max(14px,.91em)}
+#note #verso .gateway:not(.courtSheet) p{margin-bottom:.43em}
+@media(max-width:1250px),(max-height:730px){
+ .courtPlaces :is(button,[aria-current]){font-size:13px;gap:.32em;min-height:39px}
+ .courtPlaces{margin-bottom:.62em}
+ .courtTop{font-size:13px}
+ .courtVignette svg{max-height:99px}
+}
+@media(max-width:900px){
+ .courtTop{margin-top:-.08em;margin-bottom:.12em}
+ .courtVignette svg{max-height:min(89px,11.2svh)}
+ .courtPlaces :is(button,[aria-current]){gap:.29em}
+ #note #verso .courtSheet h1{font-size:18px}
+ #note #verso .courtSheet p{line-height:1.68}
+}
+@media(max-width:411px),(min-width:901px) and (max-width:1080px){
+ .courtPlaces :is(button,[aria-current]){flex-direction:column;gap:.09em;min-height:43px}
+ .courtPlaces{margin:.04em 0 .55em}
+ .courtTop>span{letter-spacing:.02em;font-size:1em}
+ .courtTop button{gap:.28em}
+}
+@media(max-width:361px){
+ .courtTop>span{display:none}
+ .courtTop button{width:100%;justify-content:space-between}
+ .courtVignette svg{max-height:75px}
+ .courtPlaces :is(button,[aria-current]){font-size:12px;padding:.18em 0}
+}
+@media(prefers-reduced-motion:reduce){#bookmarks.twoInks [data-court-print] b{transition:none}}
+
+#rail #dynasties{clip-path:none}
+#dynasties span{gap:var(--margin);justify-content:center}
+#dynasties span b{position:static;flex:none;transform:scaleX(var(--compress));padding:0 0 0 var(--glyph);letter-spacing:var(--glyph);
+ mask-image:none;background:transparent;line-height:1.2;-webkit-mask-image:none}
+#dynasties span.active{color:#115a50}
+#dynasties span.active i{opacity:.56}
+#dynasties span+span:before{height:.56em}
+
+/* Put the zoom action on the end of the scroll. Neither the year rule nor
+   the labels have to move out of register to make room for the last era. */
+#ruler,#ruler.magnified{--edgeCap:clamp(81px,6.35vw,115px)}
+#ruler #rail,#ruler #summaryLine{right:calc(var(--edgeCap) + 6px)}
+#ruler #spanToggle{height:79%;min-height:0;bottom:10%;padding:0 0 0 .85em;right:-8px;
+ font-size:clamp(13px,1.02vw,17px);line-height:1.33;flex-direction:column;gap:.34em;letter-spacing:.04em}
+#ruler #spanToggle:before{content:"";position:absolute;left:0;inset-block:0;width:1px;background:linear-gradient(transparent,#ab8c59a8 20%,#ab8c59a8 80%,transparent)}
+#ruler #spanToggle svg{width:1.52em;height:1.52em}
+#ruler #spanToggle span{white-space:normal;text-wrap:balance}
+#ruler #spanToggle[aria-pressed=true] span{width:4.45em;text-align:center;text-wrap:wrap}
+@media(max-width:920px),(max-height:600px){
+ #ruler,#ruler.magnified{--edgeCap:46px}
+ #ruler #spanToggle{font-size:12px;right:-8px;gap:.22em;padding-left:.5em}
+ #ruler #spanToggle span,#ruler #spanToggle[aria-pressed=true] span{width:2.25em}
+ #ruler #spanToggle svg{display:block;width:1.36em;height:1.36em}
+}
+@media(max-height:475px){
+ #ruler #spanToggle[aria-pressed=true] svg{display:none}
+ #ruler #spanToggle{font-size:11px;height:88%;bottom:6%}
+}
+
+#map.lateJin #glosses span.earlierYear{color:#1a4b48;background:#f6efd8;
+ font:650 clamp(13px,1.04vw,17px)/1.42 var(--sans);letter-spacing:.015em;border:1px dashed #375d53;
+ box-shadow:0 1px 4px #1d3827a1}
+#map.lateJin #glosses span.earlierYear:hover{background:#fff6cf;color:#983819}
+.gateway .nextCourt{display:flex;align-items:center;gap:.52em;flex-wrap:wrap;font:600 max(14px,.88em)/1.6 var(--song);
+ color:#205b51;min-height:39px;width:100%;padding:.15em 0;text-align:left}
+.gateway .nextCourt time{color:#94422a;white-space:nowrap;font-family:var(--sans);font-size:.96em}
+.gateway .nextCourt span{font-weight:720}
+.gateway .nextCourt svg{width:1em;height:1em;flex:none;margin-left:auto}
+.gateway .nextCourt:hover{color:#b03d1c}
+.gateway .gateDates .nextCourt{border:0}
+#note .gateway .courtNote{font-size:max(13px,.79em);line-height:1.64;color:#745f49}
+#note .priorCourt{margin-block:.52em .4em;border-top:1px dashed #a68b5e90;padding-top:.61em}
+#note #verso .sideStory .priorCourt p{margin:.2em 0;font-size:.94em;line-height:1.7}
+#note .priorCourt .seeInk{font:640 1em/1.4 var(--song)}
+#note .musicQuote{margin:0 0 .53em}
+#note .musicQuote .seeInk{color:#874020;font:650 1.03em/1.6 var(--song);height:auto;text-align:left;gap:.38em;max-width:100%;white-space:normal}
+#note .musicQuote .seeInk svg{flex:none}
+#note .musicQuote:first-of-type .seeInk{font-size:1.23em}
+@media (max-width:360px){
+ #note .gateway .nextCourt{font-size:13px;gap:.37em}
+}
+
+#note .courtAside{border-top:1px dashed #a88a5180;padding-top:.6em}
+#note .courtAside .seeInk{font-size:.91em}
+#note #verso .sideStory .courtAside p{font-size:.92em;margin:.28em 0 .71em;line-height:1.7}
+
+/* On short screens the first lines of the account must remain in view.
+   Only the decorative scene moves, preserving the order of all controls. */
+@media (max-height:718px) and (max-width:479px), (max-height:718px) and (max-width:559px) and (min-height:471px),(max-height:480px){
+ #verso .courtSheet{display:flex;flex-direction:column}
+ #verso .courtSheet>*{flex:none;min-width:0}
+ #verso .courtSheet .courtVignette{order:1;margin-bottom:.32em}
+ #verso .courtSheet :is(.courtLine,.gateDates,.courtAside,.courtNote){order:2}
+ #verso .courtSheet .courtLine{align-self:flex-start;max-width:100%}
+ #verso .courtSheet .courtLine svg{flex:none}
+ #verso .courtTop{min-height:30px;margin-bottom:0}
+ #verso .courtTop button{min-height:31px}
+}
+
+#note #verso .gateway .papers h2,#note #verso .gateway .papers+h2{font:700 1.08em/1.52 var(--song);color:#1e4039;
+ margin:.08em 0 .37em;letter-spacing:.03em}
+#note #verso .gateway .papers .seeInk{color:#81331d;font-size:.94em;min-height:36px}
+#note #verso .gateway .papers .nextCourt+.nextCourt{border-top:1px solid #84644032}
+#note #verso .gateway .papers:first-child{border-top:0;padding-top:0;margin-top:0}
+#note #verso .gateway .papers+h2{padding-top:.68em;border-top:1px dashed #a88a51aa;margin-top:.5em}

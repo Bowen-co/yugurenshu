@@ -1,0 +1,581 @@
+/* 乡关 · A map and a sheet read in the same plane. */
+#hint #bookmarks.twoInks{display:flex;align-items:center;justify-content:center;gap:0;max-width:99vw;white-space:nowrap;
+ font:900 clamp(17px,min(1.5vw,2.36vh),24px)/1.4 var(--song)}
+#hint #bookmarks.twoInks button{display:inline-flex;gap:.5em;align-items:center;justify-content:center;min-width:0;padding:.13em .94em;
+ position:relative;letter-spacing:.02em;min-height:41px;font-size:inherit}
+#hint #bookmarks.twoInks button+button:before{position:absolute;content:"";left:0;top:22%;height:56%;border-left:1px solid #b8995c9c;transform:none}
+#hint #bookmarks.twoInks [data-map-page]{color:#732b18}
+#bookmarks.twoInks [data-map-page] b{border:1.4px solid #a23c21;color:#a23c21;padding:.15em .32em;font:900 .85em/1.21 var(--song);
+ border-radius:2.5px 1.5px;transform:rotate(-3deg);transition:background .18s,color .18s,transform .23s}
+#bookmarks.twoInks [data-map-page]:is(:hover,:focus-visible) b{background:#a43521;color:#fff4db;box-shadow:inset 0 0 0 1.5px #fff2d3;transform:rotate(0)}
+#paper .atlasShortcut,#note .atlasShortcut{display:inline-flex;align-items:center;gap:.42em;color:#993e25;min-height:40px;
+ font:700 max(.91em,15px)/1.5 var(--song);text-decoration:underline;text-decoration-color:#9f573452;text-underline-offset:.33em;padding:0 .82em 0 0}
+#paper .atlasShortcut:is(:hover,:focus-visible),#note .atlasShortcut:is(:hover,:focus-visible){text-decoration-color:#b44625}
+#desk.atlasOpen #map,#desk.atlasOpen #margin,#desk.atlasOpen #joinKey,#desk.atlasOpen #banner{visibility:hidden;pointer-events:none}
+#handscroll{
+ --ochre:#94511e;--verm:#a83a21;--jade:#135b54;--wash:#f8f2e4;--line:#aa8f5e72;
+ --leaf:clamp(16px,min(1.35vw,2.36vh),24px);
+ --leafw:clamp(318px,33vw,590px);--leafgap:clamp(18px,3vw,72px);
+ position:absolute;inset:0;z-index:4;display:grid;isolation:isolate;overflow:clip;
+ /* The terrain can be wider than this window. Only the words scroll.
+    Native dialog focus restoration must never pan the relief or controls. */
+ grid-template-columns:var(--leafw) 1fr;grid-template-rows:minmax(0,1fr);
+ padding:var(--top) var(--pad) 0;gap:var(--leafgap);
+ background:radial-gradient(ellipse at 13% 88%,#f0e5ca4d,transparent 47%),linear-gradient(117deg,#fbf7ed 9%,#f3e8cc 95%);
+ font:500 var(--leaf)/1.6 var(--sans);color:#182f2c
+}
+#handscroll button{outline-offset:1px}
+#handscroll button:hover{color:var(--verm)}
+#atlasScene{position:relative;grid-area:1/2;min-width:0;min-height:0;user-select:none;-webkit-user-select:none}
+#atlasMount{position:absolute;z-index:-2;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:radial-gradient(ellipse closest-side,#000 70%,transparent 100%);
+ mask-image:radial-gradient(ellipse closest-side,#000 70%,transparent 100%)}
+#atlasMount img,#atlasMount svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+#atlasMount img{opacity:.94;filter:saturate(1.09)}
+#atlasMount svg{stroke:#236a70;opacity:.69;mix-blend-mode:multiply}
+#atlasDraw,#atlasRegion{position:absolute;inset:0}
+#atlasRegion{pointer-events:none}
+#plateGround{position:absolute;right:0;bottom:1.6%;min-height:36px;
+ font:600 clamp(12px,.93vw,17px)/1.4 var(--sans);color:#544b38;letter-spacing:.08em;
+ pointer-events:auto;text-shadow:0 1px 4px #fff6dc,0 0 8px #fff6dc}
+#plateGround svg{margin-left:.4em}
+.copperNeedle{position:absolute;right:0;top:4%;width:clamp(26px,2.6vw,46px);color:#3b5147;filter:drop-shadow(0px 1px 3px #fff1c9)}
+#atlasPage{grid-area:1/1;position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ padding:.34em 0 2.8vh;align-self:stretch;z-index:1}
+#atlasPage:before{position:absolute;content:"";inset:-26vh calc(-1 * var(--leafgap) - 7vw) -5vh -14vw;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#f9f5eae8 73%,#f9f5eabe 83%,#f9f5ea00 100%)}
+#atlasMast{position:relative;min-width:0}
+.atlasKnot{display:flex;justify-content:space-between;align-items:center;height:2em}
+#foldRegion,#atlasExit{display:inline-flex;align-items:center;height:100%;min-height:34px;color:#765828}
+#foldRegion{font:700 clamp(13px,.79em,20px)/1.3 var(--sans);gap:.63em;letter-spacing:.05em}
+#foldRegion .icon{color:var(--verm)}
+#foldRegion i{display:inline-block;height:1em;border-left:1px solid var(--line)}
+#atlasExit{justify-content:center;width:38px;margin-right:-.26em;color:#38534b}
+#atlasMast h1{margin:.18em 0 .48em;color:#142f2e;font:900 min(2.04em,3.26vw)/1.28 var(--song);letter-spacing:.035em;text-wrap:balance}
+.atlasSelect{display:flex;position:relative;min-width:0;width:100%;margin:0;isolation:isolate;
+ align-items:stretch;border-block:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.atlasSelect button{min-width:0;position:relative;flex:1;padding:.61em 0 .72em;line-height:1.27;
+ text-align:center;color:#27463e;transition:background .16s,color .18s}
+.atlasSelect button+button:before{position:absolute;content:"";left:0;top:23%;height:54%;width:1px;background:#b6946257}
+.atlasSelect button:is(:hover,:focus-visible){background:#b7985a14}
+.atlasSelect button[aria-pressed=true]{color:var(--verm);background:linear-gradient(#de9b5322,#d4783022)}
+.atlasSelect button[aria-pressed=true]:after{position:absolute;bottom:-1px;left:4%;right:4%;height:2px;content:"";background:currentColor}
+.atlasSelect b{display:block;font:900 1.17em/1.3 var(--song);letter-spacing:.06em}
+.atlasSelect button span{display:block;font:500 clamp(12px,.77em,19px)/1.38 var(--sans);margin:.28em auto 0;white-space:nowrap}
+#atlasSheet{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-padding:.3em;
+ margin-right:-9px;padding:1.16em 10px .34em 0;outline-offset:2px}
+#atlasSheet::-webkit-scrollbar{display:none}
+#atlasSheet{grid-area:2/1}
+#atlasFoot{grid-area:3/1}
+#inkScroll{display:none}
+#handscroll.needMore #inkScroll{display:block;grid-area:2/1;position:relative;justify-self:end;right:-7px;align-self:stretch;width:2px;pointer-events:none;
+ background:linear-gradient(#a26d34,#a26d34) center var(--progress,0%) / 100% 24% no-repeat,#ab834e3b}
+#handscroll.needMore #atlasPage:not(.scrollEnd) #atlasSheet{-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+#atlasSheet h3{margin:0 0 .41em;font:900 1.18em/1.38 var(--song);letter-spacing:.03em}
+#handscroll .atlasPlain{margin:0;font:500 1.04em/1.89 var(--sans);letter-spacing:.027em;line-break:strict;text-align:justify;text-wrap:pretty}
+#handscroll .atlasBridge{margin:.89em 0;font-size:.89em;line-height:1.85;color:#6b5836}
+#handscroll .atlasPull{display:flex;width:100%;align-items:center;justify-content:space-between;min-width:0;gap:.55em;
+  margin:1.26em 0 .8em;padding:.15em .04em .2em .88em;border-left:2px solid #af6334;color:var(--jade)}
+.atlasPull small{display:block;color:#815726;font:600 .79em/1.5 var(--sans);letter-spacing:.09em;margin:0 0 .24em}
+.atlasPull b{font:900 1.13em/1.68 var(--song);letter-spacing:.058em}
+.atlasPull .icon{width:1em;height:1em}
+.underNotes{display:flex;align-items:center;gap:.2em 1.28em;flex-wrap:wrap;font:600 .84em/1.5 var(--sans);color:#655233}
+.underNotes button{display:inline-flex;align-items:center;gap:.35em;min-height:36px}
+#atlasFoot{display:flex;gap:8px;min-width:0;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:.2em;padding-top:.15em}
+#atlasFoot button{display:inline-flex;align-items:center;gap:.39em;min-height:44px;line-height:1.5;font:700 .93em/1.35 var(--sans);color:var(--jade)}
+#atlasFoot button:last-child{color:var(--verm)}
+#atlasFoot button:hover,.underNotes button:hover{ text-decoration:underline;text-underline-offset:.34em }
+
+/* City impressions. Centre marks use the same projection as the terrain.
+   The roundels are diagrams of words, outside the geographic layer. */
+.measureCity{position:absolute;height:0;width:0;isolation:isolate;color:#1c493e}
+.measureCity.lit{z-index:1;color:#94311c}
+/* The caption changes the hit area's height. Anchor half the layout
+   height above the coordinate, without WebKit snapping a percentage
+   translate to a different pixel when a caption comes or goes. */
+#atlasScene .stampCity{--half-seal:1.67em;position:absolute;display:flex;flex-direction:column;align-items:center;
+ white-space:nowrap;justify-content:center;top:calc(-1 * var(--half-seal));left:-1.48em;
+ color:inherit;font-size:var(--inscription);width:2.96em;height:calc(2 * var(--half-seal));
+ text-shadow:0 1px 4px #fff2d2,0 0 .2em #fff6dc,0 0 .4em #fef1d1}
+.cityCut{position:absolute;bottom:calc(50% + .25em);width:1.59em;height:1.17em;overflow:visible;
+ filter:drop-shadow(0 1px 3px #f8eac6);transition:transform .24s}
+.stampCity i{display:block;width:.28em;height:.28em;background:currentColor;outline:.025em solid currentColor;
+ border:1.4px solid #fff6da;border-radius:50%;box-shadow:0 0 0 .08em #fff6da}
+.stampCity b{position:absolute;top:calc(50% + .18em);letter-spacing:.1em;padding-left:.1em;font:900 1em/1.25 var(--song)}
+.stampCity small{position:absolute;top:85.7%;letter-spacing:.05em;font:700 clamp(12px,.41em,20px)/1.4 var(--sans)}
+
+#atlasScene .stampCity:is(:hover,:focus-visible){color:#ae3a1d}
+.stampCity:is(:hover,:focus-visible) .cityCut{transform:translateY(-.092em)}
+.hillDial{position:absolute;top:0;left:0;width:calc(2 * var(--rose));aspect-ratio:1;transform:translate(-50%,-50%);
+ pointer-events:none;color:#6e4a21;background:radial-gradient(closest-side,#fff6debf 12%,#fff6de90 62%,#f9eac5b3 96%,#f9eac500 100%)}
+.hillDial svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.hillDial.siege,.hillDial.shield .d1{color:#9a2716}
+.hillDial.court,.hillDial.shield{color:#1f504a}
+.compassCaption{position:absolute;display:block;line-height:1.15;white-space:nowrap;transform:translate(-50%,-50%);
+ font:900 clamp(13px,calc(.119 * var(--rose)),27px)/1.3 var(--song);letter-spacing:.065em;text-shadow:0 0 5px #fff4d2,0 1px 3px #fff4d2,0 0 12px #fff4d2}
+.compassCaption.d0{left:50%;top:-5%}
+.compassCaption.d1{left:105%;top:50%;writing-mode:vertical-rl}
+.compassCaption.d2{left:50%;top:105%}
+.compassCaption.d3{left:-5%;top:50%;writing-mode:vertical-rl}
+.hillDial.shield .d3{writing-mode:horizontal-tb}
+#votive{position:absolute;display:flex;align-items:center;flex-direction:column;top:77%;left:49.2%;
+ transform:translate(-50%,-50%);font:900 clamp(15px,calc(.57 * var(--inscription)),27px)/1.4 var(--song);
+ color:#204f48;letter-spacing:.065em;gap:.3em;width:67%;text-shadow:0 0 .24em #fff5d8,0 1px 4px #fffbe8}
+#votive span{order:1}
+.sailBand{position:relative;width:100%;height:2.1em;color:#196657}
+.sailBand svg:first-child{position:absolute;inset:0;display:block;width:100%;height:100%;stroke:currentColor;stroke-width:.8px;fill:none}
+.sailBand .streambed{opacity:.68}
+.sailBand .stream{stroke-dasharray:14 9;stroke-width:1.4px;animation:ford 2.1s linear infinite}
+@keyframes ford{to{stroke-dashoffset:-23}}
+.grainCraft{position:absolute;width:3.28em;bottom:30%;left:var(--ship-at,68%);transform:translateX(-50%);filter:drop-shadow(0 0 4px #fae8bf);transition:left .45s cubic-bezier(.23,.61,.33,1)}
+.westbound .grainCraft{left:var(--ship-at,32%);transform:translateX(-50%) scale(-1,1)}
+.freeNames{position:absolute;top:76%;left:50%;transform:translate(-50%,-50%);display:flex;gap:.75em 2em;
+ width:100%;justify-content:center;flex-wrap:wrap;font:800 clamp(15px,calc(.54 * var(--inscription)),28px)/1.42 var(--song);
+ color:#724121;text-shadow:0 0 .3em #ffefd3}
+.freeNames small{display:block;width:100%;text-align:center;font:500 .7em/1.5 var(--sans);letter-spacing:.05em}
+#atlasScene.flat .stampCity{font-size:min(var(--inscription),calc(.241 * var(--rose)))}
+#atlasScene.flat .stampCity small{font-size:11px}
+#atlasScene.tiny .stampCity{font-size:max(13px,calc(.243 * var(--rose)))}
+#atlasScene.tiny .freeNames{top:81%;font-size:13px;gap:0 1em}
+#atlasScene.tiny .freeNames small{display:none}
+#atlasScene.tiny .sailBand{height:1.36em;width:88%}
+#atlasScene.tiny #votive{font-size:13px;top:79%;gap:.1em}
+#atlasScene.tiny .grainCraft{width:2.2em}
+/* The four names are bearings from Luoyang. Without borders or trajectories. */
+#handscroll[data-type=slip] #atlasMast h1{display:inline-block}
+.slipCaption small{display:none}
+.slipCaption{display:inline-block;vertical-align:.25em;margin-left:1em;font-size:.77em;color:#745128}
+.slipTray{touch-action:none;cursor:ew-resize}
+.slipTray button{padding:.46em 0;cursor:ew-resize}
+.slipTray strong,.slipTray small{display:block;line-height:1.45}
+.slipTray strong{font:900 1.16em/1.4 var(--song);letter-spacing:.08em}
+.slipTray small{margin-top:.12em;font:600 clamp(12px,.75em,19px)/1.38 var(--sans);color:var(--jade)}
+.slipTray button:nth-of-type(n+3) small{color:var(--verm)}
+.slipTray i{position:absolute;display:block;inset:0 auto 0 0;width:25%;z-index:-1;opacity:0;transition:transform .18s,opacity .15s;
+ background:#c6833326;border-bottom:2px solid var(--verm);transform:translateX(calc(var(--sIndex) * 100%))}
+.slipTray.hasPlace i{opacity:1}
+.slipTray.scrubbing i{transition:none}
+.slipTray button[aria-pressed=true]{background:none}
+.slipTray button[aria-pressed=true]:after{display:none}
+.parchmentFold{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
+ height:89%;aspect-ratio:1;max-width:106%;background:radial-gradient(ellipse closest-side,#fff9ea80,transparent)}
+.fieldName,.fieldCoin{position:absolute;transform:translate(-50%,-50%);padding:0;white-space:nowrap;text-align:center}
+.fieldName.verm{--tint:#973622}
+.fieldName.jade{--tint:#15554d}
+#handscroll[data-year="-39"] .fieldName.jade{--tint:#62533b}
+.fieldName{display:flex;flex-direction:column;align-items:center;width:min(35%,max(4.4em,99px));color:var(--tint);font-size:clamp(21px,calc(.9 * var(--inscription)),42px);line-height:1.25;
+ text-shadow:0 0 .14em #fff6db,0 0 .26em #fff8d9,0 .05em .07em #f9edc5;padding:.2em .14em}
+.fieldName:before{position:absolute;content:'';inset:-60% -30%;z-index:-2;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,#fff9e9d6 14%,#fffae680 53%,transparent)}
+.fieldName span{display:flex;align-items:center;justify-content:center;gap:.25em}
+.fieldName strong{font:900 1em/1.3 var(--song);letter-spacing:.08em}
+.fieldName i{font:900 clamp(12px,.39em,20px)/1.18 var(--song);border:1.4px solid currentColor;transform:rotate(-3deg);
+ border-radius:.25em .2em .31em .17em;display:block;padding:.17em .25em;letter-spacing:.04em;transition:color .15s,background-color .15s}
+.fieldName em{display:block;font:600 clamp(12px,.41em,20px)/1.51 var(--sans);margin-top:.5em;letter-spacing:.04em;color:#273e34}
+.fieldName:is([aria-pressed=true],:hover,:focus-visible) i{color:#fffbe9;border-color:var(--tint);background:var(--tint);text-shadow:none}
+.fieldName[aria-pressed=true] strong{border-bottom:2px solid var(--tint)}
+.fieldCoin{display:grid;place-items:center;color:#91341d;font:900 clamp(14px,calc(.415 * var(--inscription)),23px)/1.34 var(--song);
+ height:4.4em;aspect-ratio:1;letter-spacing:.09em;text-indent:.08em;border:1px solid #9d4e2c;border-radius:50%;
+ box-shadow:0 0 0 .14em #f6e9c9,0 0 0 .17em #98622d,0 .24em 1.6em #652e1828;
+ background:radial-gradient(ellipse,#fffae9,#f7ebd2);transition:background-color .18s,box-shadow .2s}
+#handscroll .fieldCoin:hover{background:#a44327;color:#fff6d7}
+#atlasScene.flat .fieldCoin{height:3.65em;font-size:13px}
+#atlasScene.flat .fieldName em{font-size:11px;margin-top:.2em}
+#atlasScene.tiny .fieldCoin{height:3em;font-size:12px;line-height:1.18}
+#atlasScene.tiny .fieldName{font-size:18px}
+#atlasScene.tiny .fieldName i{padding:.08em;font-size:11px}
+#atlasScene.tiny .fieldName em{font-size:10px}
+
+#paper .atlasProof{max-width:42rem;margin:0 auto;line-break:strict}
+#paper .atlasNote{font-size:.89em;letter-spacing:.08em;color:#8f371a}
+#paper .atlasExtract{padding:1.35em 0 .2em;border-top:1px solid #a6875061;margin-top:1.55em}
+#paper .atlasExtract h3{margin:.28em 0 .46em;font-size:1.31em}
+#paper .atlasProof blockquote{font-size:1.24em;line-height:1.85;margin:.59em 0 .8em;text-wrap:pretty}
+#paper .atlasProof .atlasRef{color:#5d4a2c;font-size:.91em;letter-spacing:.032em}
+#paper .atlasProof details{margin:.1em 0;background:none}
+#paper .atlasProof summary{padding:.63em 0}
+#paper .atlasProof .rubRows{display:grid;row-gap:.45em;line-break:strict}
+#paper .rubRows p{display:flex;gap:.82em;margin:0;min-width:0;align-items:baseline}
+#paper .rubRows p span{flex:1;min-width:0;line-height:1.9;font:800 1.08em/1.9 var(--song);overflow-wrap:anywhere}
+#paper .rubRows p small{min-width:2.55em;text-align:right;font:600 .82em/1.8 var(--sans)}
+#paper .atlasProof .rawFile,#paper .atlasProof .atlasFolio{overflow-wrap:anywhere;font:500 max(.84em,13px)/1.9 var(--sans);color:#665134;margin:1em 0}
+#paper .atlasProof .atlasFolio{margin:0;padding-left:1.25em}
+#paper .atlasProof .atlasYear{font-size:.91em;margin:.5em 0;overflow-wrap:anywhere}
+#paper .atlasProof h4{margin:1.46em 0 .65em}
+#paper .atlasTownProof{margin:1em 0}
+#paper .atlasTownProof small{display:block;line-height:1.87}
+#paper .atlasProof .atlasRef a{white-space:nowrap}
+#handscroll .atlasPull{text-align:left}
+#handscroll .atlasPlain{font-weight:400}
+.measureCity .stampCity small{text-shadow:0 1px 3px #fff9df,0 0 8px #fff4db,0 0 10px #fff5db,0 1px 8px #ffefcb}
+#votive{isolation:isolate}
+#votive:before{position:absolute;content:'';inset:-46% -20% -28%;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#fff6dcfa 21%,#fff8e7ce 61%,#fff8e700 100%)}
+#votive .sailBand:before{position:absolute;content:'';inset:-17% -7%;border-inline:1px solid #8c7043ab;
+ background:linear-gradient(90deg,#fff7e475 8%,#fff7e483 50%,#fff7e475);border-radius:.06em}
+#votive .sailBand svg:first-child{inset:auto 6%;width:88%}
+#votive .sailBand .stream{stroke-dasharray:13 10}
+.freeNames:before{content:'';position:absolute;inset:-113% -4%;background:radial-gradient(ellipse closest-side,#fff8e7e0 32%,#fff8e700 100%);z-index:-1;pointer-events:none}
+@media(max-width:1080px),(max-height:721px){
+ #handscroll{--leafgap:clamp(8px,1.98vw,25px)}
+ #atlasPage{padding-bottom:1.1vh}
+ #atlasSheet{padding-top:.75em;padding-bottom:.41em}
+ #atlasMast h1{font-size:clamp(25px,2.76vw,31px);margin:0 0 .35em}
+ .atlasSelect button{padding:.44em 0}
+ .atlasSelect b{font-size:1.1em}
+ .atlasSelect button span{font-size:12px;letter-spacing:0}
+ #handscroll .atlasPlain{font-size:1em;line-height:1.78}
+ #handscroll .atlasPull{margin:.81em 0 .54em}
+ #atlasFoot button{font-size:14px}
+ .underNotes{gap:0 1.2em}
+}
+@media(min-width:650px) and (max-width:1020px){
+ #handscroll{--leafw:clamp(280px,38vw,351px);padding-inline:3vw}
+ .slipCaption{font-size:12px}
+ .atlasSelect button span{font-size:11px}
+}
+@media(max-height:579px){
+ #handscroll{--leafw:clamp(247px,40vw,382px);padding-inline:3vw}
+ #atlasPage{padding:.06em 0 .16em}
+ .atlasSelect button{padding:.32em 0}
+ .atlasSelect b,.slipTray strong{font-size:1em}
+ .atlasSelect button span{font-size:11px;margin:.29em 0 0}
+ #atlasMast h1{font-size:23px;margin:.12em 0 .3em}
+ #atlasSheet{padding-top:.65em}
+ #handscroll .atlasPlain{line-height:1.69}
+ #atlasFoot button{min-height:35px;font-size:13px}
+}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px){
+ #handscroll{--leaf:clamp(16px,min(3.8vw,1.98vh),20px);padding:var(--top) 0 0;
+   grid-template-columns:100%;grid-template-rows:46% minmax(0,1fr);gap:0}
+ #atlasScene{grid-area:1/1}
+ #atlasScene.flat .stampCity small{font-size:12px}
+ #plateGround{bottom:1.4%;right:3%;min-height:32px;font-size:11px;letter-spacing:.01em}
+ .copperNeedle{right:3.1%;top:1%}
+ #atlasPage{grid-area:2/1;padding:0 5vw}
+ #atlasPage:before{inset:-9vh 0 0 0;background:linear-gradient(#f9f4e800,#faf6ebf9 21%,#faf6eb 54%)}
+ #atlasMast h1{font-size:clamp(20px,5.85vw,31px);margin:0 0 .34em;max-width:88%;line-height:1.26}
+ .atlasKnot{position:absolute;right:0;top:-4px;gap:1.1em;height:36px}
+ #foldRegion{font-size:12px;gap:.34em;letter-spacing:.05em}
+ #foldRegion .icon{width:1.1em;height:1.1em}
+ #atlasExit{width:32px}
+ #handscroll .slipCaption{display:none}
+ #atlasSheet{padding-top:.7em;padding-bottom:.19em}
+ #atlasSheet h3{font-size:1.09em;margin:0 0 .29em}
+ .atlasSelect button{padding:.38em 0}
+ .atlasSelect button span{font-size:clamp(11px,3vw,15px);margin-top:.15em}
+ .atlasSelect b,.slipTray strong{font-size:1em}
+ .slipTray button{padding:.27em 0}
+ #handscroll .atlasPull{margin:.78em 0 .36em}
+ #handscroll .atlasPlain{letter-spacing:.018em;line-height:1.74}
+ #atlasFoot{margin-top:0;padding:.02em 0}
+ #atlasFoot button{font-size:clamp(14px,2.4vw,18px)}
+ .atlasPull small{font-size:.82em}
+ .atlasPull b{font-size:1.08em}
+ #atlasScene.tiny #votive{top:73%}
+ #votive{top:76.5%}
+ #atlasScene .freeNames{top:75%}
+ .underNotes{gap:0 1em}
+ #hint #bookmarks.twoInks{font-size:clamp(14px,4.1vw,18px)}
+ #hint #bookmarks.twoInks button{padding:.1em .6em;gap:.43em}
+}
+@media(max-width:560px),(max-width:649px) and (max-height:695px){
+ .atlasKnot{gap:.55em}
+ #foldRegion{font-size:12px;letter-spacing:0}
+ #atlasExit{width:30px}
+ #atlasScene:not(.tiny) .copperNeedle{width:23px}
+ #handscroll .compassCaption{font-size:12px}
+ .compassCaption.d1{left:107%}
+ .compassCaption.d3{left:-7%}
+ .compassCaption.d0{top:-7%}
+ .compassCaption.d2{top:107%}
+}
+@media(max-width:478px) and (max-height:752px),(max-width:649px) and (min-height:471px) and (max-height:651px){
+ #handscroll{grid-template-rows:43.5% minmax(0,1fr)}
+ #handscroll .atlasPlain{font-size:15px;line-height:1.64}
+ #atlasSheet h3{font-size:1em;margin:0 0 .08em}
+ #atlasSheet{padding-top:.48em}
+ #atlasMast h1{font-size:20px}
+ .atlasSelect button{padding:.3em 0}
+ #atlasFoot button{min-height:39px;font-size:13.5px}
+ .atlasSelect button span{font-size:11px}
+ #handscroll .atlasPull{margin-top:.6em}
+ #atlasScene.tiny .copperNeedle{width:19px}
+}
+@media(max-width:367px),(max-height:624px) and (max-width:649px),(max-height:508px){
+ #foldRegion i,#foldRegion span,.slipCaption,.atlasSelect button span{display:none}
+ #atlasMast h1{font-size:19px}
+ .atlasSelect button{min-height:36px}
+ #atlasFoot button{font-size:13px}
+ .slipTray button{display:flex;align-items:baseline;justify-content:center;gap:.19em}
+ .slipTray small{font-size:11px}
+ .atlasSelect.slipTray strong{font-size:.91em}
+ .atlasKnot{top:-6px;gap:.25em}
+ #atlasPage{padding-inline:3.7vw}
+ #hint #bookmarks.twoInks button{padding:0 .31em}
+ #hint #bookmarks.twoInks{font-size:14px}
+}
+@media(min-width:480px) and (max-height:470px){
+ #handscroll{--leaf:15px;--leafgap:1vw;--leafw:44vw;padding-inline:1.8vw}
+ #atlasPage{padding-inline:0}
+ #atlasMast h1{font-size:18px}
+ #atlasScene .copperNeedle{width:19px}
+ #atlasFoot{margin:0;padding:0;gap:5px}
+ #atlasFoot button{min-height:32px;font-size:12px}
+ #atlasSheet{padding-top:.4em}
+ #atlasSheet h3{font-size:1em}
+ #handscroll .atlasPlain{font-size:15px;line-height:1.62}
+ #atlasExit{width:28px}
+ .atlasKnot{position:absolute;right:0;top:-5px;gap:.27em;font-size:13px}
+ #plateGround{font-size:11px;min-height:30px}
+ #foldRegion .icon{font-size:1.12em}
+ #hint #bookmarks.twoInks{font-size:15px}
+}
+@media(max-width:632px) and (max-height:470px){
+ #foldRegion{font-size:0;width:28px;justify-content:center}
+ #foldRegion .icon{font-size:16px}
+ #atlasScene.tiny .fieldName em{font-size:10px}
+ #atlasScene.tiny .fieldName{font-size:15px}
+ .slipTray small{display:none}
+ #handscroll .slipTray strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #handscroll *,#hint #bookmarks.twoInks *{transition:none!important;animation:none!important}
+}
+
+/* The paired phrases belong to the document, not to four map pins. */
+#handscroll:before{display:block;position:absolute;content:"";inset:0 0 auto;height:calc(var(--top) * 1.64);z-index:-1;
+ pointer-events:none;background:linear-gradient(#f9f4e8ed 0%,#faf5ead9 46%,#f9f4e800)}
+#handscroll #atlasScene{--rubb:#a36138}
+#handscroll .slipTray{
+ background:linear-gradient(90deg,#5186760c 50%,#a1351912 50%),linear-gradient(#b58a480c,#bb8f4621,#b58a480a)}
+#handscroll .slipTray button{padding:.54em 0 1.76em}
+#handscroll .slipTray button small{position:absolute;top:0;left:0;clip-path:inset(50%)}
+.slipTray .couple{position:absolute;bottom:.45em;width:50%;font:700 clamp(12px,.75em,18px)/1.38 var(--sans);
+ letter-spacing:.15em;text-indent:.15em;display:flex;justify-content:center;align-items:center;gap:.53em;color:var(--jade);pointer-events:none}
+.slipTray .couple:last-child{right:0;color:var(--verm)}
+.slipTray .couple:before,.slipTray .couple:after{content:"";width:27%;height:.36em;
+ border-bottom:1px solid currentColor;border-left:1px solid currentColor;opacity:.57;margin-bottom:.38em}
+.slipTray .couple:after{transform:rotateY(180deg)}
+.slipTray button+button:before{display:none}
+#handscroll .slipTray button[aria-pressed=true]{color:#121f16}
+#handscroll .slipTray button[aria-pressed=true] strong{border-bottom:1.5px solid var(--verm)}
+#handscroll .slipTray button[aria-pressed=true]:nth-child(-n+2) strong{border-color:var(--jade)}
+#handscroll .slipTray i{border:0;bottom:1.52em;background:#9e5b1324;opacity:0}
+#handscroll .slipTray.hasPlace i{opacity:1}
+#handscroll .slipTray:has([aria-pressed=true]:nth-child(-n+2)) i{background:#01574821}
+#atlasScene .fieldName[aria-pressed=true] strong{border-bottom-color:transparent;box-shadow:inset 0 -2px var(--tint)}
+#atlasScene .fieldName strong{border-bottom:2px solid transparent}
+#atlasScene .fieldName[aria-pressed=true]:before{background:radial-gradient(ellipse closest-side,#fff8e4eb 48%,#fffae682 74%,transparent)}
+#atlasScene .fieldName.verm:hover,#atlasScene .fieldName.jade:hover{color:var(--tint)}
+#atlasScene .fieldName:is(:hover,:focus-visible) strong{border-bottom-color:currentColor}
+#paper .atlasExtract small b{color:#9a381f}
+#hint #bookmarks.twoInks button .slipOpen>span{display:block}
+#handscroll .stampCity,.fieldName,.fieldCoin,#votive{touch-action:manipulation}
+#plateGround{display:flex;align-items:center;justify-content:center;gap:.18em}
+#plateGround svg{margin-left:.08em}
+#handscroll[data-read=people] .freeNames span{padding-inline:.32em;letter-spacing:.042em;white-space:nowrap}
+#handscroll[data-read=people] .freeNames{gap:.48em 1.17em}
+@media(max-width:1019px),(max-height:579px){
+ .slipCaption{max-width:55%;margin-left:.58em}
+ #handscroll .slipTray button{padding:.3em 0 1.5em}
+ #handscroll .slipTray i{bottom:1.4em}
+ #handscroll .slipTray .couple{bottom:.29em}
+}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px){
+ #plateGround{top:.04em;bottom:auto;left:4%;right:auto;min-height:30px;background:radial-gradient(ellipse closest-side,#fff8e7bf,transparent)}
+ #atlasPage:before{inset:-5.54vh 0 0 0;background:linear-gradient(#f9f4e800,#f9f4e8d9 9%,#faf6eb 29%)}
+ #atlasScene .copperNeedle{top:0}
+ #handscroll .slipTray button{padding:.25em 0 1.44em}
+ #handscroll .slipTray strong{line-height:1.22}
+ #handscroll .slipTray i{bottom:1.25em}
+ #handscroll .slipTray .couple{font-size:12px}
+ #handscroll .slipTray{min-height:48px}
+ #atlasScene .stampCity small{font-size:12px}
+ .atlasKnot{gap:.4em}
+ #atlasScene .fieldName em{margin-top:.22em;font-size:12px}
+ #atlasScene.tiny .fieldName em{font-size:11px}
+ #handscroll .freeNames small{font-size:11px}
+ #atlasScene .freeNames{gap:.2em .6em}
+ #handscroll[data-read=people] .freeNames{font-size:14px;gap:.13em .43em}
+}
+@media(max-width:414px){
+ #foldRegion span,#foldRegion i{display:none}
+ #atlasScene .copperNeedle{top:-2.1%}
+ #handscroll #plateGround{top:-.4em;font-size:11px}
+ #hint #bookmarks.twoInks button{padding-inline:.45em}
+}
+@media(max-width:348px),(max-width:460px) and (max-height:633px){
+ #hint #bookmarks.twoInks button .slipOpen>svg{display:none}
+ #handscroll .slipTray button{justify-content:center}
+ #handscroll .slipTray button small{font-size:10px}
+ #handscroll .atlasPull b{font-size:1em}
+ #handscroll[data-read=people] .freeNames{font-size:12px}
+ #handscroll .slipTray{min-height:38px}
+ #handscroll #atlasSheet{padding-top:.3em}
+ #atlasScene .stampCity small{font-size:11px}
+ #foldRegion{font-size:11px}
+}
+@media(min-width:480px) and (max-height:470px){
+ #handscroll .slipTray{min-height:42px}
+ #handscroll .slipTray button{padding:.08em 0 1.4em}
+ #handscroll .slipTray .couple{bottom:.18em}
+ #handscroll[data-read=people] .freeNames{font-size:13px;gap:.14em .43em}
+ #atlasScene.tiny .freeNames{top:76%}
+}
+
+/* A label keeps its centre when the reader turns over the tablet. */
+.fieldName span{position:relative}
+#atlasScene .fieldName i{position:absolute;left:calc(50% + 2.84em);font-size:max(11px,.4em)}
+#atlasScene .fieldName span{min-width:2.24em}
+#atlasScene .fieldName.verm:is(.henan,.nan){min-width:min(4em,35%)}
+#atlasScene .fieldName.henan[aria-pressed=true] em{color:#862d19}
+#handscroll[data-year="-39"] #atlasScene .fieldCoin{letter-spacing:.02em;color:#fff6d3;background:#923821}
+#handscroll[data-year="-39"] .fieldName.verm em{color:#932916;font-weight:700}
+#handscroll[data-year="-39"] .fieldName.jade em{font-weight:400;color:#544728}
+#handscroll[data-year="-39"] .fieldName.jade em:before{content:"— ";font-weight:400}
+#handscroll .slipTray button[aria-pressed=true] strong{border:0;box-shadow:0 1.5px var(--verm)}
+#handscroll .slipTray button[aria-pressed=true]:nth-child(-n+2) strong{box-shadow:0 1.5px var(--jade)}
+#handscroll .slipTray button[aria-pressed=true]:not(:hover) strong{display:inline}
+#handscroll .slipTray button strong{display:inline;vertical-align:baseline}
+#atlasSheet .atlasPull{font-weight:500}
+#handscroll .atlasPull:is(:hover,:focus-visible){color:#94301b}
+#handscroll .atlasPull b{text-wrap:balance}
+#atlasScene .stampCity small{line-height:1.5}
+#atlasScene .stampCity:has(small){--half-seal:2.575em}
+#atlasScene .stampCity:has(small) small{top:81%}
+@media(hover:none){
+ #handscroll #atlasScene .fieldCoin:hover{background:radial-gradient(ellipse,#fffae9,#f7ebd2);color:#91341d}
+ #handscroll[data-year="-39"] #atlasScene .fieldCoin:hover{color:#fff6d3;background:#923821}
+ #atlasScene .fieldName[aria-pressed=false]:hover strong{border-color:transparent}
+ #handscroll #atlasScene .measureCity:not(.lit) .stampCity:hover{color:inherit}
+ #handscroll .atlasSelect button[aria-pressed=false]:hover{color:#27463e;background-color:transparent}
+ #handscroll #atlasScene .fieldName[aria-pressed=false]:hover i{color:var(--tint);background:none}
+}
+@media(max-width:790px){
+ .slipCaption{display:none}
+ #handscroll .slipTray{font-size:15px}
+ .fieldName.verm i{font-size:11px}
+}
+@media(max-width:649px) and (min-height:471px),(max-width:920px) and (orientation:portrait),(max-width:479px){
+ #atlasPage:before{inset:-4vh 0 0 0}
+ #atlasRegion{z-index:2}
+ #handscroll{grid-template-rows:41.8% minmax(0,1fr)}
+ #atlasScene.flat .fieldName{font-size:21px}
+ #atlasScene.tiny .fieldName{font-size:17px}
+ #handscroll .atlasPlain{font-weight:400}
+ #handscroll .atlasPull{padding-top:.03em;padding-bottom:.04em}
+ #handscroll .underNotes button{min-height:34px}
+ .atlasKnot{white-space:nowrap}
+}
+@media(max-height:662px) and (max-width:479px){
+ #handscroll{grid-template-rows:41% minmax(0,1fr)}
+ #atlasMast h1{font-size:18px}
+ #handscroll .fieldName.verm{font-size:17px}
+}
+
+/* The document still names its gesture on a phone. Give its last
+   line room without shrinking the text or moving the four sites
+   between readings. The desktop caption includes the author as well. */
+@media(min-width:317px) and (max-width:479px) and (min-height:550px),
+      (min-width:480px) and (max-width:649px) and (min-height:660px){
+ #handscroll .slipCaption{display:inline-block;margin-left:.67em;vertical-align:.13em}
+ #handscroll .slipCaption span{display:none}
+ #handscroll .slipCaption small{display:inline;font:500 11.5px/1.42 var(--sans);letter-spacing:.04em}
+}
+@media(min-width:317px) and (max-width:479px) and (min-height:755px){
+ #handscroll{grid-template-rows:39.2% minmax(0,1fr)}
+ #handscroll .atlasBridge{margin:.48em 0}
+}
+@media(min-width:317px) and (max-width:479px) and (max-height:633px){
+ #handscroll #atlasSheet h3{margin-bottom:0;font-size:15px}
+}
+/* The bottom year rule always has a separate touch surface. */
+@media(max-height:470px) and (min-width:480px){
+ #hint #bookmarks.twoInks button{min-height:35px;padding-block:0}
+}
+@media(min-width:921px) and (min-height:471px),(min-width:650px) and (orientation:landscape) and (min-height:471px){
+ #atlasMast h1{margin-top:.21em}
+}
+@media(max-width:920px) and (orientation:portrait),(max-width:649px),(max-height:470px){
+ #atlasScene #plateGround span{display:none}
+ #atlasScene #plateGround{font-size:11px;line-height:1.22;letter-spacing:.01em;min-height:29px}
+}
+@media(min-width:480px) and (max-width:649px) and (min-height:471px) and (max-height:550px){
+ #handscroll{grid-template-columns:44vw 1fr;grid-template-rows:minmax(0,1fr);gap:1.25vw;padding-inline:2vw;--leaf:15px}
+ #atlasScene{grid-area:1/2}
+ #atlasPage{grid-area:1/1;padding:0 0 .15em}
+ #atlasPage:before{inset:-18vh -6vw -5vh -14vw;background:linear-gradient(90deg,#f9f5eae8 73%,#f9f5eabe 82%,#f9f5ea00 100%)}
+ #foldRegion{font-size:0;justify-content:center;width:30px}
+ #foldRegion .icon{font-size:16px}
+ #atlasExit{width:29px}
+ #atlasMast h1{font-size:18px}
+ #atlasFoot button{font-size:12px;min-height:33px}
+}
+#atlasScene.tiny #plateGround{top:0;left:3%;bottom:auto;right:auto}
+#handscroll[data-read=people] .freeNames{top:80%}
+#handscroll[data-read=people] #atlasScene.flat .freeNames{top:83%}
+#handscroll[data-read=people] #atlasScene.tiny .freeNames{top:86%;font-size:12px}
+#handscroll #atlasScene.tiny .fieldName em{margin-top:0}
+#handscroll #atlasScene.tiny .fieldName strong{font-size:16px}
+#atlasScene.tiny .freeNames span{padding-inline:.13em}
+#atlasScene.tiny #votive{top:81%;font-size:12px}
+#atlasScene.tiny .sailBand{width:76%}
+
+/* Two tabs with the original, inseparable words. */
+.slipTray .couple{white-space:nowrap;line-break:strict}
+.slipTray .couple:before,.slipTray .couple:after{flex:1 1 14%;width:auto;max-width:27%}
+#handscroll .atlasPull b{display:block}
+.stampCity .datePad{position:absolute;bottom:82%;font:700 clamp(12px,.38em,20px)/1.4 var(--sans);color:inherit;
+ padding:.1em .32em .18em;border-block:1px solid;letter-spacing:.06em;
+ background:#fff5d2cc;box-shadow:0 0 1.12em .1em #f7ecd2}
+#handscroll[data-read=people] .stampCity small{display:flex;align-items:center;gap:.23em}
+#handscroll[data-read=people] .stampCity .icon{font-size:.75em}
+#handscroll[data-read=people] .freeNames{gap:.12em .54em;align-items:center}
+#handscroll[data-read=people] .freeNames span{padding:0}
+.freeNames button{font:inherit;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+ line-height:1.4;min-height:32px;gap:.23em}
+.freeNames button+button{position:relative;padding-left:.5em}
+.freeNames button+button:before{content:'';position:absolute;left:0;top:21%;height:58%;border-left:1px solid #a97f51}
+.freeNames button b{color:#95301d}
+.freeNames .icon{font-size:.66em}
+.freeNames small{width:auto}
+.freeNames:after{display:block;content:"";width:100%;order:1}
+.freeNames small{order:2}
+#handscroll[data-read=people] .freeNames:before{inset:-74% -3%;background:radial-gradient(ellipse closest-side,#fff6e5eb 40%,#fff9ed00 100%)}
+#handscroll[data-read=people] .freeNames button:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.25em}
+#handscroll .stampCity:is(:hover,:focus-visible) small{text-decoration:underline;text-underline-offset:.25em}
+#handscroll[data-read=people] #atlasScene.tiny .freeNames{gap:.12em .26em}
+@media(max-width:920px) and (orientation:portrait),(max-width:649px) and (min-height:471px),(max-height:470px){
+ #handscroll[data-read=people] .freeNames button+button{padding-left:.46em}
+ .stampCity .datePad{font-size:11px;bottom:82%}
+}
+@media(max-height:490px),(max-width:344px){
+ #handscroll #atlasScene .freeNames .icon{display:none}
+}
+#atlasScene.tiny .datePad{font-size:10px;padding-block:0}
+#handscroll .stampCity small>.icon{flex:none}
+
+#handscroll #votive{cursor:ew-resize;touch-action:none}
+#votive.scrubbing .grainCraft{transition:none}
+#votive .sailBand i{position:absolute;top:8%;font:700 .84em/1.96 var(--song);color:#514627}
+#votive .sailBand .xWest{left:-3%}
+#votive .sailBand .xEast{right:-3%}
+#votive.westbound .xWest,#votive.eastbound .xEast{color:var(--verm);box-shadow:inset 0 -1.5px}
+#votive.scrubbing .stream{animation-duration:1.86s}
+
+/* After the survey. Keep both halves of Ma Yuan's reply under one name. */
+#paper .atlasVoices{margin:1.25em 0;border-block:1px solid #9b84475c}
+#paper .atlasVoices section{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.08em;padding-block:1em}
+#paper .atlasVoices section+section{border-top:1px solid #b09b663e}
+#paper .atlasVoices h3{font:900 1.07em/1.52 var(--song);letter-spacing:.15em;writing-mode:vertical-rl;
+  color:#943e1b;align-self:start;margin:.12em 0;padding-inline:.34em;border:1px solid #943e1b82;border-radius:2px}
+#paper .atlasVoices section+section h3{color:#095648;border-color:#09564877}
+#paper .atlasVoices dl,#paper .atlasVoices dd{margin:0}
+#paper .atlasVoices dt{font:900 1.19em/1.68 var(--song);letter-spacing:.028em;text-wrap:pretty;color:#173c35}
+#paper .atlasVoices dd{margin-top:.17em;line-height:1.79;color:#4e483b}
+#paper .atlasVoices dd+dt{margin-top:.82em}
+@media(max-width:539px){
+ #paper .atlasVoices section{gap:.68em}
+ #paper .atlasVoices dt{font-size:1.12em}
+}

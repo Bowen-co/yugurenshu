@@ -1,0 +1,33 @@
+/* A common print makes source disagreement visible. A pattern remains
+   recognisable without colour. The plate picker contains the original shapes. */
+#joinKey{position:absolute;z-index:4;display:flex;align-items:center;gap:.52em;min-height:34px;padding:3px 7px;white-space:nowrap;color:#274f4e;font:700 clamp(14px,1.13vw,21px)/1.4 var(--song);text-shadow:0 0 8px #fff9e5,0 0 4px var(--paper);background:radial-gradient(ellipse,#fbf5dedb 26%,#fbf6e590 64%,transparent)}
+#joinKey i{width:1.45em;height:.97em;display:block;border:1px solid #58706573;background:repeating-linear-gradient(-45deg,#b8cbc2 0 3px,#588780 3px 4px)}
+#joinKey small{font:500 .81em var(--sans);margin-left:.46em;border-bottom:1px solid #38675e7a}
+#joinKey.brief{font-size:13px;min-height:27px}
+#joinKey:is(.min,.brief) small,#joinKey.min i{display:none}
+#joinKey.min{font-size:12px;min-height:20px}
+#map:is([data-contact=near],[data-contact=same]) #polities,#map:is([data-contact=near],[data-contact=same]) #polities *{pointer-events:none}
+/* Preserve each name's ink throughout the hand-off, tint only readings. */
+#map:is([data-contact=near],[data-contact=edge],[data-contact=same]) :is(#names,#afterimage) .nation:not(.minor,.pale,.faint,.chosen,.hover,.indexed) strong{color:#fffae4;text-shadow:0 1px 2px #15393a,0 0 5px #102e2c,0 0 12px #183939,0 0 21px #152e2c63}
+#map:is([data-contact=near],[data-contact=edge],[data-contact=same]) :is(#names,#afterimage) .nation:is(.hover,.chosen,.indexed) strong{color:#993418;text-shadow:0 0 3px #ffedc8,0 0 6px #ffedc8,0 0 13px #ffe5b9}
+#map:is([data-contact=near],[data-contact=edge]) #jointPrint{isolation:isolate}
+#map:is([data-contact=near],[data-contact=edge]) #jointPrint>g{mix-blend-mode:plus-lighter}
+#map:is([data-contact=near],[data-contact=same]) #watershed .islet{pointer-events:visiblePainted;cursor:pointer}
+#desk.scrub #watershed *{pointer-events:none!important}
+#watershed .islet:hover{filter:saturate(1.45) brightness(1.08)}
+#paper .facsimiles{margin:1.1em 0 .6em}
+.specYears{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--hair);margin-bottom:12px}
+#paper .specYears button{padding:.48em 0;text-align:center;color:var(--teal);font:700 clamp(16px,2vw,22px) var(--song)}
+#paper .specYears button[aria-pressed=true]{color:var(--cinnabar);box-shadow:inset 0 -2px currentColor}
+.facsimiles figure{margin:0;text-align:center}
+.facsimiles svg{width:100%;display:block;max-height:clamp(246px,47vh,545px)}
+#paper .facsimiles figcaption{font:500 13px/1.6 var(--sans);color:#63563c;margin-top:.52em}
+.specType{font-family:var(--song);font-weight:700;fill:#fffce4;stroke:#1b342e;stroke-width:.07;paint-order:stroke fill}
+.specRecords button{display:grid;grid-template-columns:6em 1fr;row-gap:.32em;line-height:1.7;padding:.85em 0;border-top:1px solid var(--hair);width:100%;text-align:left;font-family:var(--song)}
+.specRecords small{grid-column:2;color:var(--teal);font:500 14px/1.5 var(--sans)}
+.specRecords b{color:var(--cinnabar)}
+.specSource{margin-bottom:1.2em}
+@media(max-width:479px),(max-width:559px) and (min-height:471px){.specRecords button{display:block}.specRecords :is(b,span,small){display:block}.specRecords small{margin-top:.46em}}
+
+#period.joint{color:#88532e}
+#paper .facsimiles svg{background:#b9d6cf}

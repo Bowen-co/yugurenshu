@@ -1,0 +1,35 @@
+/* Short readings belong to the labelled place. Actual sizes are measured
+   in the browser, including the selected Song font and spacing. */
+#map #glosses.sparse span{
+  --quiet-ink:#fff7dc;
+  color:var(--quiet-ink);
+  font-variant-east-asian:normal;
+}
+#map #glosses.sparse span:hover,
+#map #glosses.sparse span.present{--quiet-ink:#ffe198}
+#map #glosses.sparse span.quiet{visibility:hidden;pointer-events:none}
+#desk.scrub #map #glosses{visibility:hidden}
+#glosses .inset::before{
+ content:"";position:absolute;left:0;top:-.5px;width:var(--length);height:1px;
+ transform:var(--join);transform-origin:left center;
+ background:#ffedb5;box-shadow:0 0 2px #133c35;pointer-events:none;
+}
+/* A short landscape map needs breathing room around a pair of voices. */
+#map.lateJin.short #glosses.sparse .utterance b{font-size:13.5px;letter-spacing:.035em;line-height:1.4}
+#map.lateJin.short #glosses.sparse .utterance small{font-size:11.7px;letter-spacing:.045em;line-height:1.35}
+#map #glosses.sparse span.inset{--quiet-ink:#fff1bd}
+#map #glosses.sparse span.onPaper{
+ --quiet-ink:#123a37;
+ text-shadow:0 1px 1px #fff9de,1px 0 3px #fff8d9,-1px 0 3px #fff8d9,0 0 7px #ffefc6,0 0 6px #fff;
+}
+#map.lateJin #glosses.sparse .utterance.onPaper small{color:#723f18}
+#map #glosses.sparse span.onPaper:is(:hover,.present),
+#map.lateJin #glosses.sparse .utterance.onPaper:hover b{--quiet-ink:#8d351e;color:#8d351e}
+/* The plate and the names interpolate. A stationary word must not be
+   mistaken for a different name passing underneath it. */
+#names.settling + #glosses.sparse,
+#desk.scrub #map #glosses.sparse{visibility:hidden;opacity:0;transition:none}
+@media (prefers-reduced-motion:no-preference){
+ #glosses.sparse{transition:opacity .14s ease-out}
+ #map #glosses.sparse span:not(.inCity,.utterance){transition:color .11s ease-out}
+}

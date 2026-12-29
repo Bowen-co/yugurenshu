@@ -1,0 +1,544 @@
+
+/* 潮生. Let the breathing room of the parent map and the ink of its
+   scroll continue into the margin. A reading can own the margin, never the map. */
+#bookmarks.withTide{max-width:97vw}
+#bookmarks.withTide button{align-self:center;min-height:max(2.2em,40px);gap:.6em;padding:.24em .98em}
+#bookmarks.withTide button:first-child{color:#85351f}
+#bookmarks.withTide button .tideStamp{
+ display:inline-flex;justify-content:center;align-items:center;transform:rotate(-3deg);
+ color:#a54124;font:800 .84em/1.2 var(--song);border:1.4px solid currentColor;border-radius:2px;letter-spacing:.03em;
+ padding:.13em .21em .1em .24em;transition:color .22s,background .22s
+}
+#bookmarks.withTide.otherTide .tideStamp{font:600 .87em/1.16 var(--sans);border:none;transform:none;color:#8b5a2b;padding:0}
+#bookmarks.withTide button .tideInvite{letter-spacing:.045em}
+#bookmarks.withTide button:is(:hover,:focus-visible,.responding){color:#a12d17}
+#bookmarks.withTide:not(.otherTide) button:is(:hover,:focus-visible,.responding) .tideStamp{background:#ab4125;color:#fffae7;text-shadow:none}
+#names .borrowedSite i{border-style:dashed;border-width:1.5px;outline:dotted 1px #fff5c3;outline-offset:2.25px}
+:where(#desk:not(.scrub)) #names .nation.onWaves:not(.chosen){color:#fff1bc}
+:where(#desk:not(.scrub)) #names .station.onWaves:not(.chosen) i{box-shadow:0 0 0 1.5px #753920,0 0 0 3px #ffe59980,0 0 8px #4b1e10;background:#b43a1f}
+#note.tidal{justify-content:flex-start;--copy:clamp(16px,min(1.31vw,2.22vh),22px);--red:#943822;--black:#143b35;--copper:#79562f}
+#note.tidal #heading{margin-bottom:.48rem;min-height:36px}
+#note.tidal #why{font-size:.97em;align-items:center;min-width:0}
+#note.tidal #why>span+span{font:600 clamp(12px,1.04vw,18px)/1.5 var(--sans);letter-spacing:.035em}
+#note.tidal #why em{font:inherit;letter-spacing:inherit;color:inherit}
+#note.tidal #verso{padding-inline-end:.25em;margin-inline-end:-.25em;min-height:0;overscroll-behavior:contain;mask-image:none}
+:is(#note,#paper .tideLong) .estuary{font:520 var(--copy)/1.78 var(--song);letter-spacing:.018em;color:var(--black);padding:0 .36em 1.06em .08em;text-align:start}
+:is(#note,#paper .tideLong) .tideArt{margin:0 0 .75em;position:relative;aspect-ratio:3.3;width:100%;overflow:hidden;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent)}
+:is(#note,#paper .tideLong) .tideArt img{width:100%;height:100%;object-fit:cover}
+:is(#note,#paper .tideLong) .estuary h2{font:800 1.49em/1.43 var(--song);letter-spacing:.035em;margin:0 0 .48em;color:var(--black);text-wrap:pretty}
+:is(#note,#paper .tideLong) .estuary p{font:inherit;color:inherit;margin:.32em 0 .86em;letter-spacing:.015em}
+:is(#note,#paper .tideLong) .estuary p.tideLead{font-weight:580;text-align:justify}
+:is(#note,#paper .tideLong) .estuary h4{font:750 1.05em/1.6 var(--song);color:#863820;margin:1em 0 .27em;letter-spacing:.055em}
+:is(#note,#paper .tideLong) .tideMotif{display:block;font:620 1em/1.48 var(--song);letter-spacing:.08em;color:var(--copper);margin:0 0 .4em}
+:is(#note,#paper .tideLong) .waveLines{margin:.85em 0 1.25em;background:linear-gradient(90deg,transparent,#e4c48214,transparent)}
+:is(#note,#paper .tideLong) .waveLines .tideHint{color:var(--red);font:620 .82em/1.5 var(--sans);letter-spacing:.084em;display:flex;gap:.45em;align-items:center;margin:.52em 0 .6em}
+:is(#note,#paper .tideLong) .waveLines button{position:relative;display:flex;width:100%;justify-content:space-between;align-items:center;gap:.3em;text-align:left;padding:.57em .04em .52em .35em;min-height:46px;border-top:1px solid #95663748;color:#18483e;transition:color .2s,background-color .22s}
+:is(#note,#paper .tideLong) .waveLines button:last-child{border-bottom:1px solid #95663748}
+:is(#note,#paper .tideLong) .waveLines button>span{display:grid;gap:.24em;justify-items:start}
+:is(#note,#paper .tideLong) .waveLines button strong{font:760 1.08em/1.42 var(--song);letter-spacing:.057em}
+:is(#note,#paper .tideLong) .waveLines button>span span{color:#5e624c;font:500 .825em/1.48 var(--sans);letter-spacing:.037em}
+:is(#note,#paper .tideLong) .waveLines time{display:inline-flex;justify-content:flex-end;align-items:center;gap:.3em;white-space:nowrap;flex:none;font:600 .88em/1.45 var(--song);color:#995328}
+:is(#note,#paper .tideLong) .waveLines svg,:is(#note,#paper .tideLong) .tideText svg,#note .fromTide svg,#paper .fromTide svg{width:1.12em;height:1.12em;flex:none}
+:is(#note,#paper .tideLong) .waveLines button:is(:hover,:focus-visible),:is(#note,#paper .tideLong) .tideText:is(:hover,:focus-visible),.fromTide:is(:hover,:focus-visible){color:#a0391c;background-color:#e6b46025}
+:is(#note,#paper .tideLong) .tidePiece .tideText{display:flex;align-items:center;gap:.7em;justify-content:space-between;width:100%;text-align:left;padding:.36em .5em .4em .68em;min-height:41px;border-left:2px solid #9c7842;background-color:#9474330e;transition:background-color .18s,color .2s;font:620 1.045em/1.59 var(--song);color:#394831}
+:is(#note,#paper .tideLong) .tidePiece .tideText svg{color:#91612c;font-size:.86em}
+:is(#note,#paper .tideLong) .tidePiece p{margin:.48em 0 0;text-align:justify}
+:is(#note,#paper .tideLong) .estuary .tideBoundary{font:510 .833em/1.73 var(--sans);color:#695536;padding-top:.5em;letter-spacing:.02em;margin:.96em 0 1.22em}
+#note .fromTide,#paper .fromTide{width:100%;display:flex;align-items:baseline;gap:.7em;position:relative;min-height:2.88em;justify-content:flex-start;text-align:left;font:660 .97em/1.56 var(--song);color:#1d584e;border-top:1px solid #997b473d;padding:.63em .12em;transition:background-color .2s}
+#paper .fromTide{font-size:clamp(16px,1.26vw,19px)}
+#note .fromTide time,#paper .fromTide time{font:580 .91em/1.52 var(--song);color:#935029;letter-spacing:.01em;white-space:nowrap;flex:none;min-width:3.56em}
+#note .fromTide svg,#paper .fromTide svg{margin-inline-start:auto;align-self:center;font-size:.91em}
+#note.tidal #sourceTurn{padding-top:clamp(3px,.7vh,12px);margin-top:.3em;justify-content:space-between}
+#note.tidal #sourceTurn button{font-weight:620;letter-spacing:.068em}
+#note.tidal #sourceTurn .source{color:#92341e}
+#note.tidal #sourceTurn .tideBack{color:#22534c}
+#paper .tideCitation{margin:1.35em 0;padding-top:.08em;border-top:1px solid #96764b45}
+#paper .tideCitation h4{margin:.74em 0 .46em;color:#335345;letter-spacing:.05em}
+#paper .tideCitation h4 span{color:#944121;font:680 .78em/1.5 var(--song);margin-right:.62em;border:1px solid #b06340;padding:.12em .28em;border-radius:2.5px}
+#paper .tideCitation p.tideActual{font:570 1.14em/1.98 var(--song);letter-spacing:.056em;color:#142f2e;margin:.61em 0}
+#paper .tideCitation small{display:block;font:500 .8em/1.65 var(--sans);color:#73502e;overflow-wrap:anywhere}
+#paper .tideCitation .rawLines{margin:.4em 0 0;color:#645937;font:500 .816em/1.68 var(--sans);border:none}
+#paper .tideCitation .rawLines summary{min-height:36px;padding:.38em 0;font-weight:560;color:#305544}
+#paper .rawLines div{display:grid;grid-template-columns:3.1em 1fr;gap:.36em}
+#paper .rawLines code{color:#403e2b;white-space:pre-wrap;overflow-wrap:anywhere;font:550 1.18em/1.76 var(--song)}
+#paper .rawLines .digest{font-size:.95em;overflow-wrap:anywhere}
+#paper .tideEpoch{padding:.48em 0 1em;border-bottom:1px solid #87623353}
+#paper .tideEpoch ul{list-style:none;padding:0}
+#paper .tideEpoch li{display:grid;grid-template-columns:4.1em 1fr;align-items:baseline;column-gap:.68em}
+#paper .tideEpoch li span{grid-column:2;font:500 .8em/1.56 var(--sans);color:#715a3d;overflow-wrap:anywhere}
+#paper .tideEpoch time{color:#93401d;font-weight:600}
+#paper .tideMatches{margin:1em 0}
+@media(max-width:1030px){
+ :is(#note,#paper .tideLong) .estuary h2{font-size:1.36em}
+ :is(#note,#paper .tideLong) .waveLines button strong{font-size:1.035em}
+ :is(#note,#paper .tideLong) .waveLines button{padding-left:.06em}
+}
+@media(max-width:479px),(max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){
+ #note.tidal #heading{margin:0}
+ #note.tidal #sourceTurn{padding:0;margin:0}
+ #note.tidal #sourceTurn button{min-height:36px}
+ #note.tidal .estuary{padding:.5em .14em .88em}
+ #note.tidal #verso{margin-right:0;padding-right:0}
+ :is(#note,#paper .tideLong) .tideArt{aspect-ratio:4.04;margin:0 0 .29em}
+ :is(#note,#paper .tideLong) .estuary h2{font-size:1.34em;margin-bottom:.28em}
+ #note.tidal #why{font-size:.92em}
+ #note.tidal #why>span+span{letter-spacing:0}
+ :is(#note,#paper .tideLong) .waveLines .tideHint{margin-bottom:.39em}
+ :is(#note,#paper .tideLong) .waveLines button{padding:.48em .16em}
+}
+@media(max-width:560px){
+ #bookmarks.withTide{font-size:clamp(13px,3.9vw,18px)}
+ #bookmarks.withTide button{padding:.28em .54em;gap:.34em}
+ #bookmarks.withTide button .tideInvite{letter-spacing:.012em}
+ #bookmarks.withTide.otherTide{font-size:clamp(12px,3.55vw,18px)}
+}
+@media(max-width:359px),(max-height:465px){
+ #note.tidal #why em{display:none}
+ #note .tideArt:not(.weather){display:none}
+ :is(#note,#paper .tideLong) .estuary h2{font-size:1.24em}
+}
+#note.tidal #sourceTurn button.source{background:#225047;color:#fffbeb}
+#note.tidal #sourceTurn button.source:is(:hover,:focus-visible){background:#93321b}
+#note.tidal #sourceTurn button.tideBack:is(:hover,:focus-visible){color:#9c321b}
+/* The fourth digit must never change the width of the rail in the
+   middle of a gesture. Retain the original gaps on short dates. */
+#date b:not(.thousand){width:1.62em;margin-inline-end:0}
+#date b.thousand{width:2.14em;letter-spacing:-.014em}
+@media(min-width:560px),(min-width:480px) and (max-height:470px){
+ #date b:not(.thousand){width:2.14em}
+}
+@media (max-width:559px) and (min-height:471px),(max-width:479px){
+ #counter #period.tideScale{min-width:0;gap:.19em}
+ #date b.thousand{width:2.18em}
+}
+@media (max-width:421px) and (min-height:471px),(max-width:380px){
+ #counter #period.tideScale{font-size:clamp(10px,2.76vw,11.5px)}
+ #counter #unfold svg{display:none}
+}
+@media(max-width:365px){
+ #counter #period.tideScale i,#counter #period.tideScale #rangeMode{display:none}
+}
+
+/* A single exchange under the map. Printed years stay over their true ticks. */
+#tideFloat{
+ display:flex;align-items:center;justify-content:center;gap:0;position:absolute;z-index:6;
+ transform:translate(-50%,-100%);isolation:isolate;font:680 clamp(15px,1.28vw,22px)/1.4 var(--song);
+ letter-spacing:.04em;white-space:nowrap;filter:drop-shadow(0 1px 8px #684c2526)
+}
+#tideFloat:before{
+ content:'';position:absolute;inset:-.28em -2em;z-index:-1;
+ background:linear-gradient(to right,transparent,#fcf9ebee 16% 83%,transparent);
+ mask-image:linear-gradient(to bottom,transparent,#000 14% 89%,transparent);pointer-events:none
+}
+#tideFloat button{display:flex;align-items:center;justify-content:center;gap:.43em;padding:.2em 1.06em;min-height:2.65em;position:relative;font:inherit;letter-spacing:inherit;color:#173e39;text-shadow:0 0 4px #fffeef,0 0 8px #fffae7;transition:color .2s}
+#tideFloat button+button:before{content:'';position:absolute;width:1px;height:1.12em;left:0;background:#9f804f}
+#tideFloat button:is(:hover,:focus-visible),#tideFloat button[aria-pressed=true]{color:#9f361c}
+#tideFloat button span{position:relative}
+#tideFloat button span:after{content:'';position:absolute;left:1px;bottom:-.19em;width:100%;height:1.7px;transform:scaleX(0);background:currentColor;transition:transform .28s var(--ease)}
+#tideFloat button[aria-pressed=true] span:after{transform:scaleX(1)}
+#tideFloat time{font:500 1.08em/1.2 var(--fig);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+#tideFloat small{font:600 .68em/1 var(--song);margin-left:.13em}
+#tideFloat.compact{font-size:14px}
+#tideFloat.compact button{min-height:39px;gap:.29em;padding-inline:.57em}
+#tideFloat.shortest button{flex-direction:column;gap:0;padding:.14em .84em .31em;line-height:1.28}
+#tideFloat.shortest button span:after{bottom:-.08em}
+#tideFloat.shortest button+button:before{height:1.7em}
+@media(max-width:345px){#tideFloat.shortest{font-size:13px}#tideFloat.shortest button{padding-inline:.65em}}
+#tideFloat.shortest small{display:none}
+#tideFloat.shortest time{font-size:.98em}
+#tideFloat.shortest:before{inset:-.2em -1em}
+#desk.scrub #tideFloat{visibility:hidden}
+#map #glosses .tideCaption{
+ color:#fff2ce;background:linear-gradient(104deg,#843d26ee,#6e311bea);
+ border:1px solid #fff1c4c9;border-radius:2px;font-size:clamp(13px,1.1vw,19px);line-height:1.46;
+ letter-spacing:.065em;font-weight:710;padding:.04em .31em .08em .36em;
+ text-shadow:0 1px 3px #6e311b;box-shadow:0 2px 5px #3b24162e
+}
+#map #glosses .tideCaption.tideActive{background:linear-gradient(98deg,#fdf7e6f2,#fcf4ddf0);color:#75291a;border:1px solid #b47244a0;text-shadow:none}
+#map #glosses .tideCaption.tideActive.onPaper{background:#fff8e3eb}
+#map #glosses .tideCaption.tideActive:not(.onPaper){box-shadow:0 2px 6px #2633274d}
+#map #glosses .tideCaption[data-area="扬州"]{border-color:#ba5e36}
+#map #names button.borrowedSite i{outline:1.6px dashed #ffe1a8;outline-offset:4px}
+
+@media(max-width:600px){
+ #map #glosses .tideCaption{font-size:12px;padding-inline:.26em}
+}
+
+/* A short inline annotation connects a dated argument with the atlas. */
+:is(#note.tidal,#paper .tideLong) .tideSight{width:100%;margin:.23em 0 1.05em;padding:.46em .07em .5em;min-height:39px;
+ display:flex;justify-content:flex-start;align-items:center;gap:.47em;
+ border-top:1px solid #9e713b55;border-bottom:1px solid #9e713b55;color:#835327;
+ text-align:left;font:660 .9em/1.52 var(--song);letter-spacing:.04em}
+:is(#note.tidal,#paper .tideLong) .tideSight:hover,:is(#note.tidal,#paper .tideLong) .tideSight:focus-visible{color:#933219;background:#cb9c4a16}
+:is(#note.tidal,#paper .tideLong) .tideSight svg{flex:none;font-size:1.1em}
+:is(#note.tidal,#paper .tideLong) .tideSight svg:last-child{margin-inline-start:auto;font-size:.92em}
+:is(#note,#paper .tideLong) .tideSwitch,#paper .tideSwitch{display:flex;position:relative}
+:is(#note,#paper .tideLong) .tideSwitch button,#paper .tideSwitch button{flex:1;display:flex;align-items:center;justify-content:center;gap:.55em;
+ position:relative;color:#5d6043;min-height:43px;padding:.47em 0;letter-spacing:.072em;font:650 1em/1.31 var(--song);
+ border-bottom:1px solid #b59461;transition:color .2s,background-color .2s}
+:is(#note,#paper .tideLong) .tideSwitch button b,#paper .tideSwitch button b{font:inherit;font-size:.9em;line-height:1.34;
+ border:1px solid currentColor;padding:.06em .19em;border-radius:2px;transform:rotate(-3deg);margin-bottom:1px}
+:is(#note,#paper .tideLong) .tideSwitch button:is([aria-pressed=true],:hover,:focus-visible),#paper .tideSwitch button:is([aria-pressed=true],:hover,:focus-visible){color:#9b371e;background:linear-gradient(#f7edd600,#deb36e23)}
+:is(#note,#paper .tideLong) .tideSwitch button[aria-pressed=true]:after,#paper .tideSwitch button[aria-pressed=true]:after{content:'';height:2px;background:currentColor;position:absolute;bottom:-1px;left:0;right:0}
+:is(#note,#paper .tideLong) .twinRulings{margin:.5em 0 1.35em}
+:is(#note,#paper .tideLong) .twinRulings h4{color:#173d39;margin:.95em 0 .42em}
+#paper .tideCheck{margin:.88em 0 1.14em;padding-inline-start:1em;border-left:2px solid #92653b88}
+#paper .tideCheck h4{font:720 1.14em/1.5 var(--song);color:#8d371d;margin:0}
+#paper .tideCheck h5{color:#75522e;font:620 .84em/1.65 var(--sans);letter-spacing:.03em;margin:1.3em 0 .36em}
+#paper .tideCheck div{margin:.25em 0 .66em;color:#254a3f;font:610 1em/1.53 var(--song)}
+#paper .tideCheck small{display:block;color:#675532;font:500 .8em/1.67 var(--sans)}
+#paper .tideCheck button{display:flex;width:100%;align-items:center;gap:.6em;text-align:left;padding:.4em .28em;
+ border-bottom:1px solid #aa854947;min-height:41px;color:#1f5147;font:640 1.03em/1.68 var(--song)}
+#paper .tideCheck button svg{margin-inline-start:auto;flex:none;color:#805323}
+#paper .tideCheck button:is(:hover,:focus-visible){color:#933219;background:#dab67126}
+#paper .tideCheck p{margin:.84em 0 .66em}
+
+@media(min-width:979px) and (min-height:714px){
+ #note.tidal{top:calc(var(--top) + min(2.48vh,32px));bottom:2%}
+}
+#note.tidal #verso{overflow-anchor:none;scroll-padding-block:7px 14px}
+#note.tidal.moreText #verso{mask-image:linear-gradient(180deg,transparent,#000 var(--begin),#000 calc(100% - var(--end)),transparent)}
+#note.tidal:not(.atEnd) #verso{--end:13px}
+@media(min-width:921px),(min-width:560px) and (orientation:landscape){
+ #note.tidal:after{content:'';pointer-events:none;position:absolute;z-index:-1;inset:-2% -14% -3% -19%;
+ background:linear-gradient(180deg,transparent 20%,#faf4e424 55%,#faf4e491 93%,#faf4e455);
+ mask-image:linear-gradient(to right,transparent 1%,#000 16% 87%,transparent)}
+}
+@media(max-width:350px),(max-height:429px){
+ #note .tideShips .seaKey{font-size:.74em;letter-spacing:0}
+ #note .tideShips strong{font-size:.82em}
+}
+#note #heading .tideLarge{margin-inline-start:auto;flex:none;width:2.27em;height:2.22em;min-width:32px;color:#5d654e;display:grid;place-items:center}
+#note #heading .tideLarge .icon{width:1.26em;height:1.26em}
+#note #heading .tideLarge:hover,#note #heading .tideLarge:focus-visible{color:#a53a1e}
+#note.tidal #release{flex:none}
+#paper .tideLong{--copy:clamp(17px,1.54vw,24px);--red:#943822;--black:#143b35;--copper:#79562f;max-width:36em;margin-inline:auto}
+#paper .tideLong .tideArt{aspect-ratio:944/296;margin:0 0 1.05em}
+#paper .tideLong .estuary{font-size:var(--copy);line-height:1.86;padding:0 .1em 1.06em}
+#paper .tideLong .estuary h2{font-size:1.52em;letter-spacing:.06em;line-height:1.53;margin-top:.11em}
+#paper .tideLong .estuary h4{margin-top:1.35em}
+:is(#note,#paper .tideLong) .tideHand{margin:.68em 0 1.27em}
+:is(#note,#paper .tideLong) .tideHand .tideChange{margin-top:.85em}
+:is(#note,#paper .tideLong) .tideHand .tidePiece p{font-size:.985em;margin-top:.5em}
+:is(#note,#paper .tideLong) .hand-tower{margin-top:.37em}
+:is(#note,#paper .tideLong) .tideArt.weather{position:relative;aspect-ratio:944/296;margin:0}
+:is(#note,#paper .tideLong) .weather img{position:absolute;inset:0;opacity:0;transition:opacity .66s ease}
+:is(#note,#paper .tideLong) .weather img.sunlit{opacity:1}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch{gap:1px}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch button{font-size:1em;gap:.22em;line-height:1.4;color:#2c5144;letter-spacing:.07em;min-height:43px}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch button:is(:hover,:focus-visible,[aria-pressed=true]){color:#95391e}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch button:not([aria-pressed=true]):hover{background:#dec49140}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch button+button:before{content:'';background-color:#98612c72;height:1em;width:1px;left:-1px;top:50%;transform:translateY(-50%);position:absolute}
+:is(#note,#paper .tideLong) .tideHand .tideSwitch small{display:block;font:500 .83em/1.5 var(--sans);letter-spacing:.035em;margin-top:.21em;color:#6e5936}
+#note .tideHand .tideSwitch button:focus-visible{outline-offset:-2px}
+:is(#note,#paper .tideLong) .tideHand :is(svg,p){margin:0}
+:is(#note,#paper .tideLong) .tideHand .tidePiece .tideText{letter-spacing:.028em}
+:is(#note,#paper .tideLong) .tideHand .tidePiece .tideText:focus-visible{outline-offset:-1px}
+.tideChange :is(.liCart,.seatsLiteral,.loanStrip,.tideShips){width:100%;margin:.21em auto .89em;color:#274d42}
+.liCart .threeGoods{display:grid;grid-template-columns:repeat(3,1fr);gap:.29em;align-items:start;text-align:center}
+.threeGoods>span{display:flex;flex-direction:column;align-items:center}
+.threeGoods>span svg{width:3.7em;height:2.72em}
+.threeGoods b{font-weight:750;line-height:1.76;color:#804525}
+.threeGoods em{font:510 .84em/1.53 var(--sans);color:#3e523f;letter-spacing:.035em}
+.liCart .manyCarts{display:flex;gap:1.85em;justify-content:center;align-items:center;height:5.83em}
+.liCart .manyCarts span{display:grid;width:11.74em;grid-template-columns:repeat(5,1fr);gap:.13em .28em}
+.manyCarts span svg{width:100%;display:block}
+.manyCarts strong{font:740 1.12em/1.61 var(--song);color:#943b1c;text-align:center;white-space:nowrap}
+.tideChange .loanStrip{font-variant-numeric:tabular-nums}
+.loanStrip .loanRow,.loanStrip .loanSum{position:relative;display:grid;grid-template-columns:1.6em 1fr 1fr;align-items:baseline;text-align:right;font:610 .88em/1.68 var(--sans);padding:.33em .28em .18em;letter-spacing:0}
+.loanRow strong{font:800 1.17em var(--song);text-align:left;color:#6f522a}
+.loanRow span{white-space:nowrap}
+.loanRow span b,.loanSum span b{font:630 1.31em/1.12 var(--fig);font-variant-numeric:tabular-nums}
+.loanRow span+span,.loanSum span+span{color:#923a25}
+.loanRow .billRule{display:grid;gap:.25em;grid-template-columns:repeat(6,1fr);grid-column:2/4;margin-left:.7em;margin-top:.16em}
+.loanRow .billRule i{height:.33em;background:#317167}
+.loanRow .billRule i:last-child{background:#ac4726}
+.loanRow.toCome{visibility:hidden}
+.loanRow.toCome .billRule{visibility:visible}
+.loanRow.toCome .billRule i{background:#bbab83;opacity:.5}
+.loanStrip .loanSum{grid-template-columns:auto 1fr;margin-top:.63em;border-top:1px solid #91672a78;padding-top:.58em}
+.loanStrip .loanSum span b{font-size:1.55em}
+.tideChange .seatsLiteral{text-align:center}
+.seatsLiteral>div{display:flex;gap:clamp(.35em,1vw,.86em);justify-content:center}
+.seatsLiteral b{writing-mode:vertical-rl;font:740 1.02em/1.28 var(--song);height:4.8em;border-radius:.25em .25em .08em .08em;text-align:center;letter-spacing:.09em;padding:.12em .24em .05em;border:1px solid #1e5a50be;color:#235146;background:#53987c10;transition:all .3s}
+.seatsLiteral b.unlisted{border-style:dashed;background:transparent;border-color:#7e6e50;color:#7d6644}
+:is(#note,#paper .tideLong) .seatsLiteral>p{font:570 .86em/1.6 var(--sans);margin:.69em 0 .23em;text-align:center}
+.seatsLiteral>aside{display:inline-block;color:#92361d;font:690 .94em/1.5 var(--song);letter-spacing:.07em;margin:.27em auto 0}
+.tideChange .tideShips{position:relative;width:100%;max-width:25em;margin:0 auto;line-height:1.42}
+.tideShips svg{display:block;width:100%}
+.tideShips :is(strong,span){position:absolute;font:700 .94em/1.25 var(--song);left:6%;text-align:center}
+.tideShips .seaN{top:3%}
+.tideShips .seaS{bottom:5%}
+.tideShips strong,.tideShips .seaKey{left:71%;right:0;color:#8c2e11;top:32%;white-space:nowrap}
+.tideShips .seaKey{font:550 .82em/1.32 var(--sans);top:54%;color:#5a4b32}
+.tideChange small.tideSchema{display:block;font:520 .8em/1.5 var(--sans);color:#6c5836;margin:.15em 0 1.15em;letter-spacing:.018em}
+@media(max-width:600px){
+ #paper .tideLong .estuary h2{font-size:1.33em}
+ #note #heading .tideLarge{height:35px}
+ #note .hand-tower .tideChange{margin-top:.4em}
+ #note .hand-tower .tideSwitch button{min-height:39px}
+ #note .tideHand .tidePiece .tideText{font-size:1em}
+}
+@media(max-width:350px),(max-height:429px){
+ #note #heading .tideLarge{height:31px;width:30px}
+ #note .seatsLiteral>div{gap:.28em}
+ #note .seatsLiteral b{font-size:.91em}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#note,#paper .tideLong) :is(.weather img,.seatsLiteral b,.tideText,.tideSwitch button){transition:none}
+}
+
+/* Poetry is continuous when the notes are folded. The whole verse survives
+   a glance into another century through the same reader stack. */
+#paper article.tidalVerse{--cinnabar:#9e3820;--green:#1b4a43;--edge:#8d714952;max-width:33.5em;margin:0 auto;
+ font-size:clamp(17px,1.45vw,23px);color:var(--green);text-align:start}
+#paper .tidalVerse .seaTitle .by{margin:0 0 .56em;font:550 .77em/1.55 var(--sans);letter-spacing:.06em;color:#735126}
+#paper .tidalVerse .seaTitle h3{font:770 1.53em/1.53 var(--song);color:#153b35;letter-spacing:.108em;margin:0 0 .5em;text-wrap:balance}
+#paper .tideVerseTools{position:relative;display:flex;gap:.38em 1.2em;align-items:center;flex-wrap:wrap;
+ padding:.06em 0 .08em;border-block:1px solid var(--edge);font:570 .805em/1.58 var(--sans);letter-spacing:.06em}
+#paper .tideVerseTools>span{color:#805124;margin-right:auto}
+#paper .tideVerseTools button,#paper .tidalVerse .phraseRef{font:inherit;display:flex;align-items:center;gap:.39em;min-height:max(2.62em,40px);position:relative;color:#255951;letter-spacing:inherit}
+#paper .tideVerseTools button+button:before{position:absolute;left:-.66em;width:1px;height:1.02em;background:var(--edge);content:''}
+#paper .tideVerseTools button svg,#paper .tidalVerse .phraseRef svg{width:1.15em;height:1.15em}
+#paper .tideVerseTools button:is(:hover,[aria-pressed=true],:focus-visible),#paper .tidalVerse .phraseRef:is(:hover,:focus-visible){color:var(--cinnabar)}
+#paper .tidalVerse .seaLyrics{margin:1em 0}
+#paper .songPhrase.lastStanza{margin-top:1.12em}
+#paper .songPhrase{margin:.06em 0;position:relative;display:block}
+#paper .songPhrase>[data-song-phrase]{width:100%;position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:.45em;
+ padding:.24em .28em .28em .09em;text-align:left;line-height:1.7;letter-spacing:.075em;
+ font:640 1.115em/1.68 var(--song);color:#123e39;min-height:43px;transition:color .2s,background-color .2s}
+#paper .songPhrase>[data-song-phrase] span{text-wrap:pretty;line-break:strict}
+#paper .songPhrase>[data-song-phrase] svg{align-self:center;flex:none;width:.88em;height:.88em;color:#7f5b35;opacity:.69}
+#paper .songPhrase>[data-song-phrase][aria-expanded=true] svg{opacity:1;color:var(--cinnabar)}
+#paper .songPhrase:not(:has(.fromTide))>[data-song-phrase][aria-expanded=true] svg{transform:rotate(.5turn)}
+#paper .songPhrase:has(.fromTide)>[data-song-phrase] svg{color:#854221;width:.96em;height:.96em;opacity:.92}
+#paper .songPhrase>[data-song-phrase]:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--cinnabar);background-color:#dbaf5512}
+#paper .songPhrase .wordAside{background:linear-gradient(101deg,#ae89330e 0%,transparent 94%);padding:.52em .28em 0 1.02em;margin:.1em 0 .9em .24em;border-left:1.6px solid #926f3f99}
+#paper .songPhrase .wordAside p{font:520 .94em/1.89 var(--song);margin:0 0 .22em;color:#243e34;letter-spacing:.033em;text-align:justify}
+#paper .songPhrase .wordAside .phraseRef{font:540 .8em/1.65 var(--sans);color:#825229;letter-spacing:.05em}
+#paper .songPhrase .wordAside .fromTide{font-size:.94em;margin:.22em 0 0}
+#paper .songPhrase .wordAside .fromTide+.fromTide{margin-top:0}
+#paper .lyricNotes{border-top:1px solid var(--edge);margin:1.36em 0 .86em;padding:.7em 0 0;color:#6b5332}
+#paper .lyricNotes p{font:500 .8em/1.79 var(--sans);color:inherit;letter-spacing:.018em;margin:.25em 0 .33em}
+#paper .lyricNotes svg{width:1.12em;height:1.1em;vertical-align:-.16em}
+#paper .lyricNotes small{display:block;font:520 .73em/1.65 var(--sans);overflow-wrap:anywhere;margin-top:.99em}
+@media(max-width:610px){
+ #paper .tidalVerse .seaTitle h3{font-size:1.28em;letter-spacing:.052em}
+ #paper .tideVerseTools{font-size:.78em;gap:.3em 1.23em}
+ #paper .songPhrase>[data-song-phrase]{font-size:1.04em;letter-spacing:.02em;line-height:1.69}
+ #paper .songPhrase .wordAside{padding-left:.71em;margin-left:.12em}
+ #paper .songPhrase .wordAside p{font-size:.97em}
+}
+@media(max-width:374px){
+ #paper .tidalVerse .seaTitle h3{font-size:1.23em;letter-spacing:.046em}
+ #paper .tideVerseTools{font-size:.76em;letter-spacing:0}
+ #paper .songPhrase>[data-song-phrase]{font-size:1em}
+}
+
+/* The length of a name should not quietly give a one-character state
+   three times the type size of the larger state across the river. */
+#map :is(#names,#afterimage) .nation[data-n][data-tide-type]:not(.station){
+ height:1.48em;width:auto;min-width:1.32em;letter-spacing:.058em;padding-inline:.14em;
+ --big:clamp(25px,min(2.7vw,4.2vh),50px);--medium:clamp(19px,min(2vw,3.1vh),34px);--little:clamp(16px,min(1.49vw,2.34vh),26px);
+ font-size:var(--little)
+}
+#map :is(#names,#afterimage) .nation[data-n][data-tide-type="large"]:not(.station){font-size:var(--big);letter-spacing:.1em}
+#map :is(#names,#afterimage) .nation[data-n][data-tide-type="large"][data-width="4"]:not(.station){font-size:calc(var(--big)*.78);letter-spacing:.075em}
+#map :is(#names,#afterimage) .nation[data-n][data-tide-type="front"]:not(.station){font-size:var(--medium)}
+#map :is(#names,#afterimage) .nation[data-n][data-tide-type="wide"]:not(.station){font-size:calc(var(--little)*1.045)}
+#map.small :is(#names,#afterimage) .nation[data-n][data-tide-type]:not(.station){
+ --big:clamp(19.5px,min(5.47vw,5.95vh),28px);
+ --medium:clamp(15px,min(4.08vw,4.42vh),21px);
+ --little:clamp(12px,min(3.35vw,3.89vh),18px)
+}
+#map.short :is(#names,#afterimage) .nation[data-n][data-tide-type]:not(.station){--big:clamp(17.25px,5.35vw,21.6px);--little:clamp(12px,3.52vw,14px);--medium:clamp(13px,3.8vw,17px)}
+#map.tiny :is(#names,#afterimage) .nation[data-n][data-tide-type]:not(.station){--big:17px;--little:12px;--medium:13px}
+
+:is(#note,#paper) .estuary .paleBook{display:flex;gap:.52em;align-items:center;font:590 .86em/1.68 var(--sans);letter-spacing:.023em;color:#20564d;min-height:42px;text-align:left;margin-top:.23em}
+:is(#note,#paper) .estuary .paleBook+.paleBook{margin-top:0}
+:is(#note,#paper) .estuary .tideAside{margin:1em 0 1.31em}
+:is(#note,#paper) .estuary .tideAside p{font-size:.98em;margin:.76em 0}
+:is(#note,#paper) .estuary .echoPair{display:flex;align-items:center;justify-content:start;gap:.67em;width:100%;padding:.61em .09em;flex-wrap:nowrap;
+ font:640 1.015em/1.73 var(--song);color:#214941;letter-spacing:.046em;text-align:start;border-block-start:1px solid #97663457}
+:is(#note,#paper) .estuary .echoPair+.echoPair{border-block-end:1px solid #97663457}
+:is(#note,#paper) .estuary .echoPair small{font:640 .81em/1.6 var(--sans);color:#844122;flex-basis:4.67em;flex-shrink:0}
+:is(#note,#paper) .estuary .echoPair svg{margin-inline-start:auto;flex:none;width:1em;height:1em;color:#6e4d25}
+:is(#note,#paper) .echoPair span mark{color:#992c15;background:linear-gradient(transparent 72%,#bf8c394a 72%);font-weight:800}
+:is(#note,#paper) .estuary .tideBridge{position:relative;display:flex;align-items:center;justify-content:start;gap:.57em;width:100%;margin:1.25em 0 .62em;
+ text-align:start;min-height:43px;font:660 .945em/1.5 var(--song);color:#184940;padding:.63em .21em;border-block:1px solid #89632b59;letter-spacing:.03em}
+:is(#note,#paper) .tideBridge b{flex:none;font:680 .845em/1.46 var(--song);letter-spacing:.018em;color:#96351e;padding:.12em .2em;border:1px solid #a538208f;border-radius:2px}
+:is(#note,#paper) .tideBridge svg{flex:none;width:1em;height:1em;margin-left:auto}
+:is(#note,#paper) .estuary :is(.paleBook,.tideBridge,.echoPair):is(:hover,:focus-visible),#paper .tideBarn button:is(:hover,:focus-visible){color:#9d351c;background-color:#b18d3717}
+#paper .tideBarn{--red:#9b321c;--line:1px solid #9e794345;max-width:43em;margin-inline:auto}
+#paper .tideBarn .by{margin-top:.05em}
+#paper .tideBarn h3{margin:.34em 0;font:780 1.63em/1.5 var(--song);color:#173f3a;letter-spacing:.055em}
+#paper .tideBarn .sense{font:540 1.13em/1.82 var(--song);letter-spacing:.034em;color:#1d403b;margin:.36em 0 .89em}
+#paper .tideBarn .tideSwitch button{font-size:1.11em}
+#paper .barnTwins{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));padding:1.37em 0;border-bottom:var(--line);margin-bottom:1em}
+#paper .barnTwins>section{padding:0 1.5em 0 .16em;display:flex;flex-direction:column}
+#paper .barnTwins>section+section{padding:0 .16em 0 1.5em;border-left:var(--line)}
+#paper .barnDate{font:630 1.06em/1.52 var(--song);display:flex;gap:.65em;align-items:center;color:#805332;letter-spacing:.06em}
+#paper .barnDate em{font-style:normal;font-weight:750;color:#93341d;border:1px solid currentColor;border-radius:2px;transform:rotate(-3deg);padding:0 .18em;line-height:1.35}
+#paper .barnTwins h4{font:760 1.26em/1.5 var(--song);margin:.81em 0 .47em;letter-spacing:.05em;color:#143f36}
+#paper .barnTwins .barnSource{width:100%;font:620 1.1em/1.6 var(--song);letter-spacing:.036em;color:#60451c;border-left:1.6px solid #a48247;background:#a67c2e0f;
+ padding:.46em .65em .51em;display:flex;gap:.55em;align-items:center;justify-content:space-between;text-align:start}
+#paper .barnTwins .barnSource svg{width:1.04em;height:1.04em;flex:none}
+#paper .barnTwins p{font:530 1.08em/1.86 var(--song);margin:.7em 0 .72em;text-align:justify;color:#163d37;letter-spacing:.038em}
+#paper .barnTwins :is(.fromHouse,.inPlace){margin-top:auto;min-height:42px;display:flex;align-items:center;gap:.42em;
+ color:#1b5c52;font:640 .94em/1.46 var(--sans);letter-spacing:.026em;align-self:start;padding:.25em .1em}
+#paper .barnTwins .inPlace{font-size:.88em;color:#735435}
+@media(max-width:680px){
+ #paper .barnTwins{display:block;padding:0}
+ #paper .barnTwins>section,#paper .barnTwins>section+section{padding:1.2em .08em .88em;border-left:0}
+ #paper .barnTwins>section+section{border-top:var(--line)}
+ #paper .tideBarn h3{font-size:1.31em}
+ #paper .barnTwins h4{font-size:1.18em;margin-top:.53em}
+ #paper .barnTwins p{margin:.55em 0 .21em}
+ #paper .tideBarn .sense{font-size:1.02em}
+}
+@media(max-width:359px),(max-height:428px){
+ :is(#note,#paper) .estuary .echoPair{font-size:.94em;gap:.32em}
+ :is(#note,#paper) .estuary .echoPair small{flex-basis:4.25em}
+}
+
+/* 行内取字与卷标 */
+#paper .tideEpoch .regnalProof{grid-column:2;border:0;font:500 .812em/1.64 var(--sans);margin:.14em 0 .6em;overflow-wrap:anywhere}
+#paper .regnalProof summary{padding:.25em 0;min-height:32px;color:#1f534f;font-weight:580}
+#paper .tideEpoch .regnalCarry{color:#7c371f;font-weight:570}
+#paper .tideEpoch .regnalProof p{font:inherit;margin:.4em 0}
+#paper .tideEpoch .regnalProof p[lang]{font:560 1.24em/1.66 var(--song)}
+#paper :is(.regnalProof,.rawLines) mark{color:#793815;text-decoration:underline;text-decoration-color:#a2481a7d;text-underline-offset:.2em;background:#c5983b26}
+#paper .tideCitation .rawLines .rowGuide{color:#72522c;font:600 1em/1.72 var(--sans);margin:.85em 0 .45em}
+#paper .tideCitation .rawLines .boundRow code{font-size:1.09em}
+
+#paper .fromSong,#paper .foundLine{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:.68em;font:540 1em/1.6 var(--song);padding:.52em .62em;margin:0 0 .44em;background:#c2a16517;color:#235049;border-radius:2px}
+#paper .foundLine{display:block;background:none;padding:.1em;font-size:.92em;color:#5d4d36}
+#paper .fromSong:hover,#paper .fromSong:focus-visible{background:#b1874c28;color:#932e17}
+#paper .fromSong b{font-weight:570}
+#paper .fromSong small{font:540 .83em var(--sans);color:#843715;flex:none}
+#paper .fromSong small svg{width:1.1em;height:1.1em}
+#paper .fromSong em{font:520 .83em/1.62 var(--sans);display:block;color:#804825}
+#paper .eachTide+.eachTide{border-top:1px solid #7c6c4738}
+#paper .tideMatches .eachTide .fromTide{border:0}
+#paper .tideMatches details{border-top:1px solid #7c6c4742}
+
+#paper .fromSong,#paper .fromTide span,#note .fromTide span,.estuary :is(h2,h4){text-wrap:pretty}
+@media(max-width:540px){
+ #paper .fromSong{display:block}
+ #paper .fromSong small{display:block;text-align:right;margin-top:.34em}
+ #paper .fromSong b{letter-spacing:.025em}
+}
+
+:is(#note,#paper .tideLong) .envoyRows{margin:.3em 0 .52em}
+:is(#note,#paper .tideLong) button.envoy{
+ display:grid;grid-template-columns:3.42em minmax(0,1fr) 1em;gap:.46em;align-items:center;
+ width:100%;font:590 .936em/1.55 var(--song);color:#233c34;text-align:left;
+ padding:.45em .22em;min-height:3em;border-bottom:1px dotted #96662975
+}
+:is(#note,#paper .tideLong) button.envoy b{color:#804124;letter-spacing:.045em;font-weight:650}
+:is(#note,#paper .tideLong) button.envoy svg{width:1em;height:1em;color:#805537}
+:is(#note,#paper .tideLong) button.envoy:is(:hover,:focus-visible){background:#c3985017;color:#782f12}
+:is(#note,#paper .tideLong) .envoyRows mark{background:#c59b4728;color:#95361e;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#9d5420}
+
+/* 按器物并读两道不同年次的命令 */
+:is(#note,#paper .tideLong) .compareBronze .tideSwitch button svg{width:2.1em;height:2.1em}
+:is(#note,#paper .tideLong) .twoBells .bellLine{
+ display:grid;grid-template-columns:4em 1fr 1em;gap:.18em .72em;padding:.84em .18em;
+ align-items:center;width:100%;text-align:left;border-bottom:1px solid #aa905958;
+ color:#24463b;font:560 .964em/1.5 var(--song)
+}
+:is(#note,#paper .tideLong) .bellLine time{display:block;grid-row:1/3;font:610 .95em/1.46 var(--song);color:#884323;border-right:1px solid #ab87599c}
+:is(#note,#paper .tideLong) .bellLine small{display:block;font:600 .9em/1.45 var(--song);margin-top:.15em}
+:is(#note,#paper .tideLong) .bellLine b{font:720 1.06em/1.5 var(--song);letter-spacing:.085em}
+:is(#note,#paper .tideLong) .bellLine span{grid-row:2;font:550 1em/1.6 var(--song)}
+:is(#note,#paper .tideLong) .bellLine svg{grid-column:3;grid-row:1/3;color:#75401d;width:1em;height:1em}
+:is(#note,#paper .tideLong) .bellLine:is(:hover,:focus-visible){background:#aa926018}
+:is(#note,#paper .tideLong) .twoBells p{font-size:.985em}
+#verso [data-gate="845唐"] .quayDoors{flex-wrap:wrap}
+/* Let the first line of the poem work as a visible link before the
+   reader has to scroll. Keep the full painting in enlarged reading. */
+@media(max-width:559px) and (min-height:471px),(max-width:920px) and (orientation:portrait){
+ #note .estuary:has(.waveLines) .tideLead{margin-block:.17em .48em;line-height:1.66}
+ #note .estuary:has(.waveLines) .tideArt{aspect-ratio:4.28;margin-bottom:.25em}
+ #note .estuary .waveLines{margin-top:.3em}
+ #note .estuary .waveLines .tideHint{margin:.24em 0 .25em}
+ #note .estuary .waveLines button{padding-block:.39em .44em}
+}
+@media(max-width:559px) and (max-height:793px){
+ #note .estuary:has(.waveLines) .tideArt{display:none}
+}
+@media(max-width:559px) and (max-height:653px),(max-height:385px){
+ #note .estuary .waveLines .tideHint{display:none}
+}
+/* Same pavilion, a closer crop for the second inscription. */
+#paper .findSlip.sungSlip[data-tide=junior] img{object-position:100% 66%;right:-1.5%}
+#paper .findSlip.sungSlip[data-tide=eastwind] img{object-position:76% 55%}
+#paper .findSlip.sungSlip[data-tide=letter] img{object-position:80% 66%}
+#paper .sungSlip .oneLine{max-width:100%}
+#paper .sungSlip .dateBy .icon{opacity:.86}
+#paper .tidalRack+.quayFound{margin-top:1.2em}
+#paper .tideMatches .sameInk{margin-top:1.06em}
+#paper .foundPoets.tidalRack>p{display:flex;flex-wrap:wrap;gap:.09em 1.12em;align-items:baseline}
+#paper .foundPoets.tidalRack>p span{white-space:nowrap}
+#paper .foundPoets.tidalRack>p span+span{font-weight:500}
+#paper .sungSlip .dateBy{align-self:flex-start}
+#paper .sungSlip .dateBy svg{filter:drop-shadow(0 0 3px #fff9e2)}
+#paper .sungSlip .dateBy span{text-shadow:0 0 4px #fff4df,0 0 8px #fff4df,0 0 2px #fff4df}
+#paper .sungSlip[data-tide=junior]:before{background:linear-gradient(98deg,#f7eed96e,#f9f2e693 24%,#f9f0d991 49%,#f5eee005 76%,transparent)}
+@media (max-width:424px){#paper .sungSlip .dateBy svg{display:none}}
+
+/* Keep a jump to the other stanza visually distinct from a dated caption. */
+#map #glosses .tideCaption.tideActive.turnStanza{color:#faf2cc;background:#244943eb;border:1px solid #fff0bcac;font-variant-numeric:lining-nums;letter-spacing:.055em}
+#map #glosses .tideCaption.tideActive.turnStanza:is(:hover,.present){background:#803419;color:#fff5ce}
+#map #glosses.sparse span.tideCaption:is(.onPaper,.turnStanza){text-shadow:none}
+
+/* Echoes in two texts. The red of the movable-type character is shared.
+   The speaker, source kind and year of the annual entry stay separate. */
+:is(#note,#paper .tideLong) .estuary h2{text-wrap:balance}
+:is(#note,#paper .tideLong) .estuary p{text-wrap:pretty}
+:is(#note,#paper .tideLong) .pastVoices{background:linear-gradient(90deg,#d4af691b,#fffaf146 64%,#d4af6917);margin:.51em 0 .67em}
+:is(#note,#paper .tideLong) .pastVoices button{width:100%;display:grid;text-align:left;grid-template-columns:4.16em 1fr auto 1.07em;align-items:center;column-gap:.34em;
+ font:540 .95em/1.54 var(--song);color:#17463e;letter-spacing:.018em;
+ border-top:1px solid #99603749;padding:.32em .08em .34em .34em;min-height:2.7em}
+:is(#note,#paper .tideLong) .pastVoices button:last-child{border-bottom:1px solid #99603749}
+:is(#note,#paper .tideLong) .pastVoices button b{font-weight:640;color:#634d2a}
+:is(#note,#paper .tideLong) .pastVoices button span{font-size:1.15em;line-height:1.41;letter-spacing:.082em;font-weight:760}
+:is(#note,#paper .tideLong) .pastVoices button span mark{color:#a33118;background:linear-gradient(transparent 77%,#d7973b45 77%,#c484253e 92%,transparent 92%);padding:0}
+:is(#note,#paper .tideLong) .pastVoices button small{font:500 .8em/1.51 var(--song);white-space:nowrap;color:#665a40;letter-spacing:.03em}
+:is(#note,#paper .tideLong) .pastVoices button svg{width:1em;height:1em;color:#966443}
+#paper .pastCuts{margin-bottom:.68em;padding:.23em 0}
+#paper .pastCuts button.under{display:flex;width:100%;gap:.8em;align-items:center;text-align:left;min-height:44px;margin:0;padding:.38em .18em;border:0;border-bottom:1px dotted #9c6b3468}
+#paper .pastCuts button.under span{display:flex;gap:.23em .7em;flex-wrap:wrap;align-items:baseline}
+#paper .pastCuts small{font:520 .81em/1.5 var(--sans);color:#766344}
+:is(#note,#paper) button.seenInSong{font:520 1rem/1.63 var(--song);width:100%;text-align:left;display:grid;gap:.33em;margin:1.18em 0 .88em;padding:.8em .36em;
+ color:#254139;background:linear-gradient(90deg,#caab701b,transparent);border-block:1px solid #785e3f46}
+:is(#note,#paper) button.seenInSong>span{display:flex;gap:.55em;align-items:center;font:510 .875em/1.55 var(--sans);color:#614b30}
+:is(#note,#paper) button.seenInSong>span b{color:#9b341e;font:750 1.07em/1.5 var(--song);letter-spacing:.07em}
+:is(#note,#paper) button.seenInSong>strong{display:block;font:720 1.06em/1.57 var(--song);letter-spacing:.04em;color:#163e37;text-wrap:balance}
+:is(#note,#paper) button.seenInSong svg{margin-left:auto;color:#96411c;flex:none;width:1.12em;height:1.12em}
+:is(#note,#paper) :is(.pastVoices button,button.seenInSong):is(:hover,:focus-visible){background:#bc85431a;color:#923019}
+@media(max-width:680px),(max-height:460px){
+ #note .pastVoices{margin-block:.31em}
+ #note .pastVoices button{min-height:35px;grid-template-columns:3.72em 1fr auto 1.04em;padding:.29em .09em;gap:.16em}
+ #note .pastVoices button span{font-size:1.09em;letter-spacing:.035em}
+}
+@media(max-width:355px),(max-height:379px){
+ #note .pastVoices button{font-size:14px}
+ #note button.seenInSong{font-size:15px}
+}
+
+/* Tide captions have their own backing. Crossing a coastline must never
+   give the ink the colour of a bare label on paper. */
+#map #glosses.sparse span.tideCaption:not(.tideActive){
+ color:#fff5d9;text-shadow:none;
+}
+#map #glosses.sparse span.tideCaption:not(.tideActive):is(:hover,.present){
+ color:#fffbed;background:#92341d;border-color:#ffe8a6;box-shadow:0 0 0 1px #813019a6,0 2px 7px #632a2766
+}
+#map #glosses.sparse span.tideCaption.tideActive:not(.turnStanza){color:#75291a;text-shadow:none}
+#map #glosses.sparse span.tideCaption.tideActive:not(.turnStanza):is(:hover,.present){
+ color:#8c2c18;background:#fff7d7;border-color:#ae6139
+}
+#map #glosses.sparse span.tideCaption.tideActive.turnStanza{color:#faf2cc}
+#map #glosses.sparse span.tideCaption.tideActive.turnStanza:is(:hover,.present){color:#fff5ce}
+

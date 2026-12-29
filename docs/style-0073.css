@@ -1,0 +1,210 @@
+
+/* 与古人书 · 精读。让纸面上最重的墨留给原句。 */
+#hint #bookmarks:has(.jdLetter){max-width:min(95vw,66em)}
+#hint #bookmarks button.jdLetter{color:#1d4543}
+#hint #bookmarks button.jdLetter:is(:hover,:focus-visible){color:#933419}
+#hint #bookmarks .jdLetter:before{display:none}
+#desk.unfurled.rjScroll.jdBook{--roll:clamp(344px,44.6dvh,605px)}
+#desk.jdBook #rollPane{--rjText:clamp(15.5px,min(1.31vw,2.13vh),24px)}
+#desk.jdBook #unbound .jdYear .jdGrid{
+ display:flex;align-items:stretch;justify-content:safe center;flex-direction:column;
+ overflow:auto;padding:0 max(var(--strap),5.6vw);margin:0;
+ text-align:left;font:520 var(--rjText)/1.67 var(--song);letter-spacing:.038em;color:var(--rjInk);
+ overscroll-behavior:contain;scroll-padding-block:.72em;text-wrap:pretty;
+}
+.jdGrid>:is(div,article){flex:none;width:100%;max-width:68em;margin:0 auto}
+.jdGrid :is(button,p,h2){margin:0;padding:0;letter-spacing:inherit;color:inherit;font:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;line-break:strict}
+.jdGrid :is(button,button *),.jdAfter button{transition:color .21s ease,background-color .21s ease}
+.jdGrid .icon,.jdAfter .icon,.jdWide .icon{display:inline-block;flex:none;vertical-align:-.16em;width:1.12em;height:1.12em}
+.jdGrid .jdTop{display:flex;align-items:center;justify-content:center;gap:.82em;padding:.63em 0 .83em}
+.jdGrid .jdTop:before,.jdGrid .jdTop:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#ac855788);width:clamp(2.5em,7vw,7em)}
+.jdGrid .jdTop:after{transform:rotate(180deg)}
+#unbound .jdGrid .jdHeading{font:730 1.38em/1.35 var(--song);margin:0;color:#103b38;letter-spacing:.094em;outline:none;text-wrap:balance}
+.jdTop>span{color:#9a361d;border:1px solid;border-radius:2px;font:680 .81em/1.32 var(--song);padding:.11em .33em .14em;transform:rotate(-2deg);letter-spacing:.076em;white-space:nowrap}
+.jdDiptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;column-gap:clamp(52px,6.2vw,126px)}
+.jdDiptych:after{content:"";position:absolute;left:50%;height:100%;top:0;width:1px;background:linear-gradient(transparent,#b49a6799 14% 85%,transparent);pointer-events:none}
+.jdGrid .jdSide{display:grid;min-width:0;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-content:start;align-items:center;column-gap:.73em;position:relative;grid-template-rows:minmax(1.98em,auto) auto auto}
+.jdGrid .jdBy{display:contents}
+.jdGrid .jdBy>b{grid-column:1;grid-row:1;max-width:100%;font:690 1em/1.48 var(--song);letter-spacing:.052em;color:#3f3825}
+.jdGrid .jdSwap{position:absolute;top:0;right:0}
+.jdGrid .jdTime{grid-row:1;grid-column:2;margin-right:3.75em;min-width:0;font:530 .759em/1.62 var(--sans);color:#776041;letter-spacing:.024em}
+.jdGrid .jdWhen,.jdGrid .jdNoYear{font:inherit;color:inherit}
+.jdGrid .jdWhen span{color:#7f5434;margin-right:.5em;font-weight:630}
+.jdGrid .jdWhen[aria-pressed=true] span{color:#953718}
+.jdGrid .jdWhen[aria-pressed=false] span{color:#075f56;text-decoration:underline;text-underline-offset:.28em;text-decoration-color:#39665e85}
+.jdGrid button.jdReplace{display:inline-flex;align-items:center;gap:.16em;color:#256555;line-height:1.5;font:610 .78em var(--sans);min-height:2.45em;letter-spacing:.048em;white-space:nowrap}
+.jdGrid button.jdReplace .icon{width:.86em;height:.86em}
+.jdGrid :is(.jdInk,.jdPlain,.jdQuiet){display:block;grid-column:1 / -1;max-width:100%}
+.jdGrid .jdInk{padding:.39em 0 .38em;text-align:left;width:fit-content;line-height:1.72}
+.jdGrid .jdQuote,.jdGrid .jdQuiet{font:655 1.26em/1.6 var(--song);letter-spacing:.075em;color:#143c37}
+.jdQuote strong,.jdCompare strong,.jdFrom strong{color:#a0371c;font-weight:755;background:linear-gradient(transparent 82%,#d6b36d47 82%)}
+.jdGrid .jdSource{display:inline-flex;align-items:center;gap:.22em;white-space:nowrap;color:#695b40;font:560 .735em/1.46 var(--sans);letter-spacing:.04em;margin-left:.75em}
+.jdGrid .jdPlain{font-weight:535;line-height:1.68;text-align:justify;color:#243a34;letter-spacing:.03em}
+.jdGrid .jdQuiet{margin:.46em 0;font-size:1.14em;color:#776044;font-weight:605}
+.jdGrid .jdBare .jdQuote{color:#725c36;font-weight:615;font-size:1.03em}
+.jdGrid .jdCue{display:flex;justify-content:center;align-items:center;margin:.86em auto 0;padding:.56em 0 .68em;position:relative}
+.jdGrid .jdCue:before{content:"";position:absolute;inset:0 6% auto;height:1px;background:linear-gradient(90deg,transparent,#aa895868 22% 78%,transparent)}
+.jdGrid .jdCue :is(p,button){display:flex;align-items:center;justify-content:center;gap:1.1em;color:#624629;font:615 .96em/1.51 var(--song)}
+.jdGrid .jdCue b{display:inline-flex;align-items:center;gap:.23em;justify-content:center;color:#8f3319;font:700 1em/1.52 var(--song);white-space:nowrap}
+.jdGrid button:is(:hover,:focus-visible) :is(.jdQuote,.jdSource,b,.jdThread),.jdGrid button:is(:hover,:focus-visible){color:#993113}
+#desk.rjScroll.jdBook #kjFoot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1em;letter-spacing:.035em}
+#desk.rjScroll.jdBook #kjFoot :is(.jdOnly,.jdCatalog){display:inline-flex;align-items:center;gap:.6em;white-space:nowrap;flex:none;min-width:fit-content}
+#desk.jdBook #kjFoot .jdOnly{justify-self:end}
+.jdNext{display:flex;align-items:center;justify-content:center;gap:clamp(1em,2.15vw,3em)}
+.jdNext i{color:#725937;font:500 .96em/1.3 var(--song)}
+#desk.jdBook .jdNext button{display:flex;align-items:center;gap:.3em;color:#234c45;font:660 1.13em/1.4 var(--song);min-width:0;white-space:nowrap}
+#desk.jdBook .jdNext button:is(:hover,:focus-visible){color:#963516}
+#desk.jdBook .jdNext button .icon{width:.94em;height:.94em}
+#desk .rjSide .jdInvite,.jdWide,.jdAfter button{
+ display:flex;align-items:center;gap:.6em;color:#164e44;font:655 1em/1.52 var(--song);padding:.45em 0;text-align:left;width:100%;border-top:1px solid #a5855848;letter-spacing:.024em;
+}
+.jdAfter{margin:.95em 0 .45em}
+.jdWide{margin-top:1.05em;font-size:1.07em}
+#desk .rjSide .jdInvite>span,.jdInvite>span,.jdAfter button>span{white-space:nowrap;font:650 .79em/1.3 var(--song);color:#993615;border:1px solid;border-radius:2px;padding:.1em .24em}
+.jdInvite .icon,.jdAfter .icon{margin-left:auto}
+#desk .rjSide .jdInvite:is(:hover,:focus-visible),.jdInvite:is(:hover,:focus-visible),.jdAfter button:is(:hover,:focus-visible){color:#953619}
+@media(max-width:1179px){
+ #desk.jdBook #kjFoot .jdNext{gap:1.4em}
+ #desk.jdBook #kjFoot .jdNext i{display:none}
+ #desk.jdBook #unbound .jdYear .jdGrid{padding-inline:max(var(--strap),4.4vw)}
+ .jdGrid .jdSide{display:flex;flex-direction:column;align-items:stretch}
+ .jdGrid .jdBy{display:flex;justify-content:space-between;min-height:1.58em;align-items:center;gap:.34em}
+ .jdGrid .jdSwap{position:static;display:flex}
+ .jdGrid .jdTime{font-size:.795em;margin:0}
+ .jdGrid .jdSwap button{min-height:2.08em}
+ .jdGrid .jdInk{padding:.24em 0}
+ .jdGrid .jdQuote{font-size:1.17em}
+ .jdGrid .jdTop{padding:.64em 0 .59em}
+ .jdGrid .jdCue{margin-top:.67em}
+ #desk.unfurled.rjScroll.jdBook{--roll:min(51dvh,calc(100dvh - var(--foot) - 152px))}
+}
+@media(max-width:959px){
+ #desk.jdBook #kjFoot .jdNext button:nth-of-type(n+3){display:none}
+ .jdGrid .jdDiptych{column-gap:5vw}
+}
+@media(max-width:760px){
+ #desk.jdBook #kjFoot .jdNext button:nth-of-type(n+2){display:none}
+ #desk.jdBook #kjFoot .jdNext{gap:.4em}
+ #desk.jdBook #kjFoot .jdNext button{font-size:1.02em}
+ #desk.rjScroll.jdBook #kjFoot{gap:.6em}
+ #desk.rjScroll.jdBook #kjFoot :is(.jdOnly,.jdCatalog){gap:.3em}
+}
+@media(max-width:623px){
+ #desk.unfurled.rjScroll.jdBook{--roll:min(57.6dvh,calc(100dvh - var(--foot) - 155px))}
+ #desk.jdBook #unbound .jdYear .jdGrid{padding-inline:var(--strap);justify-content:flex-start;font-size:clamp(15.5px,4.1vw,18px)}
+ .jdGrid .jdTop{padding:.74em 0 .63em;gap:.62em}
+ #unbound .jdGrid .jdHeading{font-size:1.23em;letter-spacing:.055em}
+ .jdGrid .jdTop:before,.jdGrid .jdTop:after{width:1.55em;flex-shrink:1}
+ .jdGrid .jdTop>span{font-size:.77em}
+ .jdGrid .jdDiptych{display:flex;flex-direction:column}
+ .jdGrid .jdDiptych:after{display:none}
+ .jdGrid .jdSide+.jdSide{margin-top:.66em;padding-top:.61em;border-top:1px solid var(--rjHair)}
+ .jdGrid .jdBy>b{font-size:1.03em;letter-spacing:.033em}
+ .jdGrid .jdTime{font-size:.802em}
+ .jdGrid .jdInk{padding:.18em 0 .29em;line-height:1.48}
+ .jdGrid .jdQuote{font-size:1.17em;letter-spacing:.04em;line-height:1.51}
+ .jdGrid .jdPlain{line-height:1.56;letter-spacing:.014em}
+ .jdGrid .jdCue :is(p,button){display:block;font-size:.98em;line-height:1.61}
+ .jdGrid .jdCue b{display:inline-flex;margin-left:.65em}
+ .jdGrid .jdCue{padding-bottom:1.5em}
+ .jdGrid .jdSwap{height:1.52em}
+ .jdGrid .jdSwap button{min-height:2.5em}
+ #desk.jdBook #kjFoot .jdNext button{white-space:normal;line-height:1.28;letter-spacing:0}
+}
+@media(max-width:360px){
+ #desk.rjScroll.jdBook #kjFoot{font-size:12px;gap:.52em}
+ #desk.jdBook #kjFoot .jdNext button .icon{display:none}
+}
+@media(max-height:599px){
+ #desk.unfurled.rjScroll.jdBook{--roll:max(138px,calc(100dvh - var(--foot) - 118px))}
+ #desk.jdBook #unbound .jdYear .jdGrid{justify-content:flex-start;font-size:15px}
+}
+
+/* 书页中的圈读、换句与笺注。 */
+#paper :is(.jdNotes,.jdProof,.jdPicker,.jdCatalogue){max-width:36.6em;margin-inline:auto}
+#paper .jdProof{max-width:39.5em;overflow-wrap:anywhere}
+#paper .jdProof .rjFine>summary,#paper .jdProof .rjFine>code{display:block;font:550 .86em/1.72 var(--sans);letter-spacing:.038em}
+#paper .jdProof .rjFine>summary{display:list-item;color:#115850;cursor:pointer}
+#paper .jdProof .rjFine>code{font-size:.76em;color:#715139}
+#paper :is(.jdNotes,.jdProof,.jdPicker,.jdCatalogue) .icon{height:1.14em;width:1.14em;vertical-align:-.18em;flex:none}
+#paper .jdNotes h3,#paper .jdCatalogue h3{margin:.26em 0 .6em;color:#133f37;font:720 1.5em/1.43 var(--song);letter-spacing:.083em;text-wrap:balance}
+#paper .jdNotes .by,#paper .jdProof>.by{color:#7b5435;font:550 .82em/1.53 var(--sans);letter-spacing:.043em;overflow-wrap:anywhere}
+#paper .jdMirror{margin:.55em 0 1.08em;padding:0 0 .01em;position:relative}
+#paper .jdAngle{display:flex;align-items:center;border-block:1px solid #b08a565a;gap:1.78em;margin:.64em 0 .86em}
+#paper .jdAngle button{color:#12554b;letter-spacing:.066em;font:610 .92em/1.55 var(--song);position:relative;padding:.46em 0}
+#paper .jdAngle button[aria-pressed=true]{color:#99381b;font-weight:710}
+#paper .jdAngle button[aria-pressed=true]:after{position:absolute;content:"";bottom:-1px;height:2px;left:0;right:0;background:#ad5935}
+#paper button.jdCompare{display:block;width:100%;line-height:1.65;text-align:left;margin:0;padding:.1em 0 .64em;font-family:var(--song)}
+#paper button.jdCompare small,#paper .jdFrom small{font:565 .795em/1.7 var(--sans);display:flex;gap:.63em;align-items:center;color:#73593a;letter-spacing:.034em}
+#paper button.jdCompare .icon,#paper .jdFrom small .icon{color:#07574d}
+#paper button.jdCompare b,#paper .jdFrom span{font:625 1.18em/1.72 var(--song);letter-spacing:.085em;text-wrap:pretty;color:#143b35;overflow-wrap:anywhere}
+#paper .jdMargin{margin:.16em 0 .35em;padding:.24em 0 .24em .91em;border-left:2px solid #a9683999;font:530 .96em/1.79 var(--song);color:#744429;letter-spacing:.045em;line-break:strict;text-align:justify}
+#paper .jdSummary,#paper .jdVoices p{font:515 1.043em/1.94 var(--song);text-align:justify;letter-spacing:.045em;line-break:strict;margin:.67em 0 0}
+#paper .jdVoices{margin:1.32em 0;padding:1.18em 0 0;border-top:1px solid #b797604d}
+#paper .jdVoices h4{font:700 1.18em/1.57 var(--song);color:#1a4339;margin:.26em 0 .36em}
+#paper button.jdFrom{display:block;width:100%;text-align:left;padding:0;font-size:.94em;margin:.54em 0}
+#paper .jdFrom small{display:inline-flex;align-items:center;gap:.32em;margin-left:.68em}
+#paper .jdToOpen,#paper .jdResume{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.48em 1.5em;margin:.45em 0 0}
+#paper .jdResume{border-top:1px solid #ad945555;padding:.86em 0 0}
+#paper .jdToOpen button,#paper .jdResume button{display:inline-flex;align-items:center;gap:.37em;font:575 .837em/1.62 var(--sans);letter-spacing:.034em;color:#095e53;min-height:2.45em}
+#paper .jdResume button{font:660 .943em/1.64 var(--song)}
+#paper :is(.jdMore,.jdJumps,.jdRowset)>button{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:1.02em;width:100%;min-height:3em;color:#155149;font:565 .97em/1.66 var(--song);letter-spacing:.04em;border-top:1px solid #ab865941;line-break:strict;padding:.72em 0}
+#paper :is(.jdMore,.jdJumps,.jdRowset) button b{display:block;line-height:1.64;letter-spacing:.056em;font-weight:645;overflow-wrap:anywhere;text-wrap:pretty}
+#paper :is(.jdMore,.jdRowset,.jdJumps) h4{font:690 1.04em/1.56 var(--song);letter-spacing:.06em;margin:1.31em 0 .68em;color:#7a4329}
+#paper .jdCatalogue h4{font-size:1.2em;margin-top:1.4em;margin-bottom:.38em}
+#paper :is(.jdMore,.jdJumps,.jdRowset) button small,#paper .jdSaved small{display:block;color:#775c3b;font:515 .84em/1.67 var(--sans);letter-spacing:.037em;margin:0 0 .22em}
+#paper .jdRowset button small{margin:.16em 0 0}
+#paper .jdRowset button[aria-current=true]{color:#993418}
+#paper .jdSaved p{font:650 1.12em/1.66 var(--song);letter-spacing:.07em;color:#76391c;line-break:strict;margin:0 0 .91em}
+#paper .jdSearch{display:flex;align-items:center;gap:.8em;padding:.45em 0;color:#17574a;border-block:1px solid #af8d6055}
+#paper .jdSearch input{width:100%;min-width:0;border:none;outline:none;background:transparent;box-shadow:none;font:525 max(16px,.95em)/1.57 var(--sans);letter-spacing:.06em;color:#123b33;padding:.06em .07em .06em 0}
+#paper .jdSearch:focus-within{border-bottom-color:#13645c}
+#paper .jdSearch input::placeholder{color:#81694b;font-size:.92em}
+#paper .jdCount{font:560 .855em/1.57 var(--sans);letter-spacing:.043em;color:#704627;padding:1.04em 0 .7em}
+#paper .jdMoreRows{display:block;margin:.87em auto 0;min-height:2.73em;color:#16614e;font:610 .94em/1.62 var(--sans)}
+#paper .jdMoreRows[hidden]{display:none}
+#paper :is(.jdProof,.jdPicker,.jdNotes,.jdCatalogue) button:is(:hover,:focus-visible),#paper .jdNotes button:is(:hover,:focus-visible) :is(b,span){color:#983416}
+@media(max-width:540px){
+ #paper .jdAngle{gap:1.28em}
+ #paper :is(.jdPicker,.jdProof,.jdNotes,.jdCatalogue){font-size:clamp(16px,4.3vw,19px)}
+ #paper .jdToOpen button{min-height:2.56em}
+ #paper :is(.jdSummary,.jdVoices p){font-size:1.01em;line-height:1.87;letter-spacing:.03em}
+ #paper button.jdCompare b,#paper .jdFrom span{letter-spacing:.045em;font-size:1.13em}
+ #paper .jdResume{display:block}
+ #paper .jdResume button{display:flex;justify-content:space-between;width:100%}
+}
+
+/* 让年号和朝代题字在紧凑视口各占一行。 */
+#desk.jdBook #unbound .jdYear .jdGrid{gap:0}
+#desk.jdBook #stage #banner{top:calc(var(--top) + 8px);margin:0}
+#desk.jdBook #stage #banner #atEra{font-size:clamp(29px,min(3.4vw,5.3vh),68px)}
+@media(max-width:700px),(max-height:660px){
+ #desk.jdBook #stage #banner{left:5.3%;top:calc(var(--top) + 6px);gap:.45em;display:flex;align-items:center;flex-direction:row}
+ #desk.jdBook #stage #banner #atEra{writing-mode:horizontal-tb;font-size:clamp(18.5px,min(5.8vw,4vh),30px);letter-spacing:.08em;white-space:nowrap}
+ #desk.jdBook #stage #banner #fellows{display:none}
+ #desk.jdBook #stage #banner #shLabel{font-size:10px;margin:0}
+ #hint #bookmarks.withTide:has(.jdLetter) button[data-tide]{font-size:clamp(13px,3.91vw,18px);padding-inline:.33em;gap:.29em}
+ #hint #bookmarks.withTide:has(.jdLetter) #rjShelf{font-size:clamp(11.5px,3.08vw,14px);padding-inline:.52em .18em}
+}
+@media(max-width:623px){
+ #desk.jdBook #unbound .jdYear .jdGrid:not(.hanging){padding-bottom:0}
+ .jdGrid .jdQuote{font-size:1.11em;letter-spacing:.028em;line-height:1.52;text-wrap:pretty}
+ .jdGrid .jdInk{line-height:1.43;max-width:100%;text-wrap:pretty}
+ .jdGrid .jdBy>b{font-size:1.03em}
+ .jdGrid .jdSource{font-size:0;display:inline-block;white-space:nowrap;vertical-align:middle;position:relative;bottom:3px;margin-left:6px}
+ .jdGrid .jdSource .icon{width:15px;height:15px}
+ .jdGrid .jdCue{padding-bottom:.8em}
+ .jdGrid .jdSide+.jdSide{margin-top:.55em;padding-top:.44em}
+ .jdGrid .jdPlain{font-size:.978em;line-height:1.56;letter-spacing:.017em}
+ .jdGrid .jdTop{padding-bottom:.41em}
+ .jdGrid .jdTime{font-size:.782em;margin-right:3.86em}
+}
+@media(max-width:369px){
+ #hint #bookmarks.withTide:has(.jdLetter) button[data-tide]{font-size:clamp(12px,3.86vw,14px)}
+}
+@media(max-height:448px),(max-width:350px) and (max-height:640px){
+ #desk.jdBook #stage #banner{display:none}
+}
+@media(max-width:300px){
+ #hint #bookmarks:has(.jdLetter)>button[data-tide=sprouts]{display:none!important}
+}

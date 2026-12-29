@@ -1,0 +1,353 @@
+/* YGS-MAP-29. The letterpress sits on a single sheet with the map. */
+#desk.inDistrict #map,#desk.inDistrict #hint,#desk.inDistrict #banner,#desk.inDistrict #joinKey{visibility:hidden;pointer-events:none}
+#districts{
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:1;
+ --jade:#174946;--red:#a93722;--words:#193d36;--page:#faf4e5;--inkGold:#826032;
+ --place-font:clamp(15px,calc(var(--scriptSize)*.40),22px);
+ --tiny:clamp(13px,1.02vw,19px);--body:clamp(17px,min(1.38vw,2.88vh),29px);
+ --inscribe:clamp(24px,min(2.13vw,4.08vh),45px);
+ color:var(--words);background:#f7f1e3;
+}
+#districtPan{position:absolute;inset:0;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+#districts.dNear #districtPan{cursor:grab}
+#districts #districtPan.moving,#districts #districtPan.moving button{cursor:grabbing}
+#districtTerrain{position:absolute;top:0;left:0;pointer-events:none;overflow:hidden;transform-origin:0 0;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#shanchuan{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+#districtTerrain .patina{opacity:.41}
+#districtMist{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#f8f2e6f2,rgba(248,242,227,.56) 10%,transparent 26%,transparent 71%,#f8f1e2a8 90%,#faf4e4f7),
+  linear-gradient(90deg,#f8f3e7 1%,#f8f3e7fa 12%,#f8f2e6da 23%,#f8f2e690 29%,#f9f1dd21 40%,transparent 65%,#fff7e65c),
+  radial-gradient(ellipse 22% 56% at 15% 41%,#f8f2e4 21%,#fbf6e9e6 52%,transparent);
+}
+#desk.inDistrict #margin{opacity:.94;z-index:2;width:min(57vw,91vh);pointer-events:none;mask-image:linear-gradient(90deg,#000 7%,#000a 31%,transparent 65%),linear-gradient(0deg,#000 23%,transparent 79%);mask-composite:intersect}
+#four{position:absolute;inset:0;pointer-events:none}
+.parish{position:absolute;top:0;left:0;pointer-events:auto;user-select:none;-webkit-user-select:none;touch-action:none;
+ font:900 var(--scriptSize)/1.13 var(--song);color:#142f2d;--pigment:var(--jade);--light:#fdf6da;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ white-space:nowrap;min-width:3.7em;min-height:2em;padding:.08em .05em;opacity:1;
+ transition:color .18s,opacity .18s;outline-offset:5px}
+.parish.closedSeal{--pigment:var(--red)}
+.parish:before{position:absolute;content:'';inset:-38% -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse closest-side,#fff5d9ed 19%,#f7ebcdc7 43%,#f8eac069 68%,transparent);opacity:.92}
+.parish.beyond{opacity:0;pointer-events:none}
+.parish .dName{display:flex;align-items:center;gap:.19em;transition:transform .29s var(--ease)}
+.dName strong{color:#163c36;letter-spacing:.11em;padding-left:.11em;font-weight:900;text-shadow:0 0 4px var(--light),0 0 11px var(--light),0 2px 6px #c2aa7799}
+.dName i{font:700 max(13px,.34em)/1.15 var(--song);writing-mode:vertical-rl;letter-spacing:.14em;
+ padding:.21em .15em .11em;border-radius:2.5px;color:#fff7df;background:var(--pigment);
+ border:1px solid var(--pigment);box-shadow:inset 0 0 0 1px #fff0bad6,0 1px 3px #9368324d;transform:rotate(2deg)}
+.closedSeal .dName i{transform:rotate(-2.2deg)}
+.dMiles{font:700 var(--place-font)/1.4 var(--song);letter-spacing:.06em;color:#2e4940;margin-top:.36em;
+ text-shadow:0 1px 1px #fff7dd,0 0 5px #fff7d6,0 0 9px #fff7cc,0 0 10px #fffbea}
+.dMiles span:last-child{display:none}
+.dStamp{position:absolute;bottom:110%;left:50%;transform:translateX(-50%);border-block:1px solid #f9e5b6b8;
+ font:700 max(15px,calc(var(--scriptSize) * .43))/1.52 var(--song);letter-spacing:.08em;
+ padding:.02em .8em .06em;color:#fff2cb;box-shadow:0 0 0 2px #214541,0 2px 11px #4e39114a;background:#214541}
+.dStamp:after{content:'';position:absolute;top:100%;left:50%;border:6px solid transparent;border-top-color:#214541;margin-left:-6px}
+.late .dStamp{background:#9d3521;box-shadow:0 0 0 2px #9d3521,0 2px 11px #4e39114a}
+.late .dStamp:after{border-top-color:#9d3521}
+.late .dName i{opacity:.63;filter:sepia(.57)}
+.parish[aria-pressed=true] .dName,.parish:focus-visible .dName{transform:translateY(-.075em) scale(1.06)}
+.parish[aria-pressed=true] strong{color:var(--pigment)}
+.dMiles:after{display:block;content:'';height:2px;background:linear-gradient(90deg,transparent,var(--pigment) 15%,var(--pigment) 85%,transparent);opacity:.8;transform:scaleX(0);transition:transform .3s var(--ease);margin-bottom:-2px}
+.parish[aria-pressed=true] .dMiles:after,.parish:focus-visible .dMiles:after{transform:scaleX(1)}
+@media(hover:hover){
+ .parish:hover .dName{transform:translateY(-.08em) scale(1.07)}
+ .parish:hover strong{color:var(--pigment)}
+ .parish:hover .dMiles:after{transform:scaleX(1)}
+ .parish:hover:before{opacity:1;filter:brightness(1.05)}
+}
+#districtNorth{position:absolute;top:calc(var(--top) + 3%);right:var(--pad);display:flex;flex-direction:column;align-items:center;font:600 15px var(--song);pointer-events:none}
+#districtNorth svg{width:clamp(35px,3.03vw,60px)}
+#districtZoom{position:absolute;top:49%;right:var(--pad);transform:translateY(-50%);display:grid;justify-items:center;padding-block:4px;border-radius:32px;
+ background:#fff9ebd9;border:1px solid #83662a47;box-shadow:0 4px 18px #7f4a201f}
+#districtZoom button{width:40px;height:40px;display:grid;place-content:center;border-radius:50%;font-size:16px}
+#districtZoom button:hover:not(:disabled){background:#f1e4c8}
+#wholeHan{position:absolute;right:calc(var(--pad) - .3vw);bottom:4%;display:flex;flex-direction:column;align-items:center;gap:6px;
+ text-shadow:0 1px 8px #fffde4;font:700 clamp(15px,1.18vw,21px)/1.35 var(--song);color:#1e504c;letter-spacing:.08em}
+#littleHan{width:clamp(95px,8.2vw,175px);filter:drop-shadow(0 0 15px #fff5d9);opacity:.85}
+#wholeHan:hover{color:var(--red)}
+#districtText{position:absolute;z-index:2;top:42%;left:calc(var(--pad) * 1.2);transform:translateY(-50%);width:29%;
+ font:600 var(--body)/1.79 var(--song);letter-spacing:.03em;text-shadow:0 0 10px #fff9e9}
+.dWhen{display:flex;align-items:center;gap:1em;font:700 .93em/1.5 var(--song);letter-spacing:.15em;color:#73562b}
+.dWhen span{font:700 .96em/1.17 var(--song);letter-spacing:.1em;padding:.15em .27em .13em .34em;color:#a03622;border:1px solid;border-radius:.13em;transform:rotate(-3deg)}
+.dWhen b{font-weight:600}
+.dWhen:after{content:'';height:1px;flex:0 1 5em;background:linear-gradient(90deg,#9b723673,transparent)}
+.smallEvent{margin:1.28em 0 1.12em;line-height:1.79;text-wrap:pretty}
+#districtText .slight{display:none}
+.dMain{width:100%}
+.dWords{display:block;font:900 var(--inscribe)/1.57 var(--song);letter-spacing:.03em;white-space:nowrap}
+.dWords em{color:#116460;font-style:normal}
+.dWords em:last-child{color:#a23b2a}
+.dWords button{display:block}
+.dWords:hover em{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.dPair{font-size:calc(var(--inscribe)*.91)}
+.dBy{font:500 var(--tiny)/1.6 var(--sans);letter-spacing:.05em;color:#695a40;margin:1em 0 0}
+.dUnderline{min-height:29px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#88663862}
+.dTrace{display:flex;align-items:center;gap:1.1em;margin-top:clamp(14px,2.8vh,42px)}
+#readSlip{display:inline-flex;gap:.56em;align-items:center;min-height:40px;color:var(--jade);font:800 1em/1.6 var(--song);letter-spacing:.055em}
+#readSlip:hover{color:var(--red)}
+#readSlip .icon{font-size:.95em}
+.dSpot{display:flex;gap:.45em;align-items:center;font:900 1.68em/1.1 var(--song);letter-spacing:.08em;margin:.91em 0 0}
+.dSpot small{color:#674e2a;font:600 .51em/1 var(--song);letter-spacing:.04em}
+#dFold{display:grid;place-content:center;min-width:39px;height:39px;font-size:16px}
+.dDetail{margin:1.2em 0 .6em;max-width:16em}
+#districtFoot{position:absolute;bottom:0;left:33%;width:54%;pointer-events:none;
+ display:flex;gap:clamp(20px,2.7vw,47px);align-items:center;justify-content:center;padding:1.4vh 0 2.8vh;
+ font:800 clamp(18px,min(1.45vw,2.6vh),26px)/1.28 var(--song);letter-spacing:.07em;
+ text-shadow:0 0 15px #fff5d2,0 0 8px #fff8df}
+#mapCue{font-size:.9em}
+#layPaper{display:inline-flex;align-items:center;gap:.5em;min-height:47px;pointer-events:auto;letter-spacing:.05em;color:var(--jade)}
+#layPaper svg{width:1.15em}
+#layPaper b{font-weight:900;line-height:1.65;border-bottom:1px solid #35736d8c}
+#layPaper:hover,#layPaper[aria-pressed=true]{color:var(--red)}
+#period[data-district=true]{letter-spacing:.012em}
+
+/* Keep the names on terrain; the margin moves under it on tall sheets. */
+#districts.dStack{--inscribe:clamp(19px,5.6vw,28px);--body:clamp(15px,4.28vw,20px);--tiny:clamp(12px,3.36vw,15px);--place-font:clamp(13px,3.65vw,17px)}
+#districts.dStack #districtMist{background:linear-gradient(180deg,#f8f2e6fa 0,#f9f3e4b3 var(--top),transparent 27%,transparent calc(var(--mapEnd) - 94px),#f8f1e2de var(--mapEnd),#f8f3e7 calc(var(--mapEnd) + 24px)),linear-gradient(90deg,#fff3d840,transparent 68%,#fff1d548)}
+#desk:has(.dStack).inDistrict #margin{display:none}
+.dStack #districtNorth{top:calc(var(--top) + 12px);right:4%;font-size:12px}
+.dStack #districtNorth svg{width:27px}
+.dStack #wholeHan{left:5vw;top:calc(var(--mapEnd) - 85px);bottom:auto;right:auto;font-size:13px;gap:1px}
+.dStack #littleHan{width:min(16vw,82px)}
+.dStack #districtZoom{display:flex;align-items:center;justify-content:space-around;top:calc(var(--mapEnd) - 53px);right:3.65vw;transform:none;padding:2px}
+.dStack #districtZoom button{width:31px;height:34px;font-size:13px}
+.dStack .dName i{font-size:12.2px;letter-spacing:0}
+.dStack .dStamp{font-size:14px;bottom:108%}
+.dStack .dMiles{letter-spacing:.01em}
+.dStack .dMiles span:first-child{display:none}
+.dStack .dMiles span:last-child{display:block}
+.dStack .parish:before{inset:-34% -23%}
+.dStack #districtFoot{width:100%;height:62px;left:0;bottom:auto;top:var(--mapEnd);padding:0;display:flex;gap:5vw;font-size:clamp(16px,4.5vw,21px);letter-spacing:.025em}
+.dStack #mapCue{font-size:.85em}
+.dStack #layPaper{gap:.32em;letter-spacing:.01em}
+.dStack #districtText{position:absolute;left:var(--pad);bottom:0;top:calc(var(--mapEnd) + var(--paperFoot));transform:none;width:calc(100% - var(--pad) * 2);border-top:1px solid #89612b45;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dStack .dWhen{font-size:14px;height:44px;gap:.72em;letter-spacing:.08em}
+.dStack .dWhen:after{flex-basis:3em}
+.dStack .dTrace{position:absolute;right:0;top:0;margin:0;height:44px;font-size:.93em}
+.dStack #readSlip{gap:.36em}
+.dStack .dWords{display:flex;align-items:baseline;position:relative;gap:.07em;line-height:1.43;white-space:normal;flex-wrap:wrap;letter-spacing:0}
+.dStack .dWords br,.dStack .smallEvent br{display:none}
+.dStack .paperSlip{font-size:clamp(16px,4.78vw,25px)}
+.dStack .dPair{gap:1em;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(15px,4.12vw,24px)}
+.dStack .dMain{padding:0 0 6px;line-height:1.42}
+.dStack .smallEvent{font-size:.96em;margin:0 0 6px;line-height:1.5}
+.dStack .dBy{margin:0;font-size:13px}
+.dStack .dSpot{margin:0 0 5px;font-size:1.36em;line-height:1.4}
+.dStack #dFold{height:28px;margin-left:.4em;font-size:14px}
+.dStack .dDetail{max-width:none;font-size:.93em}
+.dStack.hasSpot .dWhen{display:none}
+.dStack.hasSpot .dMain{padding-top:8px}
+.dStack.dLow #districtFoot{height:47px;font-size:clamp(14.5px,4.15vw,18px);gap:4vw}
+.dLow .dWhen,.dLow .dTrace{height:35px;font-size:13.3px}
+.dLow .dWhen:after{display:none}
+.dLow .dMain .smallEvent{font-size:14.2px;line-height:1.3;margin-bottom:2px}
+.dLow .dBy .dUnderline{min-height:27px;font-size:12px}
+.dLow .dMain .dWords{font-size:4.5vw;line-height:1.24}
+.dLow #wholeHan{top:calc(var(--mapEnd) - 61px)}
+.dLow #districtZoom{top:calc(var(--mapEnd) - 47px);right:3vw}
+.dLow #districtZoom button{width:28px;height:31px}
+.dLow #districtNorth{display:none}
+.dLow .dStamp{font-size:12px}
+.dLow .dName i{font-size:11.6px}
+@media(min-width:535px){
+ .dStack .dWhen,.dStack .dTrace{font-size:17px}
+ .dStack .dBy{font-size:15px}
+ .dStack .dMain .smallEvent{font-size:17px}
+}
+@media(max-width:1240px){
+ #districts:not(.dStack) .slight{display:inline}
+ #districts:not(.dStack) #districtText{left:4.4%;width:30%;line-height:1.54}
+}
+@media(max-width:940px){
+ #districts:not(.dStack){--body:clamp(15px,1.89vw,18px);--inscribe:clamp(19px,2.75vw,24px);--place-font:14.5px}
+ #districts:not(.dStack) #districtText{left:3.7%;width:31.8%}
+ #districts:not(.dStack) #districtZoom button{width:34px;height:34px}
+ #districts:not(.dStack) #littleHan{width:80px}
+ #districts:not(.dStack) #districtFoot{font-size:16px;gap:16px;left:30%;width:55%}
+}
+#districts.dSlim{--body:clamp(14px,2.87vh,17px);--inscribe:clamp(18px,4.6vh,26px);--place-font:13px;--tiny:12px}
+.dSlim #districtText{top:51%;max-height:calc(100% - var(--top) - 12px);overflow-y:auto;scrollbar-width:thin;padding-bottom:2px}
+.dSlim .smallEvent{margin:.66em 0;line-height:1.58}
+.dSlim .dWords{line-height:1.33}
+.dSlim .dBy,.dSlim .dTrace,.dSlim .dSpot{margin-top:.46em}
+.dSlim .dWhen:after{display:none}
+.dSlim #districtNorth{display:none}
+.dSlim #wholeHan{right:2.3%;font-size:13px}
+#districts.dSlim #littleHan{width:62px}
+.dSlim #districtZoom{right:2.6%;top:45%}
+#districts.dSlim #districtFoot{font-size:15px;padding:0 0 4px}
+.dSlim .dStamp{font-size:12px;bottom:106%}
+.dSlim .dName i{font-size:11px;letter-spacing:.015em}
+@media(prefers-reduced-motion:reduce){#districts button,#districts button *,#districts button :after{transition:none!important}}
+
+#districtText .dTrace{gap:1.2em;flex-wrap:wrap}
+.dTrace .dFurther{display:inline-flex;gap:.6em;align-items:center;color:#1f5650;min-height:38px;font:800 .92em var(--song);white-space:nowrap}
+.dTrace .dFurther:hover{color:var(--red)}
+.dFurther i,.stampListening{font:700 .8em/1.15 var(--song);color:var(--red,#9f3225);border:1px solid;padding:.1em .31em;transform:rotate(-2deg);border-radius:2px}
+.dRevealed{font-size:calc(var(--inscribe)*.84)}
+.dWhy{max-width:17em;line-height:1.66;font-size:.94em;margin:1.05em 0 0}
+#districts.replied:not(.dStack) #districtText{top:46%}
+#districts.replied .smallEvent{margin-bottom:.82em}
+.dStack .dWords.dRevealed{font-size:clamp(15px,4.09vw,20px);line-height:1.4;display:block}
+.dStack .dWhy{font-size:14px;line-height:1.45;margin:.42em 0 .12em;max-width:none}
+.dStack.replied:not(.hasSpot) .dMain .smallEvent{font-size:14px;margin:0 0 .34em}
+.dStack:is(.late,.replied) :is(.dSpot small,.dWhen:after){display:none}
+.dStack:is(.late,.replied) .dTrace .dFurther{position:absolute;right:0;top:calc(100% + 68px);font-size:.97em}
+.dStack:is(.late,.replied) #districtText{display:flex;flex-direction:column}
+.dStack:is(.late,.replied) .dTrace{position:static;display:contents}
+.dStack:is(.late,.replied) .dTrace #readSlip{position:absolute;right:0;top:0;height:42px;font-size:15px}
+.dStack:is(.late,.replied) .dTrace .dFurther{position:static;display:inline-flex;align-self:start;min-height:32px;font-size:15px;margin-top:.1em}
+.dStack:is(.late,.replied) .dWhen{flex-shrink:0}
+.dStack.late .dDeath{display:block;white-space:normal}
+.dStack.late .dDeath em{margin-left:.5em}
+.dStack:is(.late,.replied) .dMain{padding-bottom:1px}
+.dStack:is(.late,.replied) .dName i{font-size:11px;line-height:1.19;letter-spacing:0}
+#districts.late .dName i{writing-mode:horizontal-tb;font-size:max(12px,calc(var(--scriptSize) * .33));letter-spacing:.02em;padding:.23em .3em;color:#fdf7ea;transform:rotate(-2deg);opacity:.9}
+#districts.late .dName{gap:.1em}
+#districts.late.dStack .dName{flex-direction:column;gap:3px}
+#districts.late.dStack .dName i{font-size:12px;padding:.14em .28em}
+#districts.late.dStack .dMiles{margin-top:2px}
+.dStack .dPair{gap:.33em;font-size:clamp(14px,4vw,24px)}
+@media(max-width:940px){
+ #districts:not(.dStack) .dTrace{column-gap:.74em;row-gap:3px}
+ #districts:not(.dStack) .dTrace :is(#readSlip,.dFurther){font-size:14px;min-height:34px}
+ #districts.late:not(.dStack) .dName{flex-direction:column;gap:4px}
+}
+@media(max-height:480px){
+ #desk.inDistrict #margin{opacity:.25}
+ #districts.dSlim:not(.dStack) #districtText{top:calc(50% + var(--top)/2);max-height:calc(100% - var(--top) - 4px)}
+ #districts.dSlim .dWhen{font-size:12px}
+ .dSlim .dName strong{font-size:.92em}
+}
+
+.dStack .wideNote{display:none}
+.dStack .paperSlip{display:block}
+.dStack.replied:not(.hasSpot) .dMain .smallEvent{line-height:1.5;margin-bottom:.29em;font-size:clamp(14px,3.87vw,17px)}
+.dStack .dMain .dWords.dRevealed{font-size:clamp(18px,4.85vw,25px)}
+.dStack:not(.dLow) .dMain .dWhy{font-size:clamp(14px,3.92vw,17px);margin:.25em 0 .05em}
+.dStack.dLow .dMain .dWords.dRevealed{display:none}
+.dStack.dLow .dMain .dWhy{line-height:1.36;margin:.25em 0 0}
+.dStack.dLow.replied:not(.hasSpot) .dMain .smallEvent{line-height:1.38;font-size:14px;margin:0}
+.dStack.dLow .dMain .dSpot{margin-bottom:2px}
+.dStack.dLow .dMain .dDetail{font-size:13.8px}
+.dStack.dLow:is(.late,.replied).hasSpot .dMain .dBy{display:none}
+.dStack.dLow:is(.late,.replied) .dTrace #readSlip{height:35px;min-height:34px;font-size:13px}
+.dStack.dLow .dTrace .dFurther{min-height:29px;font-size:14px}
+.dStack.dLow .dName i{padding-inline:.12em}
+.dStack.dLow .dMiles{font-size:12px}
+.dStack.dLow .dPair{gap:.42em;font-size:4.1vw}
+.dStack.dLow .dMain .dDeath em{margin:0}
+.dStack #districtText{background:linear-gradient(180deg,#f5eddb7d,transparent 49%)}
+
+.shortNote{display:none}
+.dStack .shortNote{display:inline}
+.dStack .dTrace .dFurther{padding:0 2px}
+.dStack.replied:not(.hasSpot,.dLow) .dMain .smallEvent{margin:.08em 0 .5em}
+.dStack.replied:not(.hasSpot) .dWhy{margin:.28em 0}
+.dStack:is(.late,.replied) .dTrace .dFurther{margin-top:auto;margin-bottom:8px}
+.dStack.dLow .dMain .dWhy{letter-spacing:.01em}
+
+/* Two actions share the bottom line only when a narrow display has a
+   place-specific note. The original quotation remains a direct target. */
+.dStack:is(.late,.replied).hasSpot .dMain .dBy{display:block;position:absolute;left:0;bottom:7px}
+.dStack:is(.late,.replied).hasSpot .dTrace .dFurther{align-self:end}
+.dStack:is(.late,.replied).hasSpot .dBy button{font-size:0}
+.dStack:is(.late,.replied).hasSpot .dBy button:after{content:"核原句";font:500 14px/1.4 var(--sans);border-bottom:1px solid var(--hair)}
+.dStack:not(.dLow) .dTrace .dFurther{margin-bottom:6px}
+.dStack.dLow .dMain .dWords{font-size:min(4.5vw,20px)}
+.dStack.dLow .dMain .dPair{font-size:min(4vw,18px)}
+.dStack .dMain .dDeath em{margin-left:0}
+@media(min-width:435px){
+ .dStack .shortNote{font-size:min(3.76vw,16px);line-height:1.37}
+ .dStack:not(.dLow) .dWhen,.dStack:not(.dLow) .dTrace{height:42px}
+ .dStack:not(.dLow) .dMain .dWords.dRevealed{font-size:21px}
+ .dStack:not(.dLow) .dMain .dDetail{font-size:17px;line-height:1.41}
+ .dStack .dWords.dRevealed{line-height:1.32}
+ .dStack .dMain .dWhy{line-height:1.3}
+}
+@media(max-height:490px) and (max-width:745px){
+ #districts.dSlim #districtText{left:2.9%;width:34%;font-size:14px}
+ #districts.dSlim .wideNote{display:none}
+ #districts.dSlim .shortNote{display:inline}
+ #districts.dSlim #districtText .dWhen{font-size:12px}
+ #districts.dSlim .dMain .smallEvent{line-height:1.4;margin:.44em 0;font-size:14px}
+ #districts.dSlim .dDetail{max-width:none}
+ #districts.dSlim .dMain .dWhy{line-height:1.4;margin:.36em 0 0}
+ #districts.dSlim .dMain .dBy{margin:.18em 0 0}
+ #districts.dSlim .dTrace{gap:5px;margin-top:3px;flex-wrap:nowrap}
+ #districts.dSlim .dTrace :is(#readSlip,.dFurther){font-size:13px;min-height:31px;flex:none;letter-spacing:0}
+ #districts.dSlim .dTrace .dFurther{margin-left:7px;color:var(--red)}
+ #districts.dSlim .dTrace :is(#readSlip .icon,.dFurther i){display:none}
+ #districts.dSlim .dSpot{font-size:20px;margin-top:.3em}
+ #districts.dSlim #districtFoot{left:38%;width:47%;font-size:14px;padding-bottom:0;gap:8px}
+ #districts.dSlim #mapCue{display:none}
+ #districts.dSlim #layPaper{min-height:36px}
+ #districts.dSlim .dMiles span:first-child{display:none}
+ #districts.dSlim .dMiles span:last-child{display:block}
+ #districts.dSlim .dName{font-size:19px}
+ #districts.dSlim .dName i{font-size:11px}
+ #districts.dSlim .dMiles{font-size:12px;letter-spacing:0}
+ #districts.dSlim .dStamp{padding:.01em .35em;font-size:12px;letter-spacing:.015em}
+ #districts.dSlim .parish{min-width:2.91em}
+ #districts.dSlim .dName i{letter-spacing:.02em}
+ #districts.dSlim .dWords{font-size:17.5px}
+ #districts.dSlim #wholeHan{bottom:2%;font-size:12px}
+ #districts.dSlim #littleHan{width:52px}
+ #districts.dSlim #districtZoom button{width:30px;height:30px}
+ #districts.dSlim.late .dName i{font-size:11px;padding:.1em .16em}
+ #districts.dSlim.late .dMiles{margin-top:.1em}
+}
+
+/* Keep invariant terrain paint and the dated geometry in distinct compositing layers. */
+#geography{contain:paint}
+#atlas,.atlasBase{position:absolute;inset:0;display:block;overflow:hidden;transform:translateZ(0)}
+.atlasBase,.atlasBase *{pointer-events:none}
+.atlasBase>g{transform-origin:0 0}
+#altitudeWash{mix-blend-mode:multiply;opacity:.38}
+#altitudeWash #relief{opacity:1;mix-blend-mode:normal}
+
+/* Parallel reading without an extra legend. */
+.paperSlip>button{display:inline-block;color:inherit;letter-spacing:inherit;white-space:nowrap;text-align:left;vertical-align:baseline;line-height:inherit}
+.paperSlip .inkYes{color:#116460}
+.paperSlip .inkNo{color:#a23b2a}
+.dWords .sealLine,.paperSlip [data-witness]{
+ background-image:linear-gradient(currentColor,currentColor);
+ background-position:0 95%;background-repeat:no-repeat;background-size:0 1px;
+ transition:background-size .22s ease,color .2s}
+.dWords .sealLine.lights,.dWords .sealLine:focus-visible,.paperSlip [data-witness]:focus-visible{color:var(--red);background-size:100% 1px}
+.dWords .sealLine.lights:is([data-place=hong],[data-place=ying]){color:#116460}
+.parish.lights .dName{transform:translateY(-.08em) scale(1.07)}
+.parish.lights strong{color:var(--pigment)}
+.parish.lights .dMiles:after{transform:scaleX(1)}
+@media (hover:hover){
+ .paperSlip [data-witness]:hover{background-size:80% 1px}
+}
+
+@media(max-width:481px){.dStack .smallEvent.dBeginning br{display:initial}}
+
+/* The visible fragment of the previous terrain is inert and can never
+   receive a pointer. Its old captions leave before the map becomes live. */
+#desk:is(.toField,.toNation) :is(#mapInk,#districtPan){transform-origin:0 0}
+#desk.toField #mapInk{visibility:visible;pointer-events:none}
+#desk.toNation #districts[hidden]{display:block!important;pointer-events:none!important}
+#desk.toNation #districts[hidden] *{pointer-events:none!important}
+#desk.toNation #districts[hidden] :is(#wholeHan,#districtFoot,#districtNorth,#districtZoom){visibility:hidden}
+
+/* During a gesture opacity is a function of distance to protected type. */
+#districts.dNear .parish,#districts .parish.beyond{transition-property:color}
+#districts .parish.beyond{visibility:hidden}
+
+#mapCue{position:relative}
+#dReturn{display:none}
+#districts.dCropped #dGuide{visibility:hidden}
+#districts.dCropped #dReturn{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ min-height:38px;white-space:nowrap;letter-spacing:inherit;color:var(--jade);pointer-events:auto;
+ text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#35736d8c;text-underline-offset:.46em}
+#districts.dCropped #dReturn:hover{color:var(--red)}
+
+@media(max-width:745px) and (orientation:landscape){
+ #districts.dCropped.dSlim #mapCue{display:inline-block;width:4.4em;flex:none}
+ #districts.dCropped.dSlim #dGuide{display:none}
+ #districts.dCropped.dSlim #dReturn{font-size:13px}
+}
